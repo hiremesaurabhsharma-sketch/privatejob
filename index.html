@@ -34,7 +34,7 @@
   .top-actions{flex:0 0 auto;display:flex;gap:10px;flex-wrap:wrap}
   .top-actions a{background:#fff;color:var(--maroon);font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:999px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.2);display:inline-flex;align-items:center;justify-content:center;min-height:40px}
   .top-actions a:hover{text-decoration:none;background:#ffeef3}
-  @media(max-width:640px){.topbar-in{flex-wrap:wrap;padding:18px 16px}.seal{width:58px;height:58px}.seal b{font-size:12px}.top-actions{width:100%}}
+  @media(max-width:640px){.topbar-in{flex-wrap:wrap;padding:18px 16px}.seal{width:58px;height:58px}.seal b{font-size:12px}.top-actions{width:100%;justify-content:center}}
 
   /* Nav */
   nav.mainnav{background:#14161a;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.25)}
@@ -57,9 +57,10 @@
   h2.pagetitle{text-align:center;color:var(--ink);font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin:26px 8px 8px;font-weight:800;letter-spacing:-.4px}
   .welcome{text-align:center;color:var(--maroon);font-weight:600;font-size:clamp(14.5px,2vw,17px);margin:6px auto 6px;max-width:820px}
   .dateline{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:14px}
-  .trend{text-align:center;line-height:2;font-weight:600;font-size:15px;margin:6px auto 20px;max-width:1020px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
-  .trend a{margin:0 4px}
-  .trend .sep{color:var(--red);font-weight:400;margin:0 2px}
+  .trend{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px 12px;text-align:center;line-height:1.5;font-weight:600;font-size:15px;margin:6px auto 20px;max-width:1020px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .trend br{display:none}
+  .trend a{margin:0}
+  .trend .sep{color:var(--red);font-weight:400;margin:0}
 
   .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 22px}
   @media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
@@ -75,13 +76,13 @@
   .box{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);display:flex;flex-direction:column;box-shadow:var(--shadow)}
   .box h3{margin:0;background:linear-gradient(180deg,#94163a,var(--maroon));color:#fff;text-align:center;font-size:18.5px;padding:13px 10px;font-weight:700;letter-spacing:.2px}
   .box ul{list-style:none;margin:0;padding:8px 14px 6px;flex:1}
-  .box li{position:relative;padding:7px 2px 7px 16px;border-bottom:1px solid #eef0f3}
+  .box li{display:flex;align-items:flex-start;gap:7px;padding:8px 2px;border-bottom:1px solid #eef0f3}
   .box li:last-child{border-bottom:0}
   .box li:hover{background:var(--maroon-light)}
-  .box li::before{content:"•";position:absolute;left:2px;top:7px;color:var(--maroon);font-weight:900}
-  .box li a{font-size:14.5px;line-height:1.5;cursor:pointer;color:#243b8f}
+  .box li::before{content:"•";flex:0 0 auto;color:var(--maroon);font-weight:900;line-height:1.5}
+  .box li a{flex:1 1 auto;min-width:0;font-size:14.5px;line-height:1.5;cursor:pointer;color:#243b8f}
   .box li a:hover{color:var(--red)}
-  .newtag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:10px;letter-spacing:.6px;padding:2px 7px;border-radius:999px;margin-left:5px;vertical-align:2px;white-space:nowrap}
+  .newtag{flex:0 0 auto;background:var(--red);color:#fff;font-weight:800;font-size:10px;letter-spacing:.6px;line-height:1.4;padding:2px 7px;border-radius:999px;margin-top:3px;white-space:nowrap}
   .viewmore{text-align:right;padding:8px 14px 14px}
   .viewmore a{font-weight:700;font-size:14px;cursor:pointer}
   .hidden-item{display:none!important}
@@ -96,7 +97,8 @@
   #detail.open{display:block}
   #detail .d-head{padding:20px 22px 4px}
   #detail h2{color:var(--maroon);font-size:clamp(21px,3vw,27px);margin:0 0 6px;line-height:1.3}
-  .postdate{color:#b3001b;font-weight:700;font-size:14px}
+  .postdate{color:#b3001b;font-weight:700;font-size:14px;line-height:1.65}
+  @media(max-width:640px){#detail .d-head,.shortinfo,.applyrow,.tcell,.fulltable,.howto,.implinks{padding-left:16px;padding-right:16px}.close-detail{margin-left:16px;margin-right:16px}}
   .postdate span{color:#333;font-weight:400}
   .shortinfo{padding:6px 22px 12px;line-height:1.7;font-size:15.5px}
   .shortinfo b.red{color:var(--red)}
@@ -105,20 +107,22 @@
   .tcell{padding:16px 22px;border-bottom:1px solid var(--line)}
   .tcell:first-child{border-right:1px solid var(--line)}
   @media(max-width:640px){.tcell:first-child{border-right:0}}
-  .tcell h4{margin:0 0 8px;color:var(--green);font-size:17px;text-align:center}
+  .tcell h4{margin:0 0 8px;color:var(--green);font-size:17px;text-align:left}
   .tcell ul{margin:0;padding-left:18px;line-height:1.7;font-size:14.5px}
-  .fulltable{padding:16px 22px;border-bottom:1px solid var(--line);overflow-x:auto}
-  .fulltable h4{margin:0 0 10px;color:var(--maroon);font-size:17px;text-align:center}
-  table.dt{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+  .fulltable{padding:16px 22px;border-bottom:1px solid var(--line)}
+  .fulltable h4{margin:0 0 10px;color:var(--maroon);font-size:17px;text-align:left}
+  table.dt{width:100%;border-collapse:collapse;font-size:14.5px}
+  @media(max-width:640px){table.dt{font-size:13.5px}table.dt th,table.dt td{padding:8px 8px}}
   table.dt th,table.dt td{border:1px solid #c9ced6;padding:9px 11px;text-align:left;vertical-align:top}
   table.dt th{background:#f7eef1;color:var(--maroon)}
   .howto{padding:16px 22px;border-bottom:1px solid var(--line);line-height:1.75;font-size:14.5px}
   .howto h4{margin:0 0 6px;color:var(--green);font-size:17px}
   .implinks{padding:16px 22px 20px}
-  .implinks h4{margin:0 0 10px;color:var(--maroon);font-size:17px;text-align:center}
+  .implinks h4{margin:0 0 10px;color:var(--maroon);font-size:17px;text-align:left}
   .implinks table{width:100%;border-collapse:collapse;font-size:15px}
-  .implinks td{border:1px solid #c9ced6;padding:11px 13px}
+  .implinks td{border:1px solid #c9ced6;padding:11px 13px;vertical-align:top}
   .implinks td:first-child{font-weight:700;width:38%;background:#fafafa}
+  @media(max-width:560px){.implinks td{display:block;width:100%}.implinks td:first-child{width:100%;border-bottom:0}}
   .btn-green{color:var(--green);font-weight:800}
   .btn-red{color:var(--red);font-weight:800}
   .btn-blue{color:var(--blue);font-weight:800}
@@ -202,22 +206,22 @@
     <p class="section-intro">Latest openings from the top companies and recruiters hiring most actively on LinkedIn India. Check these first — click any company to see full details.</p>
     <div class="recruit-grid">
       <ul class="joblist">
-        <li><a data-job="tcs">TCS — NQT 2026, Ninja / Digital / Prime (Pan India)</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="infosys">Infosys — System Engineer, Specialist Programmer</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="wipro">Wipro — Project Engineer, Elite NTH / Turbo</a></li>
-        <li><a data-job="amazon">Amazon — SDE, Operations, Customer Service Roles</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/tcs" data-job="tcs">TCS — NQT 2026, Ninja / Digital / Prime (Pan India)</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/infosys" data-job="infosys">Infosys — System Engineer, Specialist Programmer</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/wipro" data-job="wipro">Wipro — Project Engineer, Elite NTH / Turbo</a></li>
+        <li><a href="#/job/amazon" data-job="amazon">Amazon — SDE, Operations, Customer Service Roles</a> <span class="newtag">NEW</span></li>
       </ul>
       <ul class="joblist">
-        <li><a data-job="hdfc">HDFC Bank — Relationship / Operations / Sales Roles</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="accenture">Accenture — Web Developer, ASE Roles (Mumbai)</a></li>
-        <li><a data-job="flipkart">Flipkart — Supply Chain, Business, Tech Roles</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="cognizant">Cognizant — GenC 2027, Analyst Trainee</a></li>
+        <li><a href="#/job/hdfc" data-job="hdfc">HDFC Bank — Relationship / Operations / Sales Roles</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/accenture" data-job="accenture">Accenture — Web Developer, ASE Roles (Mumbai)</a></li>
+        <li><a href="#/job/flipkart" data-job="flipkart">Flipkart — Supply Chain, Business, Tech Roles</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/cognizant" data-job="cognizant">Cognizant — GenC 2027, Analyst Trainee</a></li>
       </ul>
       <ul class="joblist">
-        <li><a data-job="hcltech">HCLTech — Graduate Engineer Trainee, TechBee</a></li>
-        <li><a data-job="deloitte">Deloitte — Analyst Roles (Bengaluru)</a></li>
-        <li><a data-job="techmahindra">Tech Mahindra — Customer Support / IT Roles</a></li>
-        <li><a data-job="icici">ICICI Bank — Relationship / Officer Roles</a></li>
+        <li><a href="#/job/hcltech" data-job="hcltech">HCLTech — Graduate Engineer Trainee, TechBee</a></li>
+        <li><a href="#/job/deloitte" data-job="deloitte">Deloitte — Analyst Roles (Bengaluru)</a></li>
+        <li><a href="#/job/techmahindra" data-job="techmahindra">Tech Mahindra — Customer Support / IT Roles</a></li>
+        <li><a href="#/job/icici" data-job="icici">ICICI Bank — Relationship / Officer Roles</a></li>
       </ul>
     </div>
     <p class="no-match">Nothing found in this section.</p>
@@ -225,42 +229,42 @@
   </section>
 
   <div class="trend">
-    <a href="#latest-jobs" data-job="tcs">TCS NQT 2026 — Apply Online</a><span class="sep">||</span>
-    <a href="#latest-jobs" data-job="infosys">Infosys System Engineer Hiring</a><span class="sep">||</span>
-    <a href="#walkin" data-job="hclwalkin">HCLTech Walk-in, Noida — 8 Dec</a><br/>
-    <a href="#latest-jobs" data-job="cognizant">Cognizant GenC Recruitment 2027</a><span class="sep">||</span>
-    <a href="#walkin" data-job="uniqlo">UNIQLO Walk-in, Mumbai — 11 Dec</a><span class="sep">||</span>
-    <a href="#results" data-job="tcsresult">TCS NQT Shortlist — Check Status</a><br/>
-    <a href="#latest-jobs" data-job="deloitte">Deloitte Analyst, Bengaluru</a><span class="sep">||</span>
-    <a href="#latest-jobs" data-job="accenture">Accenture Web Developer, Mumbai</a><span class="sep">||</span>
-    <a href="#internship" data-job="zebra">Zebra Intern, Bengaluru</a>
+    <a href="#/job/tcs" data-job="tcs">TCS NQT 2026 — Apply Online</a><span class="sep">||</span>
+    <a href="#/job/infosys" data-job="infosys">Infosys System Engineer Hiring</a><span class="sep">||</span>
+    <a href="#/job/hclwalkin" data-job="hclwalkin">HCLTech Walk-in, Noida — 8 Dec</a><br/>
+    <a href="#/job/cognizant" data-job="cognizant">Cognizant GenC Recruitment 2027</a><span class="sep">||</span>
+    <a href="#/job/uniqlo" data-job="uniqlo">UNIQLO Walk-in, Mumbai — 11 Dec</a><span class="sep">||</span>
+    <a href="#/job/tcsresult" data-job="tcsresult">TCS NQT Shortlist — Check Status</a><br/>
+    <a href="#/job/deloitte" data-job="deloitte">Deloitte Analyst, Bengaluru</a><span class="sep">||</span>
+    <a href="#/job/accenture" data-job="accenture">Accenture Web Developer, Mumbai</a><span class="sep">||</span>
+    <a href="#/job/zebra" data-job="zebra">Zebra Intern, Bengaluru</a>
   </div>
 
   <div class="tiles" role="group" aria-label="Top hiring drives">
-    <button class="tile t1" data-job="tcs">TCS NQT 2026 — Apply Online</button>
-    <button class="tile t2" data-job="infosys">Infosys System Engineer — Apply Online</button>
-    <button class="tile t3" data-job="wipro">Wipro Elite NTH — Apply Online</button>
-    <button class="tile t4" data-job="hcltech">HCLTech GET — Apply Online</button>
-    <button class="tile t5" data-job="cognizant">Cognizant GenC 2027 — Apply Online</button>
-    <button class="tile t6" data-job="accenture">Accenture Hiring — Apply Online</button>
-    <button class="tile t7" data-job="deloitte">Deloitte Analyst — Apply Online</button>
-    <button class="tile t8" data-job="cisco">Cisco Software Engineer — Apply Online</button>
+    <a class="tile t1" href="#/job/tcs" data-job="tcs">TCS NQT 2026 — Apply Online</a>
+    <a class="tile t2" href="#/job/infosys" data-job="infosys">Infosys System Engineer — Apply Online</a>
+    <a class="tile t3" href="#/job/wipro" data-job="wipro">Wipro Elite NTH — Apply Online</a>
+    <a class="tile t4" href="#/job/hcltech" data-job="hcltech">HCLTech GET — Apply Online</a>
+    <a class="tile t5" href="#/job/cognizant" data-job="cognizant">Cognizant GenC 2027 — Apply Online</a>
+    <a class="tile t6" href="#/job/accenture" data-job="accenture">Accenture Hiring — Apply Online</a>
+    <a class="tile t7" href="#/job/deloitte" data-job="deloitte">Deloitte Analyst — Apply Online</a>
+    <a class="tile t8" href="#/job/cisco" data-job="cisco">Cisco Software Engineer — Apply Online</a>
   </div>
 
   <div class="boxrow">
     <section class="box" id="results">
       <h3>Results</h3>
       <ul class="joblist">
-        <li><a data-job="tcsresult">TCS NQT 2026 Interview Shortlist — Check Status</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="infosysresult">Infosys InfyTQ / Systems Engineer Shortlist — Check Status</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="wiproresult">Wipro Elite NLTH Assessment Result — Check Status</a></li>
-        <li><a data-job="cognizantresult">Cognizant GenC Interview Result — Check Status</a></li>
-        <li><a data-job="hclresult">HCLTech GET Online Test Shortlist — Check Status</a></li>
-        <li><a data-job="accentureresult">Accenture Interview Result — Check Status</a></li>
-        <li><a data-job="tcsresult">TCS Digital / Prime Offer — Next Round Status</a></li>
-        <li><a data-job="infosysresult">Infosys Specialist Programmer (HackWithInfy) Result</a></li>
-        <li><a data-job="wiproresult">Wipro Turbo Selection List — Check Status</a></li>
-        <li><a data-job="cognizantresult">Cognizant Analyst Trainee Selection Status</a></li>
+        <li><a href="#/job/tcsresult" data-job="tcsresult">TCS NQT 2026 Interview Shortlist — Check Status</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/infosysresult" data-job="infosysresult">Infosys InfyTQ / Systems Engineer Shortlist — Check Status</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/wiproresult" data-job="wiproresult">Wipro Elite NLTH Assessment Result — Check Status</a></li>
+        <li><a href="#/job/cognizantresult" data-job="cognizantresult">Cognizant GenC Interview Result — Check Status</a></li>
+        <li><a href="#/job/hclresult" data-job="hclresult">HCLTech GET Online Test Shortlist — Check Status</a></li>
+        <li><a href="#/job/accentureresult" data-job="accentureresult">Accenture Interview Result — Check Status</a></li>
+        <li><a href="#/job/tcsresult" data-job="tcsresult">TCS Digital / Prime Offer — Next Round Status</a></li>
+        <li><a href="#/job/infosysresult" data-job="infosysresult">Infosys Specialist Programmer (HackWithInfy) Result</a></li>
+        <li><a href="#/job/wiproresult" data-job="wiproresult">Wipro Turbo Selection List — Check Status</a></li>
+        <li><a href="#/job/cognizantresult" data-job="cognizantresult">Cognizant Analyst Trainee Selection Status</a></li>
       </ul>
       <p class="no-match">No result found in this section.</p>
       <div class="viewmore"><a href="#results" data-viewmore>View More</a></div>
@@ -269,20 +273,20 @@
     <section class="box" id="walkin">
       <h3>Interview Calls</h3>
       <ul class="joblist">
-        <li><a data-job="hclwalkin">HCLTech Accounts Payable Walk-in — Noida, 8 Dec 2026</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="uniqlo">UNIQLO Retail Associate Walk-in — Mumbai, 11 Dec 2026</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="medcode">Medcode Medical Coder Walk-in — Coimbatore, 4–12 Dec</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="agshealth">AGS Health AR Caller Walk-in — Chennai, 3–11 Dec</a></li>
-        <li><a data-job="statsperform">Stats Perform Data Collection Analyst — Chennai, 4–11 Dec</a></li>
-        <li><a data-job="nlb">NLB Services US Banking Operations — Noida, 7 Dec</a></li>
-        <li><a data-job="tp">TP Customer Support Executive Walk-in — Bengaluru, 4–7 Dec</a></li>
-        <li><a data-job="firstsource">Firstsource International Voice Support — Bengaluru</a></li>
-        <li><a data-job="taaltech">Taal Tech PGET Aerospace Stress — Bengaluru, 4–11 Dec</a></li>
-        <li><a data-job="omega">Omega Healthcare Process Executive — Hyderabad, 3–11 Dec</a></li>
-        <li><a data-job="msn">MSN Group Production OSD Walk-in — Kothur, 9 Dec</a></li>
-        <li><a data-job="igt">IGT Solutions Customer Service (Banking) — Gurugram</a></li>
-        <li><a data-job="delhivery">Delhivery Warehouse Executive Walk-in — Bhiwandi</a></li>
-        <li><a data-job="enoah">eNoah iSolution Medical Underwriter — Coimbatore, ₹2.25–3 LPA</a></li>
+        <li><a href="#/job/hclwalkin" data-job="hclwalkin">HCLTech Accounts Payable Walk-in — Noida, 8 Dec 2026</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/uniqlo" data-job="uniqlo">UNIQLO Retail Associate Walk-in — Mumbai, 11 Dec 2026</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/medcode" data-job="medcode">Medcode Medical Coder Walk-in — Coimbatore, 4–12 Dec</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/agshealth" data-job="agshealth">AGS Health AR Caller Walk-in — Chennai, 3–11 Dec</a></li>
+        <li><a href="#/job/statsperform" data-job="statsperform">Stats Perform Data Collection Analyst — Chennai, 4–11 Dec</a></li>
+        <li><a href="#/job/nlb" data-job="nlb">NLB Services US Banking Operations — Noida, 7 Dec</a></li>
+        <li><a href="#/job/tp" data-job="tp">TP Customer Support Executive Walk-in — Bengaluru, 4–7 Dec</a></li>
+        <li><a href="#/job/firstsource" data-job="firstsource">Firstsource International Voice Support — Bengaluru</a></li>
+        <li><a href="#/job/taaltech" data-job="taaltech">Taal Tech PGET Aerospace Stress — Bengaluru, 4–11 Dec</a></li>
+        <li><a href="#/job/omega" data-job="omega">Omega Healthcare Process Executive — Hyderabad, 3–11 Dec</a></li>
+        <li><a href="#/job/msn" data-job="msn">MSN Group Production OSD Walk-in — Kothur, 9 Dec</a></li>
+        <li><a href="#/job/igt" data-job="igt">IGT Solutions Customer Service (Banking) — Gurugram</a></li>
+        <li><a href="#/job/delhivery" data-job="delhivery">Delhivery Warehouse Executive Walk-in — Bhiwandi</a></li>
+        <li><a href="#/job/enoah" data-job="enoah">eNoah iSolution Medical Underwriter — Coimbatore, ₹2.25–3 LPA</a></li>
       </ul>
       <p class="no-match">No walk-in found in this section.</p>
       <div class="viewmore"><a href="#walkin" data-viewmore>View More</a></div>
@@ -291,22 +295,22 @@
     <section class="box" id="latest-jobs">
       <h3>Latest Jobs</h3>
       <ul class="joblist">
-        <li><a data-job="tcs">TCS NQT Recruitment 2026 — Ninja / Digital / Prime, Pan India</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="infosys">Infosys System Engineer Recruitment 2027 — Pan India</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="cognizant">Cognizant GenC Recruitment 2027 — Freshers</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="deloitte">Deloitte Analyst Recruitment 2026 — Bengaluru</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="accenture">Accenture Web Developer Recruitment 2026 — Mumbai</a></li>
-        <li><a data-job="cisco">Cisco Software Engineer Recruitment 2026 — Bangalore &amp; Hyderabad</a></li>
-        <li><a data-job="akamai">Akamai Software Engineer Recruitment 2026 — India (Remote)</a></li>
-        <li><a data-job="kone">KONE Graduate Engineer Trainee 2026 — Chennai</a></li>
-        <li><a data-job="rockwell">Rockwell Automation Trainee Recruitment 2026 — Chennai</a></li>
-        <li><a data-job="pepsico">PepsiCo Associate Analyst Recruitment 2026 — Hyderabad</a></li>
-        <li><a data-job="united">United Airlines Associate Analyst 2026 — Gurugram</a></li>
-        <li><a data-job="wipro">Wipro Project Engineer (Elite NTH) Recruitment 2026</a></li>
-        <li><a data-job="hcltech">HCLTech Graduate Engineer Trainee Recruitment 2026</a></li>
-        <li><a data-job="qualys">Qualys Software Engineer — Pune (0–4 Years)</a></li>
-        <li><a data-job="hpe">HPE Sales Processing Analyst — Bengaluru (0–2 Years)</a></li>
-        <li><a data-job="meesho">Meesho Assistant Manager – Finance (CA Fresher) — Bengaluru</a></li>
+        <li><a href="#/job/tcs" data-job="tcs">TCS NQT Recruitment 2026 — Ninja / Digital / Prime, Pan India</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/infosys" data-job="infosys">Infosys System Engineer Recruitment 2027 — Pan India</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/cognizant" data-job="cognizant">Cognizant GenC Recruitment 2027 — Freshers</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/deloitte" data-job="deloitte">Deloitte Analyst Recruitment 2026 — Bengaluru</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/accenture" data-job="accenture">Accenture Web Developer Recruitment 2026 — Mumbai</a></li>
+        <li><a href="#/job/cisco" data-job="cisco">Cisco Software Engineer Recruitment 2026 — Bangalore &amp; Hyderabad</a></li>
+        <li><a href="#/job/akamai" data-job="akamai">Akamai Software Engineer Recruitment 2026 — India (Remote)</a></li>
+        <li><a href="#/job/kone" data-job="kone">KONE Graduate Engineer Trainee 2026 — Chennai</a></li>
+        <li><a href="#/job/rockwell" data-job="rockwell">Rockwell Automation Trainee Recruitment 2026 — Chennai</a></li>
+        <li><a href="#/job/pepsico" data-job="pepsico">PepsiCo Associate Analyst Recruitment 2026 — Hyderabad</a></li>
+        <li><a href="#/job/united" data-job="united">United Airlines Associate Analyst 2026 — Gurugram</a></li>
+        <li><a href="#/job/wipro" data-job="wipro">Wipro Project Engineer (Elite NTH) Recruitment 2026</a></li>
+        <li><a href="#/job/hcltech" data-job="hcltech">HCLTech Graduate Engineer Trainee Recruitment 2026</a></li>
+        <li><a href="#/job/qualys" data-job="qualys">Qualys Software Engineer — Pune (0–4 Years)</a></li>
+        <li><a href="#/job/hpe" data-job="hpe">HPE Sales Processing Analyst — Bengaluru (0–2 Years)</a></li>
+        <li><a href="#/job/meesho" data-job="meesho">Meesho Assistant Manager – Finance (CA Fresher) — Bengaluru</a></li>
       </ul>
       <p class="no-match">No job found in this section.</p>
       <div class="viewmore"><a href="#latest-jobs" data-viewmore>View More</a></div>
@@ -317,14 +321,14 @@
     <section class="box" id="shortlist">
       <h3>Shortlist</h3>
       <ul class="joblist">
-        <li><a data-job="tcsresult">TCS Ninja Shortlist — Batch 2025 / 2026</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="infosysresult">Infosys Mysuru Training Batch Shortlist</a></li>
-        <li><a data-job="cognizantresult">Cognizant GenC Elevate Shortlist</a></li>
-        <li><a data-job="hclresult">HCLTech TechBee Shortlist — After Class 12</a></li>
-        <li><a data-job="accentureresult">Accenture ASE Shortlist — Check Email Status</a></li>
-        <li><a data-job="wiproresult">Wipro WILP Shortlist — BCA / B.Sc Batch</a></li>
-        <li><a data-job="tcsresult">TCS Ignite Shortlist — Science Graduates</a></li>
-        <li><a data-job="infosysresult">Infosys Digital Specialist Engineer Shortlist</a></li>
+        <li><a href="#/job/tcsresult" data-job="tcsresult">TCS Ninja Shortlist — Batch 2025 / 2026</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/infosysresult" data-job="infosysresult">Infosys Mysuru Training Batch Shortlist</a></li>
+        <li><a href="#/job/cognizantresult" data-job="cognizantresult">Cognizant GenC Elevate Shortlist</a></li>
+        <li><a href="#/job/hclresult" data-job="hclresult">HCLTech TechBee Shortlist — After Class 12</a></li>
+        <li><a href="#/job/accentureresult" data-job="accentureresult">Accenture ASE Shortlist — Check Email Status</a></li>
+        <li><a href="#/job/wiproresult" data-job="wiproresult">Wipro WILP Shortlist — BCA / B.Sc Batch</a></li>
+        <li><a href="#/job/tcsresult" data-job="tcsresult">TCS Ignite Shortlist — Science Graduates</a></li>
+        <li><a href="#/job/infosysresult" data-job="infosysresult">Infosys Digital Specialist Engineer Shortlist</a></li>
       </ul>
       <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#shortlist" data-viewmore>View More</a></div>
@@ -333,14 +337,14 @@
     <section class="box" id="syllabus">
       <h3>Syllabus</h3>
       <ul class="joblist">
-        <li><a data-job="tcssyllabus">TCS NQT Syllabus &amp; Test Pattern 2026 — Aptitude, Reasoning, Coding</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="infosyssyllabus">Infosys InfyTQ Syllabus — Programming, DBMS, Problem Solving</a></li>
-        <li><a data-job="wiprosyllabus">Wipro NLTH Pattern — Aptitude, Written English, Coding</a></li>
-        <li><a data-job="cognizantsyllabus">Cognizant GenC Test Pattern — Aptitude, Technical, HR Round</a></li>
-        <li><a data-job="tcssyllabus">TCS Digital Advanced Section — Advanced Coding Pattern</a></li>
-        <li><a data-job="infosyssyllabus">Infosys Specialist Programmer — HackWithInfy Pattern</a></li>
-        <li><a data-job="wiprosyllabus">AMCAT Pattern — BPO / Voice Process Selection Test</a></li>
-        <li><a data-job="cognizantsyllabus">BPO Voice Process — Communication Round Pattern</a></li>
+        <li><a href="#/job/tcssyllabus" data-job="tcssyllabus">TCS NQT Syllabus &amp; Test Pattern 2026 — Aptitude, Reasoning, Coding</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/infosyssyllabus" data-job="infosyssyllabus">Infosys InfyTQ Syllabus — Programming, DBMS, Problem Solving</a></li>
+        <li><a href="#/job/wiprosyllabus" data-job="wiprosyllabus">Wipro NLTH Pattern — Aptitude, Written English, Coding</a></li>
+        <li><a href="#/job/cognizantsyllabus" data-job="cognizantsyllabus">Cognizant GenC Test Pattern — Aptitude, Technical, HR Round</a></li>
+        <li><a href="#/job/tcssyllabus" data-job="tcssyllabus">TCS Digital Advanced Section — Advanced Coding Pattern</a></li>
+        <li><a href="#/job/infosyssyllabus" data-job="infosyssyllabus">Infosys Specialist Programmer — HackWithInfy Pattern</a></li>
+        <li><a href="#/job/wiprosyllabus" data-job="wiprosyllabus">AMCAT Pattern — BPO / Voice Process Selection Test</a></li>
+        <li><a href="#/job/cognizantsyllabus" data-job="cognizantsyllabus">BPO Voice Process — Communication Round Pattern</a></li>
       </ul>
       <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#syllabus" data-viewmore>View More</a></div>
@@ -349,14 +353,14 @@
     <section class="box" id="internship">
       <h3>Internships</h3>
       <ul class="joblist">
-        <li><a data-job="zebra">Zebra Technologies Software Engineering Intern 2027 — Bengaluru</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="canonical">Canonical Graduate Software Engineer — Globally Remote</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="konovo">Konovo Quality Assurance Intern — Bengaluru (Hybrid)</a></li>
-        <li><a data-job="vodafone">Vodafone _VOIS Apprentice — Network Monitoring, Bengaluru</a></li>
-        <li><a data-job="inspired">Inspired Infotech Associate QA Automation Engineer — Hyderabad</a></li>
-        <li><a data-job="zebra">Product Company Internships 2026 — SDE Intern Roundup</a></li>
-        <li><a data-job="canonical">Remote Internships 2026 — Work From Home Intern Roles</a></li>
-        <li><a data-job="vodafone">Apprentice Jobs 2026 — Diploma / Engineering Freshers</a></li>
+        <li><a href="#/job/zebra" data-job="zebra">Zebra Technologies Software Engineering Intern 2027 — Bengaluru</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/canonical" data-job="canonical">Canonical Graduate Software Engineer — Globally Remote</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/konovo" data-job="konovo">Konovo Quality Assurance Intern — Bengaluru (Hybrid)</a></li>
+        <li><a href="#/job/vodafone" data-job="vodafone">Vodafone _VOIS Apprentice — Network Monitoring, Bengaluru</a></li>
+        <li><a href="#/job/inspired" data-job="inspired">Inspired Infotech Associate QA Automation Engineer — Hyderabad</a></li>
+        <li><a href="#/job/zebra" data-job="zebra">Product Company Internships 2026 — SDE Intern Roundup</a></li>
+        <li><a href="#/job/canonical" data-job="canonical">Remote Internships 2026 — Work From Home Intern Roles</a></li>
+        <li><a href="#/job/vodafone" data-job="vodafone">Apprentice Jobs 2026 — Diploma / Engineering Freshers</a></li>
       </ul>
       <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#internship" data-viewmore>View More</a></div>
@@ -367,12 +371,12 @@
     <section class="box" id="wfh">
       <h3>Work From Home</h3>
       <ul class="joblist">
-        <li><a data-job="akamai">Akamai Software Engineer — 100% Remote, India</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="canonical">Canonical Graduate Software Engineer — Globally Remote</a> <span class="newtag">NEW</span></li>
-        <li><a data-job="qualys">Rezifi Fresher Software Engineer — 100% Remote, ₹12–15 LPA</a></li>
-        <li><a data-job="tp">Remote Customer Support Jobs — Voice / Chat Process</a></li>
-        <li><a data-job="omega">Remote Healthcare Process Jobs — AR / Medical Coding</a></li>
-        <li><a data-job="cisco">Hybrid Jobs in Bengaluru — IT / Software Roles</a></li>
+        <li><a href="#/job/akamai" data-job="akamai">Akamai Software Engineer — 100% Remote, India</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/canonical" data-job="canonical">Canonical Graduate Software Engineer — Globally Remote</a> <span class="newtag">NEW</span></li>
+        <li><a href="#/job/qualys" data-job="qualys">Rezifi Fresher Software Engineer — 100% Remote, ₹12–15 LPA</a></li>
+        <li><a href="#/job/tp" data-job="tp">Remote Customer Support Jobs — Voice / Chat Process</a></li>
+        <li><a href="#/job/omega" data-job="omega">Remote Healthcare Process Jobs — AR / Medical Coding</a></li>
+        <li><a href="#/job/cisco" data-job="cisco">Hybrid Jobs in Bengaluru — IT / Software Roles</a></li>
       </ul>
       <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#wfh" data-viewmore>View More</a></div>
@@ -381,13 +385,13 @@
     <section class="box" id="bycity">
       <h3>Jobs by City</h3>
       <ul class="joblist">
-        <li><a data-job="cisco">Private Jobs in Bengaluru — IT, Product, Support</a></li>
-        <li><a data-job="pepsico">Private Jobs in Hyderabad — IT, Healthcare, Finance</a></li>
-        <li><a data-job="hclwalkin">Private Jobs in Noida / Delhi NCR — BPO, Banking, IT</a></li>
-        <li><a data-job="uniqlo">Private Jobs in Mumbai — Retail, Finance, Support</a></li>
-        <li><a data-job="medcode">Private Jobs in Chennai / Coimbatore — Healthcare, IT</a></li>
-        <li><a data-job="qualys">Private Jobs in Pune — Software, QA, Support</a></li>
-        <li><a data-job="united">Private Jobs in Gurugram — Analyst, Banking, BPO</a></li>
+        <li><a href="#/job/cisco" data-job="cisco">Private Jobs in Bengaluru — IT, Product, Support</a></li>
+        <li><a href="#/job/pepsico" data-job="pepsico">Private Jobs in Hyderabad — IT, Healthcare, Finance</a></li>
+        <li><a href="#/job/hclwalkin" data-job="hclwalkin">Private Jobs in Noida / Delhi NCR — BPO, Banking, IT</a></li>
+        <li><a href="#/job/uniqlo" data-job="uniqlo">Private Jobs in Mumbai — Retail, Finance, Support</a></li>
+        <li><a href="#/job/medcode" data-job="medcode">Private Jobs in Chennai / Coimbatore — Healthcare, IT</a></li>
+        <li><a href="#/job/qualys" data-job="qualys">Private Jobs in Pune — Software, QA, Support</a></li>
+        <li><a href="#/job/united" data-job="united">Private Jobs in Gurugram — Analyst, Banking, BPO</a></li>
       </ul>
       <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#bycity" data-viewmore>View More</a></div>
@@ -396,14 +400,14 @@
     <section class="box" id="companies">
       <h3>Top Companies</h3>
       <ul class="joblist">
-        <li><a data-job="tcs">TCS Careers — India's largest private employer</a></li>
-        <li><a data-job="infosys">Infosys Careers — Systems Engineer, Specialist Programmer</a></li>
-        <li><a data-job="wipro">Wipro Careers — Elite, Turbo, WILP</a></li>
-        <li><a data-job="hcltech">HCLTech Careers — GET, TechBee</a></li>
-        <li><a data-job="cognizant">Cognizant Careers — GenC, Analyst Trainee</a></li>
-        <li><a data-job="accenture">Accenture Careers — ASE, Web Developer</a></li>
-        <li><a data-job="deloitte">Deloitte Careers — Analyst, Consulting</a></li>
-        <li><a data-job="cisco">Cisco Careers — Software Engineer</a></li>
+        <li><a href="#/job/tcs" data-job="tcs">TCS Careers — India's largest private employer</a></li>
+        <li><a href="#/job/infosys" data-job="infosys">Infosys Careers — Systems Engineer, Specialist Programmer</a></li>
+        <li><a href="#/job/wipro" data-job="wipro">Wipro Careers — Elite, Turbo, WILP</a></li>
+        <li><a href="#/job/hcltech" data-job="hcltech">HCLTech Careers — GET, TechBee</a></li>
+        <li><a href="#/job/cognizant" data-job="cognizant">Cognizant Careers — GenC, Analyst Trainee</a></li>
+        <li><a href="#/job/accenture" data-job="accenture">Accenture Careers — ASE, Web Developer</a></li>
+        <li><a href="#/job/deloitte" data-job="deloitte">Deloitte Careers — Analyst, Consulting</a></li>
+        <li><a href="#/job/cisco" data-job="cisco">Cisco Careers — Software Engineer</a></li>
       </ul>
       <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#companies" data-viewmore>View More</a></div>
@@ -479,21 +483,21 @@
     <div>
       <h4>Top Companies</h4>
       <ul>
-        <li><a data-job="tcs">TCS Jobs</a></li>
-        <li><a data-job="infosys">Infosys Jobs</a></li>
-        <li><a data-job="wipro">Wipro Jobs</a></li>
-        <li><a data-job="hcltech">HCLTech Jobs</a></li>
-        <li><a data-job="cognizant">Cognizant Jobs</a></li>
+        <li><a href="#/job/tcs" data-job="tcs">TCS Jobs</a></li>
+        <li><a href="#/job/infosys" data-job="infosys">Infosys Jobs</a></li>
+        <li><a href="#/job/wipro" data-job="wipro">Wipro Jobs</a></li>
+        <li><a href="#/job/hcltech" data-job="hcltech">HCLTech Jobs</a></li>
+        <li><a href="#/job/cognizant" data-job="cognizant">Cognizant Jobs</a></li>
       </ul>
     </div>
     <div>
       <h4>Jobs by City</h4>
       <ul>
-        <li><a data-job="cisco">Bengaluru Jobs</a></li>
-        <li><a data-job="pepsico">Hyderabad Jobs</a></li>
-        <li><a data-job="hclwalkin">Noida Jobs</a></li>
-        <li><a data-job="uniqlo">Mumbai Jobs</a></li>
-        <li><a data-job="qualys">Pune Jobs</a></li>
+        <li><a href="#/job/cisco" data-job="cisco">Bengaluru Jobs</a></li>
+        <li><a href="#/job/pepsico" data-job="pepsico">Hyderabad Jobs</a></li>
+        <li><a href="#/job/hclwalkin" data-job="hclwalkin">Noida Jobs</a></li>
+        <li><a href="#/job/uniqlo" data-job="uniqlo">Mumbai Jobs</a></li>
+        <li><a href="#/job/qualys" data-job="qualys">Pune Jobs</a></li>
       </ul>
     </div>
     <div>
