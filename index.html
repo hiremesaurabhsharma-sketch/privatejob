@@ -2,199 +2,205 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=1180" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>PrivateJob : Private Jobs 2026, Latest Private Company Vacancy, Walk-in Interview, Fresher Jobs</title>
+<title>PrivateJob — Private Jobs 2026, Latest Private Company Vacancies, Walk-in Interviews, Fresher Jobs</title>
 <style>
-  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #edeef1; color: #111; font-size: 15px; }
-  a { color: #0000cc; text-decoration: none; }
-  a:hover { text-decoration: underline; color: #cc0000; }
+  :root{
+    --maroon:#7a0f2c; --maroon-dark:#5c0a20; --maroon-light:#fdf3f6;
+    --ink:#1a1d23; --muted:#5b6472; --line:#e3e6eb; --bg:#f4f5f7; --card:#fff;
+    --green:#0b6e0b; --blue:#1a4fd6; --red:#c8102e;
+    --radius:14px; --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  :focus-visible{outline:3px solid #f2b8c6;outline-offset:2px}
 
-  /* ===== Header (maroon, like the reference) ===== */
-  .topbar { background: linear-gradient(180deg, #94163a 0%, #7a0f2c 55%, #660b24 100%); color: #fff; }
-  .topbar-in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 14px 16px; }
-  .seal { flex: 0 0 auto; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle, #fdf7f9 0 62%, #ecdde3 63% 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #7a0f2c; border: 2px solid #f4e9ec; box-shadow: 0 0 0 3px #5c0a20, 0 0 0 5px rgba(244,233,236,.55), 0 4px 10px rgba(0,0,0,.35); }
-  .seal b { font-size: 19px; line-height: 1.05; font-family: Georgia, serif; }
-  .seal span { font-size: 8.5px; letter-spacing: 1.5px; text-transform: uppercase; color: #333; margin-top: 3px; }
-  .brand { flex: 1; text-align: center; }
-  .brand h1 { margin: 0; font-size: clamp(34px, 6vw, 58px); font-weight: 800; letter-spacing: .5px; text-shadow: 2px 2px 0 rgba(0,0,0,.35); font-family: Georgia, 'Times New Roman', serif; }
-  .brand .url { font-size: clamp(15px, 2.6vw, 22px); font-weight: 700; margin-top: 2px; }
-  .brand .tag { font-size: 13px; color: #ffd9e4; margin-top: 4px; }
-  .top-actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; }
-  .top-actions a { background: #fff; color: #7a0f2c; font-weight: 700; font-size: 13px; padding: 8px 16px; border-radius: 20px; text-align: center; border: 0; box-shadow: 0 2px 6px rgba(0,0,0,.3); min-height: 36px; display: flex; align-items: center; justify-content: center; }
-  .top-actions a:hover { text-decoration: none; background: #ffeef3; }
+  /* Header */
+  .topbar{background:linear-gradient(135deg,#8f1538 0%,var(--maroon) 55%,var(--maroon-dark) 100%);color:#fff}
+  .topbar-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:22px 24px}
+  .seal{flex:0 0 auto;width:72px;height:72px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--maroon);border:3px solid rgba(255,255,255,.35);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .seal b{font-size:15px;line-height:1.05;font-family:Georgia,serif}
+  .seal span{font-size:7.5px;letter-spacing:1.2px;text-transform:uppercase;color:#666;margin-top:3px}
+  .brand{flex:1;min-width:0}
+  .brand h1{margin:0;font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-.5px;line-height:1;font-family:Georgia,'Times New Roman',serif}
+  .brand .url{font-size:15px;font-weight:600;opacity:.92;margin-top:5px}
+  .brand .tag{font-size:13.5px;color:#ffd9e4;margin-top:3px}
+  .top-actions{flex:0 0 auto;display:flex;gap:10px;flex-wrap:wrap}
+  .top-actions a{background:#fff;color:var(--maroon);font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:999px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.2);display:inline-flex;align-items:center;justify-content:center;min-height:40px}
+  .top-actions a:hover{text-decoration:none;background:#ffeef3}
+  @media(max-width:640px){.topbar-in{flex-wrap:wrap;padding:18px 16px}.seal{width:58px;height:58px}.seal b{font-size:12px}.top-actions{width:100%}}
 
-  /* ===== Black nav ===== */
-  nav.mainnav { background: #000; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
-  .nav-in { max-width: 1180px; margin: 0 auto; display: flex; align-items: stretch; flex-wrap: nowrap; }
-  .nav-links { display: flex; align-items: stretch; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-in a, .nav-in button.navbtn { color: #fff; font-weight: 700; font-size: 15px; padding: 12px 16px; white-space: nowrap; border-right: 1px solid #333; background: none; border-top: 0; border-bottom: 0; border-left: 0; font-family: inherit; cursor: pointer; display: flex; align-items: center; min-height: 44px; }
-  .nav-in a:hover, .nav-in button.navbtn:hover { background: #7a0f2c; text-decoration: none; color: #fff; }
-  .nav-in .spacer { flex: 1; }
-  .searchbar { display: none; background: #111; padding: 10px 16px; }
-  .searchbar.open { display: block; }
-  .searchbar-in { max-width: 1180px; margin: 0 auto; display: flex; gap: 8px; }
-  .searchbar input { flex: 1; padding: 10px 12px; font-size: 16px; border: 2px solid #7a0f2c; border-radius: 4px; }
-  .searchbar button { background: #7a0f2c; color: #fff; border: 0; font-weight: 700; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 15px; }
-  .search-note { max-width: 1180px; margin: 6px auto 0; color: #ccc; font-size: 13px; }
+  /* Nav */
+  nav.mainnav{background:#14161a;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .nav-in{max-width:1240px;margin:0 auto;display:flex;align-items:stretch;padding:0 12px}
+  .nav-links{display:flex;align-items:stretch;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-in a,.nav-in button.navbtn{color:#e8eaed;font-weight:600;font-size:14.5px;padding:13px 15px;white-space:nowrap;background:none;border:0;font-family:inherit;cursor:pointer;display:flex;align-items:center;min-height:46px}
+  .nav-in a:hover,.nav-in button.navbtn:hover{background:var(--maroon);text-decoration:none;color:#fff}
+  #searchBtn{background:var(--maroon);color:#fff;flex:0 0 auto;font-weight:700}
+  .searchbar{display:none;background:#1d2026;padding:14px 16px;border-top:1px solid #333}
+  .searchbar.open{display:block}
+  .searchbar-in{max-width:1240px;margin:0 auto;display:flex;gap:8px}
+  .searchbar input{flex:1;padding:11px 14px;font-size:16px;border:2px solid var(--maroon);border-radius:8px;min-width:0}
+  .searchbar button{background:var(--maroon);color:#fff;border:0;font-weight:700;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:15px}
+  .search-note{max-width:1240px;margin:8px auto 0;color:#b9bec7;font-size:13px}
 
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 10px 30px; }
+  .wrap{max-width:1240px;margin:0 auto;padding:8px 20px 40px}
+  @media(max-width:640px){.wrap{padding:8px 14px 32px}}
 
-  /* ===== Title + welcome + trending links ===== */
-  h2.pagetitle { text-align: center; color: #0000cc; font-size: clamp(19px, 3.4vw, 27px); margin: 16px 6px 8px; font-weight: 800; }
-  .welcome { text-align: center; color: #cc0000; font-weight: 700; font-size: clamp(14px, 2.4vw, 17px); margin: 6px 0 10px; }
-  .dateline { text-align: center; color: #444; font-size: 13px; margin-bottom: 8px; }
-  .trend { text-align: center; line-height: 2; font-weight: 700; font-size: clamp(14px, 2.4vw, 16.5px); margin: 4px auto 16px; max-width: 1000px; background: #fff; border: 1px solid #ddd3d8; border-radius: 8px; padding: 10px 16px; box-shadow: 0 1px 4px rgba(60,10,25,.08); }
-  .trend a { margin: 0 4px; }
-  .trend .sep { color: #cc0000; }
+  h2.pagetitle{text-align:center;color:var(--ink);font-size:clamp(22px,3.2vw,32px);line-height:1.25;margin:26px 8px 8px;font-weight:800;letter-spacing:-.4px}
+  .welcome{text-align:center;color:var(--maroon);font-weight:600;font-size:clamp(14.5px,2vw,17px);margin:6px auto 6px;max-width:820px}
+  .dateline{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .trend{text-align:center;line-height:2;font-weight:600;font-size:15px;margin:6px auto 20px;max-width:1020px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
+  .trend a{margin:0 4px}
+  .trend .sep{color:var(--red);font-weight:400;margin:0 2px}
 
-  /* ===== Coloured apply tiles ===== */
-  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 18px; }
-  .tile { color: #fff; font-weight: 800; text-align: center; padding: 14px 8px; font-size: clamp(13.5px, 2vw, 16.5px); line-height: 1.3; display: flex; align-items: center; justify-content: center; min-height: 58px; cursor: pointer; border: 0; font-family: inherit; width: 100%; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,.18); }
-  .tile:hover { filter: brightness(1.13); text-decoration: underline; }
-  .t1 { background: #6d7d00; } .t2 { background: #1c3fae; } .t3 { background: #d35400; } .t4 { background: #8e0e2e; }
-  .t5 { background: #c22e2e; } .t6 { background: #0b6e6e; } .t7 { background: #123a7d; } .t8 { background: #1e7d32; }
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 22px}
+  @media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:460px){.tiles{grid-template-columns:1fr}}
+  .tile{color:#fff;font-weight:700;text-align:center;padding:16px 12px;font-size:15px;line-height:1.35;display:flex;align-items:center;justify-content:center;min-height:60px;cursor:pointer;border:0;font-family:inherit;width:100%;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.14);transition:filter .15s ease,transform .15s ease}
+  .tile:hover{filter:brightness(1.1);text-decoration:underline}
+  .t1{background:#5f6d00}.t2{background:#1c3fae}.t3{background:#c25100}.t4{background:#8e0e2e}
+  .t5{background:#b02a2a}.t6{background:#0b6e6e}.t7{background:#123a7d}.t8{background:#1e7d32}
 
-  /* ===== 3-column boxes ===== */
-  .boxrow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 18px; align-items: start; }
-  .box { border: 1px solid #d8c3cb; border-radius: 8px; overflow: hidden; background: #fff; display: flex; flex-direction: column; box-shadow: 0 2px 8px rgba(60,10,25,.10); }
-  .box h3 { margin: 0; background: linear-gradient(180deg, #94163a, #7a0f2c); color: #fff; text-align: center; font-size: 20px; padding: 10px 6px; font-weight: 800; letter-spacing: .3px; }
-  .box ul { list-style: none; margin: 0; padding: 8px 12px 6px 14px; flex: 1; }
-  .box li { position: relative; padding: 6px 2px 6px 14px; border-bottom: 1px dotted #ddd; border-radius: 4px; }
-  .box li:last-child { border-bottom: 0; }
-  .box li:hover { background: #fdf3f6; }
-  .box li::before { content: "•"; position: absolute; left: 0; top: 6px; color: #7a0f2c; font-weight: 900; }
-  .box li a { font-size: 14.5px; line-height: 1.5; display: inline; padding: 2px 0; cursor: pointer; }
-  .newtag { display: inline-block; background: #e60000; color: #fff; font-weight: 800; font-size: 10px; letter-spacing: .6px; padding: 1px 7px; border-radius: 10px; margin-left: 5px; vertical-align: 2px; white-space: nowrap; animation: blink 1.2s steps(2) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .newtag { animation: none; } html { scroll-behavior: auto; } }
-  .viewmore { text-align: right; padding: 8px 12px 12px; }
-  .viewmore a { font-weight: 700; font-size: 14px; cursor: pointer; }
-  .hidden-item { display: none !important; }
-  .no-match { padding: 10px 14px; color: #777; font-size: 14px; display: none; }
+  .boxrow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px;align-items:start}
+  @media(max-width:1020px){.boxrow{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.boxrow{grid-template-columns:1fr}}
+  .box{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .box h3{margin:0;background:linear-gradient(180deg,#94163a,var(--maroon));color:#fff;text-align:center;font-size:18.5px;padding:13px 10px;font-weight:700;letter-spacing:.2px}
+  .box ul{list-style:none;margin:0;padding:8px 14px 6px;flex:1}
+  .box li{position:relative;padding:7px 2px 7px 16px;border-bottom:1px solid #eef0f3}
+  .box li:last-child{border-bottom:0}
+  .box li:hover{background:var(--maroon-light)}
+  .box li::before{content:"•";position:absolute;left:2px;top:7px;color:var(--maroon);font-weight:900}
+  .box li a{font-size:14.5px;line-height:1.5;cursor:pointer;color:#243b8f}
+  .box li a:hover{color:var(--red)}
+  .newtag{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:10px;letter-spacing:.6px;padding:2px 7px;border-radius:999px;margin-left:5px;vertical-align:2px;white-space:nowrap}
+  .viewmore{text-align:right;padding:8px 14px 14px}
+  .viewmore a{font-weight:700;font-size:14px;cursor:pointer}
+  .hidden-item{display:none!important}
+  .no-match{padding:10px 14px;color:#777;font-size:14px;display:none}
+  .recruit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}
+  @media(max-width:900px){.recruit-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.recruit-grid{grid-template-columns:1fr}}
+  .section-intro{margin:12px 16px 2px;font-size:14.5px;line-height:1.65;color:#333}
 
-  /* ===== Job detail (post page style) ===== */
-  #detail { display: none; border: 1px solid #d8c3cb; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgba(60,10,25,.12); margin: 18px 0; }
-  #detail.open { display: block; }
-  #detail .d-head { padding: 14px 16px 4px; }
-  #detail h2 { color: #7a0f2c; font-size: clamp(20px, 3.4vw, 26px); margin: 0 0 4px; }
-  .postdate { color: #b3001b; font-weight: 700; font-size: 14px; }
-  .postdate span { color: #333; font-weight: 400; }
-  .shortinfo { padding: 4px 16px 10px; line-height: 1.65; font-size: 15px; }
-  .shortinfo b.red { color: #cc0000; }
-  .tables { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid #ccc; }
-  .tcell { padding: 12px 16px; border-bottom: 1px solid #ccc; }
-  .tcell:first-child { border-right: 1px solid #ccc; }
-  .tcell h4 { margin: 0 0 8px; color: #0b6e0b; font-size: 17px; text-align: center; }
-  .tcell ul { margin: 0; padding-left: 18px; line-height: 1.7; font-size: 14.5px; }
-  .fulltable { padding: 12px 16px; border-bottom: 1px solid #ccc; }
-  .fulltable h4 { margin: 0 0 8px; color: #7a0f2c; font-size: 17px; text-align: center; }
-  table.dt { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-  table.dt th, table.dt td { border: 1px solid #999; padding: 8px 10px; text-align: left; }
-  table.dt th { background: #f3e3e8; color: #7a0f2c; }
-  .howto { padding: 12px 16px; border-bottom: 1px solid #ccc; line-height: 1.7; font-size: 14.5px; }
-  .howto h4 { margin: 0 0 6px; color: #0b6e0b; font-size: 17px; }
-  .implinks { padding: 12px 16px 16px; }
-  .implinks h4 { margin: 0 0 10px; color: #7a0f2c; font-size: 17px; text-align: center; }
-  .implinks table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  .implinks td { border: 1px solid #999; padding: 10px 12px; }
-  .implinks td:first-child { font-weight: 700; width: 38%; background: #fafafa; }
-  .btn-green { color: #0b6e0b; font-weight: 800; }
-  .btn-red { color: #cc0000; font-weight: 800; }
-  .btn-blue { color: #0000cc; font-weight: 800; }
-  .close-detail { margin: 0 16px 16px; background: #000; color: #fff; border: 0; padding: 10px 18px; font-weight: 700; cursor: pointer; font-size: 14px; min-height: 40px; }
+  /* Detail */
+  #detail{display:none;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:var(--shadow);margin:18px 0}
+  #detail.open{display:block}
+  #detail .d-head{padding:20px 22px 4px}
+  #detail h2{color:var(--maroon);font-size:clamp(21px,3vw,27px);margin:0 0 6px;line-height:1.3}
+  .postdate{color:#b3001b;font-weight:700;font-size:14px}
+  .postdate span{color:#333;font-weight:400}
+  .shortinfo{padding:6px 22px 12px;line-height:1.7;font-size:15.5px}
+  .shortinfo b.red{color:var(--red)}
+  .tables{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+  @media(max-width:640px){.tables{grid-template-columns:1fr}}
+  .tcell{padding:16px 22px;border-bottom:1px solid var(--line)}
+  .tcell:first-child{border-right:1px solid var(--line)}
+  @media(max-width:640px){.tcell:first-child{border-right:0}}
+  .tcell h4{margin:0 0 8px;color:var(--green);font-size:17px;text-align:center}
+  .tcell ul{margin:0;padding-left:18px;line-height:1.7;font-size:14.5px}
+  .fulltable{padding:16px 22px;border-bottom:1px solid var(--line);overflow-x:auto}
+  .fulltable h4{margin:0 0 10px;color:var(--maroon);font-size:17px;text-align:center}
+  table.dt{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+  table.dt th,table.dt td{border:1px solid #c9ced6;padding:9px 11px;text-align:left;vertical-align:top}
+  table.dt th{background:#f7eef1;color:var(--maroon)}
+  .howto{padding:16px 22px;border-bottom:1px solid var(--line);line-height:1.75;font-size:14.5px}
+  .howto h4{margin:0 0 6px;color:var(--green);font-size:17px}
+  .implinks{padding:16px 22px 20px}
+  .implinks h4{margin:0 0 10px;color:var(--maroon);font-size:17px;text-align:center}
+  .implinks table{width:100%;border-collapse:collapse;font-size:15px}
+  .implinks td{border:1px solid #c9ced6;padding:11px 13px}
+  .implinks td:first-child{font-weight:700;width:38%;background:#fafafa}
+  .btn-green{color:var(--green);font-weight:800}
+  .btn-red{color:var(--red);font-weight:800}
+  .btn-blue{color:var(--blue);font-weight:800}
+  .close-detail{margin:0 22px 20px;background:#14161a;color:#fff;border:0;padding:11px 20px;font-weight:700;cursor:pointer;font-size:14px;min-height:42px;border-radius:8px}
+  .crumbs{padding:16px 4px 2px;font-size:14px;color:var(--muted)}
+  .crumbs a{font-weight:700}
+  .applyrow{padding:6px 22px 16px}
+  .apply-big{display:block;text-align:center;background:var(--green);color:#fff;font-weight:800;font-size:17px;padding:15px 14px;border-radius:10px;line-height:1.35}
+  .apply-big:hover{background:#095a09;color:#fff;text-decoration:none}
+  .apply-note{text-align:center;font-size:13px;color:var(--muted);margin-top:7px}
+  .catintro{text-align:center;font-size:15.5px;line-height:1.65;margin:0 auto 16px;max-width:920px;color:#333}
+  .backrow{margin:18px 4px 0;font-weight:700;font-size:15px}
 
-  /* ===== Multi-page views ===== */
-  .crumbs { padding: 14px 4px 2px; font-size: 14px; color: #555; }
-  .crumbs a { font-weight: 700; }
-  .applyrow { padding: 4px 16px 14px; }
-  .apply-big { display: block; text-align: center; background: #0b6e0b; color: #fff; font-weight: 800; font-size: 17px; padding: 14px 12px; border-radius: 4px; line-height: 1.35; }
-  .apply-big:hover { background: #095a09; color: #fff; text-decoration: none; }
-  .apply-note { text-align: center; font-size: 13px; color: #555; margin-top: 6px; }
-  .catintro { text-align: center; font-size: 15px; line-height: 1.65; margin: 0 auto 14px; max-width: 920px; }
-  .backrow { margin: 16px 4px 0; font-weight: 700; font-size: 15px; }
-  #catPage .box { margin-bottom: 6px; }
+  .content-sec{margin:28px 0 0;line-height:1.75;font-size:15.5px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px 16px}
+  @media(max-width:640px){.content-sec{padding:20px 18px 10px}}
+  .content-sec h2{color:var(--maroon);font-size:22px;border-bottom:2px solid var(--maroon);padding-bottom:7px;margin:0 0 12px;line-height:1.35}
+  .content-sec h3{color:#243b8f;font-size:17.5px;margin:20px 0 6px}
+  .content-sec p{margin:0 0 11px}
+  .faq b{color:var(--maroon)}
 
-  /* ===== Bottom content like reference ===== */
-  .content-sec { margin: 26px 4px 0; line-height: 1.75; font-size: 15px; background: #fff; border: 1px solid #ddd3d8; border-radius: 8px; box-shadow: 0 2px 8px rgba(60,10,25,.08); padding: 22px 26px 14px; }
-  .content-sec h2 { color: #7a0f2c; font-size: 21px; border-bottom: 2px solid #7a0f2c; padding-bottom: 5px; margin: 0 0 10px; }
-  .content-sec h3 { color: #0000cc; font-size: 17px; margin: 18px 0 6px; }
-  .content-sec p { margin: 0 0 10px; text-align: justify; }
-  .faq b { color: #7a0f2c; }
-
-  /* ===== Footer ===== */
-  footer { background: #000; color: #ddd; margin-top: 34px; }
-  .foot-in { max-width: 1180px; margin: 0 auto; padding: 26px 16px 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-  footer h4 { color: #fff; margin: 0 0 10px; font-size: 16px; border-bottom: 1px solid #444; padding-bottom: 6px; }
-  footer ul { list-style: none; margin: 0; padding: 0; line-height: 2; font-size: 14px; }
-  footer a { color: #bbb; cursor: pointer; }
-  footer a:hover { color: #fff; }
-  .copy { text-align: center; border-top: 1px solid #333; padding: 12px; font-size: 13px; color: #999; }
-
-  /* Desktop layout har screen par — phone par bhi wahi 3-column web view.
-     Viewport 1180px fixed hai, isliye page phone par desktop ki tarah
-     scale hokar dikhta hai; koi stacking / mobile layout nahi hai. */
+  footer{background:#14161a;color:#d6d9de;margin-top:36px}
+  .foot-in{max-width:1240px;margin:0 auto;padding:30px 24px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  @media(max-width:900px){.foot-in{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:460px){.foot-in{grid-template-columns:1fr}}
+  footer h4{color:#fff;margin:0 0 10px;font-size:16px;border-bottom:1px solid #3a3e46;padding-bottom:7px}
+  footer ul{list-style:none;margin:0;padding:0;line-height:2;font-size:14px}
+  footer a{color:#b9bec7;cursor:pointer}
+  footer a:hover{color:#fff}
+  .copy{text-align:center;border-top:1px solid #2c2f36;padding:14px 16px;font-size:13px;color:#9aa0ab;max-width:1240px;margin:0 auto}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.tile{transition:none}}
 </style>
 </head>
 <body>
 
-<!-- ================= HEADER ================= -->
 <header class="topbar">
   <div class="topbar-in">
-    <div class="seal" aria-hidden="true"><b>Private<br/>Job</b><span>PrivateJob • India</span></div>
+    <div class="seal" aria-hidden="true"><b>Private<br/>Job</b><span>India</span></div>
     <div class="brand">
       <h1>PrivateJob</h1>
       <div class="url">www.PrivateJob.com</div>
-      <div class="tag">Latest Private Jobs • Walk-in Interviews • Fresher Hiring • Results</div>
+      <div class="tag">Latest Private Jobs &bull; Walk-in Interviews &bull; Fresher Hiring &bull; Results</div>
     </div>
     <div class="top-actions">
       <a href="#/latest-jobs">Latest Jobs</a>
-      <a href="#/walkin">Walk-in Interview</a>
+      <a href="#/walkin">Walk-in Interviews</a>
     </div>
   </div>
 </header>
 
-<!-- ================= NAV ================= -->
 <nav class="mainnav" aria-label="Main">
   <div class="nav-in">
     <div class="nav-links">
     <a href="#/">Home</a>
-    <a href="#/latest-jobs">Latest Job</a>
-    <a href="#/walkin">Interview Call</a>
+    <a href="#/latest-jobs">Latest Jobs</a>
+    <a href="#/walkin">Interview Calls</a>
     <a href="#/results">Results</a>
-    <a href="#/internship">Internship</a>
+    <a href="#/internship">Internships</a>
     <a href="#/wfh">Work From Home</a>
     <a href="#/syllabus">Syllabus</a>
     <a href="#/companies">Top Companies</a>
-    <span class="spacer"></span>
     </div>
-    <button class="navbtn" id="searchBtn" aria-label="Search jobs" aria-expanded="false" style="background:#7a0f2c;flex:0 0 auto;">🔍 Search</button>
+    <button class="navbtn" id="searchBtn" aria-label="Search jobs" aria-expanded="false">&#128269; Search</button>
   </div>
   <div class="searchbar" id="searchbar">
     <div class="searchbar-in">
-      <input type="search" id="searchInput" placeholder="Search karein — company, job, city… jaise TCS, Bengaluru, Walk-in" aria-label="Search jobs" />
+      <input type="search" id="searchInput" placeholder="Search by company, job title or city — e.g. TCS, Bengaluru, Walk-in" aria-label="Search jobs" />
       <button id="clearSearch">Clear</button>
     </div>
-    <div class="search-note" id="searchNote">Type karte hi neeche ki saari lists filter ho jayengi.</div>
+    <div class="search-note" id="searchNote">Start typing and all lists below will filter instantly.</div>
   </div>
 </nav>
 
 <div class="wrap" id="homeView">
 
-  <h2 class="pagetitle">Private Job 2026 – PrivateJob.com – Private Jobs – Latest Private Vacancy</h2>
-  <p class="welcome">Welcome to PrivateJob — Private Job Portal 2026 | Latest Private Jobs, Walk-in Interviews &amp; Fresher Hiring Updates</p>
-  <p class="dateline">Last Updated : Sunday, 06 December 2026 &nbsp;|&nbsp; Aaj ke naye walk-in aur off-campus drives neeche diye gaye hain</p>
+  <h2 class="pagetitle">Private Jobs 2026 — Latest Private Company Vacancies</h2>
+  <p class="welcome">Welcome to PrivateJob — your private job portal for 2026: latest private jobs, walk-in interviews and fresher hiring updates.</p>
+  <p class="dateline">Last Updated: Sunday, 6 December 2026 &nbsp;|&nbsp; New walk-ins and off-campus drives are listed below.</p>
 
-  <!-- ============ LinkedIn Top Recruiters (sabse upar) ============ -->
-  <section class="box" id="linkedin" style="margin-bottom:16px;">
+  <section class="box" id="linkedin" style="margin-bottom:18px;">
     <h3>LinkedIn Top Recruiters — Latest Jobs</h3>
-    <p style="margin:8px 14px 0;font-size:14px;line-height:1.6;">LinkedIn India par sabse zyada hire karne wali top companies / recruiters ki latest openings — sabse pehle yahi check karein. Kisi bhi company par click karke poori jaankari dekhein.</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 18px;" class="recruit-grid">
+    <p class="section-intro">Latest openings from the top companies and recruiters hiring most actively on LinkedIn India. Check these first — click any company to see full details.</p>
+    <div class="recruit-grid">
       <ul class="joblist">
         <li><a data-job="tcs">TCS — NQT 2026, Ninja / Digital / Prime (Pan India)</a> <span class="newtag">NEW</span></li>
         <li><a data-job="infosys">Infosys — System Engineer, Specialist Programmer</a> <span class="newtag">NEW</span></li>
@@ -214,42 +220,36 @@
         <li><a data-job="icici">ICICI Bank — Relationship / Officer Roles</a></li>
       </ul>
     </div>
-    <p class="no-match">Is section me kuch nahi mila.</p>
+    <p class="no-match">Nothing found in this section.</p>
     <div class="viewmore"><a href="#linkedin" data-viewmore>View More</a></div>
   </section>
 
-
-
-  <!-- Trending links -->
   <div class="trend">
-    <a href="#latest-jobs" data-job="tcs">TCS NQT 2026 Apply Online</a><span class="sep">||</span>
+    <a href="#latest-jobs" data-job="tcs">TCS NQT 2026 — Apply Online</a><span class="sep">||</span>
     <a href="#latest-jobs" data-job="infosys">Infosys System Engineer Hiring</a><span class="sep">||</span>
-    <a href="#walkin" data-job="hclwalkin">HCLTech Walk-in Noida 8 Dec</a><br/>
+    <a href="#walkin" data-job="hclwalkin">HCLTech Walk-in, Noida — 8 Dec</a><br/>
     <a href="#latest-jobs" data-job="cognizant">Cognizant GenC Recruitment 2027</a><span class="sep">||</span>
-    <a href="#walkin" data-job="uniqlo">UNIQLO Walk-in Mumbai 11 Dec</a><span class="sep">||</span>
-    <a href="#results" data-job="tcsresult">TCS NQT Shortlist Check</a><br/>
-    <a href="#latest-jobs" data-job="deloitte">Deloitte Analyst Bengaluru</a><span class="sep">||</span>
-    <a href="#latest-jobs" data-job="accenture">Accenture Web Developer Mumbai</a><span class="sep">||</span>
-    <a href="#internship" data-job="zebra">Zebra Intern Bengaluru</a>
+    <a href="#walkin" data-job="uniqlo">UNIQLO Walk-in, Mumbai — 11 Dec</a><span class="sep">||</span>
+    <a href="#results" data-job="tcsresult">TCS NQT Shortlist — Check Status</a><br/>
+    <a href="#latest-jobs" data-job="deloitte">Deloitte Analyst, Bengaluru</a><span class="sep">||</span>
+    <a href="#latest-jobs" data-job="accenture">Accenture Web Developer, Mumbai</a><span class="sep">||</span>
+    <a href="#internship" data-job="zebra">Zebra Intern, Bengaluru</a>
   </div>
 
-  <!-- Coloured tiles -->
   <div class="tiles" role="group" aria-label="Top hiring drives">
-    <button class="tile t1" data-job="tcs">TCS NQT 2026 Apply Online</button>
-    <button class="tile t2" data-job="infosys">Infosys System Engineer Apply Online</button>
-    <button class="tile t3" data-job="wipro">Wipro Elite NTH Apply Online</button>
-    <button class="tile t4" data-job="hcltech">HCLTech GET Apply Online</button>
-    <button class="tile t5" data-job="cognizant">Cognizant GenC 2027 Apply Online</button>
-    <button class="tile t6" data-job="accenture">Accenture Hiring Apply Online</button>
-    <button class="tile t7" data-job="deloitte">Deloitte Analyst Apply Online</button>
-    <button class="tile t8" data-job="cisco">Cisco Software Engineer Apply Online</button>
+    <button class="tile t1" data-job="tcs">TCS NQT 2026 — Apply Online</button>
+    <button class="tile t2" data-job="infosys">Infosys System Engineer — Apply Online</button>
+    <button class="tile t3" data-job="wipro">Wipro Elite NTH — Apply Online</button>
+    <button class="tile t4" data-job="hcltech">HCLTech GET — Apply Online</button>
+    <button class="tile t5" data-job="cognizant">Cognizant GenC 2027 — Apply Online</button>
+    <button class="tile t6" data-job="accenture">Accenture Hiring — Apply Online</button>
+    <button class="tile t7" data-job="deloitte">Deloitte Analyst — Apply Online</button>
+    <button class="tile t8" data-job="cisco">Cisco Software Engineer — Apply Online</button>
   </div>
 
-  <!-- ============ ROW 1 : Result | Interview Call | Latest Jobs ============ -->
   <div class="boxrow">
-
     <section class="box" id="results">
-      <h3>Result</h3>
+      <h3>Results</h3>
       <ul class="joblist">
         <li><a data-job="tcsresult">TCS NQT 2026 Interview Shortlist — Check Status</a> <span class="newtag">NEW</span></li>
         <li><a data-job="infosysresult">Infosys InfyTQ / Systems Engineer Shortlist — Check Status</a> <span class="newtag">NEW</span></li>
@@ -262,12 +262,12 @@
         <li><a data-job="wiproresult">Wipro Turbo Selection List — Check Status</a></li>
         <li><a data-job="cognizantresult">Cognizant Analyst Trainee Selection Status</a></li>
       </ul>
-      <p class="no-match">Is section me koi result nahi mila.</p>
+      <p class="no-match">No result found in this section.</p>
       <div class="viewmore"><a href="#results" data-viewmore>View More</a></div>
     </section>
 
     <section class="box" id="walkin">
-      <h3>Interview Call</h3>
+      <h3>Interview Calls</h3>
       <ul class="joblist">
         <li><a data-job="hclwalkin">HCLTech Accounts Payable Walk-in — Noida, 8 Dec 2026</a> <span class="newtag">NEW</span></li>
         <li><a data-job="uniqlo">UNIQLO Retail Associate Walk-in — Mumbai, 11 Dec 2026</a> <span class="newtag">NEW</span></li>
@@ -284,7 +284,7 @@
         <li><a data-job="delhivery">Delhivery Warehouse Executive Walk-in — Bhiwandi</a></li>
         <li><a data-job="enoah">eNoah iSolution Medical Underwriter — Coimbatore, ₹2.25–3 LPA</a></li>
       </ul>
-      <p class="no-match">Is section me koi walk-in nahi mila.</p>
+      <p class="no-match">No walk-in found in this section.</p>
       <div class="viewmore"><a href="#walkin" data-viewmore>View More</a></div>
     </section>
 
@@ -308,27 +308,25 @@
         <li><a data-job="hpe">HPE Sales Processing Analyst — Bengaluru (0–2 Years)</a></li>
         <li><a data-job="meesho">Meesho Assistant Manager – Finance (CA Fresher) — Bengaluru</a></li>
       </ul>
-      <p class="no-match">Is section me koi job nahi mili.</p>
+      <p class="no-match">No job found in this section.</p>
       <div class="viewmore"><a href="#latest-jobs" data-viewmore>View More</a></div>
     </section>
   </div>
 
-  <!-- ============ ROW 2 : Shortlist | Syllabus | Internship ============ -->
   <div class="boxrow">
-
     <section class="box" id="shortlist">
       <h3>Shortlist</h3>
       <ul class="joblist">
         <li><a data-job="tcsresult">TCS Ninja Shortlist — Batch 2025 / 2026</a> <span class="newtag">NEW</span></li>
         <li><a data-job="infosysresult">Infosys Mysuru Training Batch Shortlist</a></li>
         <li><a data-job="cognizantresult">Cognizant GenC Elevate Shortlist</a></li>
-        <li><a data-job="hclresult">HCLTech TechBee Shortlist — After 12th</a></li>
-        <li><a data-job="accentureresult">Accenture ASE Shortlist — Check Mail Status</a></li>
+        <li><a data-job="hclresult">HCLTech TechBee Shortlist — After Class 12</a></li>
+        <li><a data-job="accentureresult">Accenture ASE Shortlist — Check Email Status</a></li>
         <li><a data-job="wiproresult">Wipro WILP Shortlist — BCA / B.Sc Batch</a></li>
         <li><a data-job="tcsresult">TCS Ignite Shortlist — Science Graduates</a></li>
         <li><a data-job="infosysresult">Infosys Digital Specialist Engineer Shortlist</a></li>
       </ul>
-      <p class="no-match">Is section me kuch nahi mila.</p>
+      <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#shortlist" data-viewmore>View More</a></div>
     </section>
 
@@ -344,12 +342,12 @@
         <li><a data-job="wiprosyllabus">AMCAT Pattern — BPO / Voice Process Selection Test</a></li>
         <li><a data-job="cognizantsyllabus">BPO Voice Process — Communication Round Pattern</a></li>
       </ul>
-      <p class="no-match">Is section me kuch nahi mila.</p>
+      <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#syllabus" data-viewmore>View More</a></div>
     </section>
 
     <section class="box" id="internship">
-      <h3>Internship</h3>
+      <h3>Internships</h3>
       <ul class="joblist">
         <li><a data-job="zebra">Zebra Technologies Software Engineering Intern 2027 — Bengaluru</a> <span class="newtag">NEW</span></li>
         <li><a data-job="canonical">Canonical Graduate Software Engineer — Globally Remote</a> <span class="newtag">NEW</span></li>
@@ -360,14 +358,12 @@
         <li><a data-job="canonical">Remote Internships 2026 — Work From Home Intern Roles</a></li>
         <li><a data-job="vodafone">Apprentice Jobs 2026 — Diploma / Engineering Freshers</a></li>
       </ul>
-      <p class="no-match">Is section me kuch nahi mila.</p>
+      <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#internship" data-viewmore>View More</a></div>
     </section>
   </div>
 
-  <!-- ============ ROW 3 : WFH | Jobs by City | Top Companies ============ -->
   <div class="boxrow">
-
     <section class="box" id="wfh">
       <h3>Work From Home</h3>
       <ul class="joblist">
@@ -376,9 +372,9 @@
         <li><a data-job="qualys">Rezifi Fresher Software Engineer — 100% Remote, ₹12–15 LPA</a></li>
         <li><a data-job="tp">Remote Customer Support Jobs — Voice / Chat Process</a></li>
         <li><a data-job="omega">Remote Healthcare Process Jobs — AR / Medical Coding</a></li>
-        <li><a data-job="cisco">Hybrid Jobs Bengaluru — IT / Software Roles</a></li>
+        <li><a data-job="cisco">Hybrid Jobs in Bengaluru — IT / Software Roles</a></li>
       </ul>
-      <p class="no-match">Is section me kuch nahi mila.</p>
+      <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#wfh" data-viewmore>View More</a></div>
     </section>
 
@@ -393,14 +389,14 @@
         <li><a data-job="qualys">Private Jobs in Pune — Software, QA, Support</a></li>
         <li><a data-job="united">Private Jobs in Gurugram — Analyst, Banking, BPO</a></li>
       </ul>
-      <p class="no-match">Is section me kuch nahi mila.</p>
+      <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#bycity" data-viewmore>View More</a></div>
     </section>
 
     <section class="box" id="companies">
       <h3>Top Companies</h3>
       <ul class="joblist">
-        <li><a data-job="tcs">TCS Careers — India ki sabse badi private employer</a></li>
+        <li><a data-job="tcs">TCS Careers — India's largest private employer</a></li>
         <li><a data-job="infosys">Infosys Careers — Systems Engineer, Specialist Programmer</a></li>
         <li><a data-job="wipro">Wipro Careers — Elite, Turbo, WILP</a></li>
         <li><a data-job="hcltech">HCLTech Careers — GET, TechBee</a></li>
@@ -409,21 +405,20 @@
         <li><a data-job="deloitte">Deloitte Careers — Analyst, Consulting</a></li>
         <li><a data-job="cisco">Cisco Careers — Software Engineer</a></li>
       </ul>
-      <p class="no-match">Is section me kuch nahi mila.</p>
+      <p class="no-match">Nothing found in this section.</p>
       <div class="viewmore"><a href="#companies" data-viewmore>View More</a></div>
     </section>
   </div>
 
-  <!-- ============ DETAIL (post page) ============ -->
   <article id="detail" aria-live="polite">
     <div class="d-head">
       <h2 id="dTitle"></h2>
-      <div class="postdate">Post Date / Walk-in Date : <span id="dDate"></span> &nbsp;|&nbsp; Company : <span id="dCompany"></span></div>
+      <div class="postdate">Post Date / Walk-in Date: <span id="dDate"></span> &nbsp;|&nbsp; Company: <span id="dCompany"></span></div>
     </div>
     <div class="shortinfo" id="dShort"></div>
     <div class="applyrow">
-      <a class="apply-big" id="dApplyBig" href="#" target="_blank" rel="noopener">Apply Online — Company Ki Official Website Par Jaayein</a>
-      <div class="apply-note">Apply dabate hi aap seedha company ke official careers page par jayenge — wahi se asli form bharein.</div>
+      <a class="apply-big" id="dApplyBig" href="#" target="_blank" rel="noopener">Apply Online — Go to the Company's Official Website</a>
+      <div class="apply-note">Clicking Apply takes you directly to the company's official careers page, where you can submit the real application form.</div>
     </div>
     <div class="tables">
       <div class="tcell"><h4>Important Dates</h4><ul id="dDates"></ul></div>
@@ -433,54 +428,51 @@
       <h4 id="dTableTitle">Vacancy Details</h4>
       <table class="dt"><thead><tr><th>Post / Role Name</th><th>Location</th><th>Experience</th><th>Eligibility</th></tr></thead><tbody id="dRows"></tbody></table>
     </div>
-    <div class="howto"><h4>How to Apply / Kaise Apply Karein</h4><div id="dHow"></div></div>
+    <div class="howto"><h4>How to Apply</h4><div id="dHow"></div></div>
     <div class="implinks">
-      <h4>Some Useful Important Links</h4>
+      <h4>Useful Important Links</h4>
       <table>
-        <tr><td>Apply Online (Official Website)</td><td><a class="btn-green" id="dApply" href="#" target="_blank" rel="noopener">Click Here — Official Page Par Apply Karein</a></td></tr>
+        <tr><td>Apply Online (Official Website)</td><td><a class="btn-green" id="dApply" href="#" target="_blank" rel="noopener">Click Here — Apply on the Official Page</a></td></tr>
         <tr><td>Official Careers Page</td><td><a class="btn-blue" id="dOfficial" href="#" target="_blank" rel="noopener"></a></td></tr>
-        <tr><td>Join for Job Alerts</td><td><a class="btn-red" href="#/">PrivateJob Home — Roz naye updates check karein</a></td></tr>
+        <tr><td>Job Alerts</td><td><a class="btn-red" href="#/">PrivateJob Home — Check New Updates Daily</a></td></tr>
       </table>
     </div>
-    <button class="close-detail" id="closeDetail">✕ Band Karein / Close</button>
+    <button class="close-detail" id="closeDetail">&#10005; Close</button>
   </article>
 
-  <!-- ============ BOTTOM CONTENT ============ -->
   <section class="content-sec">
-    <h2>PrivateJob : Private Jobs 2026, Latest Private Company Vacancy, Walk-in Interview Updates</h2>
-    <p><b>PrivateJob</b> par aapko India ki top private companies ki latest bhartiyan ek hi jagah milti hain — bilkul usi style me jisme aap sarkari job portals dekhne ke aadi hain: <b>Latest Jobs, Interview Call (Walk-in), Result / Shortlist, Syllabus (Test Pattern) aur Internship</b> — har section alag box me, har job ki poori jaankari ke saath. TCS, Infosys, Wipro, HCLTech, Cognizant, Accenture, Deloitte aur Cisco jaisi badi companies ke off-campus drives se lekar BPO, banking, healthcare aur retail ke walk-in interviews tak — sab kuch yahan listed hai.</p>
-    <h3>Private Job Result / Shortlist Kaise Check Karein?</h3>
-    <p>Sarkari jobs ki tarah private companies koi gazette result nahi nikaalti. Selection ka status aapko company ke <b>official careers portal</b> par login karke ya apne registered email par aaye interview / offer mail se milta hai. Upar <b>Result</b> box me har badi drive ke status-check link diye gaye hain — kisi bhi link par click karke aapko step-by-step pata chalega ki status kahan aur kaise check karna hai. Dhyaan dein: koi bhi genuine company job ke badle paise nahi maangti — agar koi fees maange to woh fraud hai.</p>
-    <h3>Walk-in Interview Ke Liye Kya Le Jaayein?</h3>
-    <p>Walk-in interview me jaate samay updated resume ki 2–3 copies, passport size photos, 10th / 12th / graduation ke marksheets aur certificates (original + photocopy), Aadhaar / PAN card aur agar experience hai to relieving / experience letter zaroor le jaayein. Interview Call box me har walk-in ki date, city aur salary pehle se di gayi hai — jaane se pehle company ke HR se venue aur timing confirm kar lena sabse surakshit rehta hai.</p>
-    <h3>Fresher Jobs 2026 — Sabse Zyada Hiring Kahan Ho Rahi Hai?</h3>
-    <p>2026 me IT services companies sabse zyada freshers hire kar rahi hain. TCS apne NQT ke through lagbhag 40,000 freshers lene ka target rakh raha hai, Infosys 20,000+ graduates onboard kar raha hai, aur Wipro, HCLTech, Cognizant aur Accenture bhi bade batch le rahe hain. Fresher packages aam taur par ₹3.36–3.6 LPA se shuru hote hain, jabki Digital / Specialist tracks par ₹7–11 LPA tak mil sakta hai. Salary ke ye aankde recent industry reports par aadharit sanketik (indicative) hain — final offer company ke letter me hi confirm hota hai.</p>
+    <h2>PrivateJob: Private Jobs 2026, Latest Private Company Vacancies and Walk-in Interview Updates</h2>
+    <p><b>PrivateJob</b> brings you the latest openings from India's top private companies in one place, in the clear format you expect: <b>Latest Jobs, Interview Calls (Walk-ins), Results / Shortlists, Syllabus (Test Patterns) and Internships</b> — each in its own section, with full details for every job. From off-campus drives at TCS, Infosys, Wipro, HCLTech, Cognizant, Accenture, Deloitte and Cisco to walk-in interviews in BPO, banking, healthcare and retail, everything is listed here.</p>
+    <h3>How to Check a Private Job Result or Shortlist</h3>
+    <p>Unlike government jobs, private companies do not publish a gazette result. You can check your selection status by signing in to the company's <b>official careers portal</b> or through the interview / offer email sent to your registered email address. The <b>Results</b> box above has status-check links for every major drive — click any link for step-by-step guidance on where and how to check. Remember: no genuine company charges money for a job. If anyone asks for a fee, it is fraud.</p>
+    <h3>What to Carry for a Walk-in Interview</h3>
+    <p>Bring 2–3 copies of your updated resume, passport-size photographs, your Class 10 / 12 / graduation marksheets and certificates (originals plus photocopies), Aadhaar / PAN card, and — if you have experience — your relieving or experience letter. Every walk-in in the Interview Calls box lists the date, city and salary in advance. Confirm the venue and timing with the company's HR before you travel.</p>
+    <h3>Fresher Jobs 2026 — Where Is Hiring Strongest?</h3>
+    <p>In 2026, IT services companies are hiring the most freshers. TCS is targeting around 40,000 freshers through NQT, Infosys is onboarding 20,000+ graduates, and Wipro, HCLTech, Cognizant and Accenture are also taking large batches. Fresher packages typically start at ₹3.36–3.6 LPA, while Digital / Specialist tracks can reach ₹7–11 LPA. These figures are indicative, based on recent industry reports — your final offer is confirmed only in the company's offer letter.</p>
     <div class="faq">
-      <h3>FAQ — Aksar Poochhe Jaane Wale Sawaal</h3>
-      <p><b>Q. PrivateJob par job ke liye apply karne ki koi fees hai?</b><br/>Nahi. Yahan saari jaankari free hai, aur asli application hamesha company ki official careers website par free me hoti hai.</p>
-      <p><b>Q. Walk-in interview aur off-campus drive me kya farak hai?</b><br/>Walk-in me aap bina pehle apply kiye diye gaye venue par seedha interview dene jaate hain. Off-campus drive me pehle online apply / test hota hai, phir shortlist hone par interview call aata hai.</p>
-      <p><b>Q. Kya 12th pass ke liye bhi private jobs hain?</b><br/>Haan — BPO / customer support, retail, warehouse aur HCLTech TechBee jaise programs 12th pass aur diploma candidates ke liye bhi khule hote hain. Har listing me eligibility saaf likhi hoti hai.</p>
-      <p><b>Q. Ye jaankari kab update hui?</b><br/>Is page ki listings 06 December 2026 ko taaza sources se li gayi hain. Walk-in dates samay ke saath badal sakti hain, isliye jaane se pehle company ke official page par dobara confirm karein.</p>
+      <h3>FAQ — Frequently Asked Questions</h3>
+      <p><b>Q. Is there any fee to apply for a job through PrivateJob?</b><br/>No. All information here is free, and the actual application on the company's official careers website is always free.</p>
+      <p><b>Q. What is the difference between a walk-in interview and an off-campus drive?</b><br/>In a walk-in, you go directly to the venue for an interview without applying first. In an off-campus drive, you apply and take a test online first, and you receive an interview call only if you are shortlisted.</p>
+      <p><b>Q. Are there private jobs for Class 12 pass candidates?</b><br/>Yes — BPO / customer support, retail, warehouse roles and programs such as HCLTech TechBee are open to Class 12 pass and diploma candidates. Eligibility is clearly stated in every listing.</p>
+      <p><b>Q. When was this information updated?</b><br/>The listings on this page were taken from fresh sources on 6 December 2026. Walk-in dates can change, so always reconfirm on the company's official page before you go.</p>
     </div>
   </section>
 </div>
 
-<!-- ================= SUB-PAGES (category page + job detail page) ================= -->
 <div class="wrap" id="pageView" style="display:none">
   <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
   <div id="catPage"></div>
 </div>
 
-<!-- ================= FOOTER ================= -->
 <footer>
   <div class="foot-in">
     <div>
       <h4>Quick Links</h4>
       <ul>
         <li><a href="#/latest-jobs">Latest Jobs</a></li>
-        <li><a href="#/walkin">Walk-in Interview</a></li>
+        <li><a href="#/walkin">Walk-in Interviews</a></li>
         <li><a href="#/results">Results / Shortlist</a></li>
-        <li><a href="#/internship">Internship</a></li>
+        <li><a href="#/internship">Internships</a></li>
         <li><a href="#/wfh">Work From Home Jobs</a></li>
       </ul>
     </div>
@@ -509,73 +501,69 @@
       <ul>
         <li><a href="#/syllabus">Test Pattern / Syllabus</a></li>
         <li><a href="#/">Interview Tips</a></li>
-        <li><a href="#/">Resume Kaise Banayein</a></li>
-        <li><a href="#/">Fraud Se Bachein</a></li>
+        <li><a href="#/">How to Build a Resume</a></li>
+        <li><a href="#/">Avoid Job Fraud</a></li>
       </ul>
     </div>
   </div>
-  <div class="copy">© 2026 PrivateJob — Private sector job jaankari ke liye. Saari listings public sources se li gayi hain; apply karne se pehle company ki official website par verify karein. PrivateJob kisi company ki official website nahi hai.</div>
+  <div class="copy">&copy; 2026 PrivateJob — Private sector job information. All listings are taken from public sources; please verify on the company's official website before applying. PrivateJob is not the official website of any company.</div>
 </footer>
 
 <script>
 function J(o){ return o; }
 var DATA = {
-  tcs: J({title:"TCS NQT Recruitment 2026 — Ninja / Digital / Prime", date:"December 2026 (NQT waves saal me 2–3 baar)", company:"Tata Consultancy Services (TCS)", short:"<b class='red'>Tata Consultancy Services</b> India ki sabse badi private employer hai aur TCS NQT (National Qualifier Test) ke through sabse zyada freshers hire karti hai. NQT score ke hisaab se teen tracks milte hain — <b>Ninja, Digital aur Prime</b>. 2025 aur 2026 batch ke BE / B.Tech / MCA / MSc candidates apply kar sakte hain.", dates:["Application shuru : NQT registration — TCS NextStep portal par","Test : TCS NQT (Online) — Verbal, Reasoning, Quantitative, Coding","Interview : Technical + Managerial + HR round","Joining : Offer ke baad batch-wise onboarding"], fee:["Application Fee : ₹0 — TCS kabhi fees nahi leta","Ninja : lagbhag ₹3.36 LPA","Digital : lagbhag ₹7 LPA","Prime : lagbhag ₹9–11 LPA (top scorers)"], rows:[["System Engineer — Ninja","Pan India","Fresher","BE/BTech/MCA/MSc, 60% throughout, no active backlogs"],["IT Analyst — Digital","Pan India","Fresher","High NQT score + strong coding"],["IT Analyst — Prime","Pan India","Fresher","Top NQT score + AI/ML / advanced skills"]], how:"1. TCS NextStep portal par register karein.<br/>2. NQT form bharein aur test dein.<br/>3. Score ke hisaab se Ninja / Digital / Prime interview call aayega.<br/>4. Saare rounds clear karne par offer letter email par milega.", official:"TCS NextStep Portal (nextstep.tcs.com) — official careers page par jaakar apply karein"}),
-  infosys: J({title:"Infosys System Engineer Recruitment 2027 — Pan India", date:"December 2026", company:"Infosys", short:"<b class='red'>Infosys</b> apne InfyTQ platform aur campus / off-campus drives ke through 20,000+ freshers onboard kar raha hai. Standard role <b>Systems Engineer</b> hai; strong coders ko <b>Digital Specialist Engineer</b> aur <b>Specialist Programmer</b> tracks milte hain. Training duniya ke sabse bade training campus — Mysuru — me hoti hai.", dates:["Application : Infosys Careers / InfyTQ par rolling basis","Assessment : InfyTQ certification + hiring test","Interview : Technical + HR","Training : Mysuru campus, batch-wise"], fee:["Application Fee : ₹0","Systems Engineer : lagbhag ₹3.6 LPA","Digital Specialist Engineer : lagbhag ₹6.25–9.5 LPA","Specialist Programmer : top coders ke liye isse zyada"], rows:[["Systems Engineer","Pan India","Fresher","BE/BTech/MCA, 65% ya 6.5 CGPA"],["Digital Specialist Engineer","Pan India","Fresher","Higher-difficulty assessment clear"],["Specialist Programmer","Pan India","Fresher","HackWithInfy / exceptional coding"]], how:"1. InfyTQ par account banayein aur certification complete karein.<br/>2. Infosys Careers par Systems Engineer role ke liye apply karein.<br/>3. Online test aur interview clear karein.<br/>4. Offer ke baad Mysuru training batch allot hota hai.", official:"Infosys Careers (infosys.com/careers) — official page par apply karein"}),
-  wipro: J({title:"Wipro Project Engineer Recruitment 2026 — Elite NTH / WILP", date:"December 2026", company:"Wipro", short:"<b class='red'>Wipro</b> freshers ko <b>Elite National Talent Hunt (NTH)</b> aur <b>WILP</b> programs se hire karta hai. High performers ko <b>Turbo</b> track par zyada package milta hai. WILP me kaam ke saath degree bhi poori hoti hai.", dates:["Application : Wipro Careers par drive-wise","Test : Online aptitude (AMCAT pattern) + coding","Interview : Technical + HR","Joining : Batch-wise"], fee:["Application Fee : ₹0","Project Engineer (Elite) : lagbhag ₹3.5 LPA","Turbo : lagbhag ₹6.5 LPA tak","WILP : stipend + sponsored degree"], rows:[["Project Engineer — Elite","Pan India","Fresher","BE/BTech/MBA, 60% throughout"],["Project Engineer — Turbo","Pan India","Fresher","High test score"],["WILP Scholar Trainee","Pan India","Fresher","BCA / B.Sc candidates"]], how:"1. Wipro Careers par Elite NTH / WILP drive ke liye register karein.<br/>2. Online test dein.<br/>3. Technical aur HR interview clear karein.", official:"Wipro Careers (careers.wipro.com) — official page par apply karein"}),
-  hcltech: J({title:"HCLTech Graduate Engineer Trainee Recruitment 2026", date:"December 2026", company:"HCLTech", short:"<b class='red'>HCLTech</b> campus aur off-campus drives se <b>Graduate Engineer Trainee (GET)</b> hire karta hai — software, infrastructure aur testing roles ke liye. 12th ke baad ke candidates ke liye <b>TechBee</b> program bhi hai.", dates:["Application : HCLTech Careers par rolling","Test : Online aptitude + coding","Interview : Technical + HR","Joining : Batch-wise"], fee:["Application Fee : ₹0","GET : lagbhag ₹3.5–4.5 LPA","TechBee : training stipend + job assurance program"], rows:[["Graduate Engineer Trainee","Pan India","Fresher","BE/BTech, 60% throughout"],["TechBee Scholar","Pan India","Fresher","Class 12th pass (recent batches)"],["Software Engineer Trainee","Pan India","Fresher","Coding test + interview"]], how:"1. HCLTech Careers par GET drive ke liye apply karein.<br/>2. Online test aur interviews clear karein.<br/>3. Offer aur joining formalities email par aati hain.", official:"HCLTech Careers (hcltech.com/careers) — official page par apply karein"}),
-  cognizant: J({title:"Cognizant GenC Recruitment 2027 — Freshers", date:"01 December 2026", company:"Cognizant", short:"<b class='red'>Cognizant</b> ne <b>GenC</b> aur <b>Analyst Trainee</b> recruitment 2026–27 freshers ke liye khola hai. Selection me aptitude test, technical assessment aur interview hota hai.", dates:["Post date : 01 Dec 2026","Application : Cognizant Careers India par online","Assessment : Aptitude + technical test","Interview : Shortlist ke baad"], fee:["Application Fee : ₹0","GenC / Analyst Trainee : package offer letter me confirm hota hai — careers page par check karein"], rows:[["Analyst Trainee","Pan India","Fresher","Any graduate — drive notice ke hisaab se"],["GenC (GenC Elevate)","Pan India","Fresher","Engineering / science graduates"]], how:"1. Cognizant Careers India par profile banayein.<br/>2. GenC / Analyst Trainee posting par apply karein.<br/>3. Assessment aur interview rounds clear karein.", official:"Cognizant Careers India — official page par apply karein"}),
-  deloitte: J({title:"Deloitte Analyst Recruitment 2026 — Bengaluru", date:"04 December 2026", company:"Deloitte", short:"<b class='red'>Deloitte</b> Bengaluru ke liye freshers ko <b>Analyst</b> role par hire kar raha hai. Big-4 firm me consulting / analyst career shuru karne ka accha mauka hai.", dates:["Post date : 04 Dec 2026","Application : Online — details official page par","Selection : Assessment + interviews"], fee:["Application Fee : ₹0","Salary : Role ke hisaab se — offer letter me confirm"], rows:[["Analyst","Bengaluru","Fresher","Graduate — strong academics + communication"]], how:"1. Upar diye Apply Online button se official page par posting kholein.<br/>2. Eligibility check karke online apply karein.<br/>3. Assessment aur interview ke liye email ka intezaar karein.", official:"Deloitte Careers — official page par apply karein"}),
-  accenture: J({title:"Accenture Web Developer Recruitment 2026 — Mumbai", date:"03 December 2026", company:"Accenture", short:"<b class='red'>Accenture</b> Mumbai ke liye freshers ko <b>Web Developer</b> role par hire kar raha hai. HTML, CSS, JavaScript ki basic samajh rakhne wale candidates ke liye upyukt hai.", dates:["Post date : 03 Dec 2026","Application : Online — details official page par","Selection : Assessment + interview"], fee:["Application Fee : ₹0","Salary : Offer letter me confirm"], rows:[["Web Developer","Mumbai","Fresher","Graduate + web technologies ki jaankari"]], how:"1. Official page par posting kholein.<br/>2. Online apply karein.<br/>3. Assessment / interview call ka intezaar karein.", official:"Accenture Careers — official page par apply karein"}),
-  cisco: J({title:"Cisco Software Engineer Recruitment 2026 — Bangalore & Hyderabad", date:"01 December 2026", company:"Cisco", short:"<b class='red'>Cisco</b> Bangalore aur Hyderabad ke liye freshers ko <b>Software Engineer</b> role par hire kar raha hai.", dates:["Post date : 01 Dec 2026","Application : Online — details official page par","Selection : Online test + technical interviews"], fee:["Application Fee : ₹0","Salary : Product company band — offer me confirm"], rows:[["Software Engineer","Bangalore / Hyderabad","Fresher","BE/BTech — CS/IT, strong DSA + programming"]], how:"1. Official page par posting kholein.<br/>2. Cisco careers par apply karein.<br/>3. Online test aur interviews clear karein.", official:"Cisco Careers — official page par apply karein"}),
-  zebra: J({title:"Zebra Technologies Software Engineering Intern 2027 — Bengaluru", date:"05 December 2026", company:"Zebra Technologies", short:"<b class='red'>Zebra Technologies</b> Bengaluru ke liye <b>Software Engineering Intern</b> (2027 batch) hire kar raha hai. Internship se PPO ka mauka mil sakta hai.", dates:["Post date : 05 Dec 2026","Note : Is internship ki application window 5 Dec 2026 ko khatm ho chuki hai","Application : Online — details official page par","Selection : Test + interviews"], fee:["Application Fee : ₹0","Stipend : Company policy ke hisaab se"], rows:[["Software Engineering Intern","Bengaluru","Student / Fresher","B.Tech CS/IT — 2027 batch"]], how:"1. Official page par posting kholein.<br/>2. Online apply karein.<br/>3. Test aur interview rounds clear karein.", official:"Zebra Technologies Careers — official page par apply karein"}),
-  akamai: J({title:"Akamai Software Engineer Recruitment 2026 — India (Remote)", date:"02 December 2026", company:"Akamai", short:"<b class='red'>Akamai</b> India me <b>Software Engineer</b> role ke liye freshers hire kar raha hai — ye role remote bhi available hai.", dates:["Post date : 02 Dec 2026","Application : Online","Selection : Test + interviews"], fee:["Application Fee : ₹0","Salary : Offer letter me confirm"], rows:[["Software Engineer","India (Remote)","Fresher","BE/BTech — CS, programming skills"]], how:"1. Official page par posting kholein.<br/>2. Online apply karein.", official:"Akamai Careers — official page par apply karein"}),
-  kone: J({title:"KONE Graduate Engineer Trainee (GET) 2026 — Chennai", date:"02 December 2026", company:"KONE", short:"<b class='red'>KONE</b> Chennai ke liye <b>Graduate Engineer Trainee</b> hire kar raha hai — core engineering freshers ke liye accha option.", dates:["Post date : 02 Dec 2026","Application : Online","Selection : Test + interview"], fee:["Application Fee : ₹0","Salary : Offer me confirm"], rows:[["Graduate Engineer Trainee","Chennai","Fresher","BE/BTech — Mechanical / Electrical / related"]], how:"1. Official page par posting kholein.<br/>2. Online apply karein.", official:"KONE Careers — official page par apply karein"}),
-  rockwell: J({title:"Rockwell Automation Trainee Recruitment 2026 — Chennai", date:"01 December 2026", company:"Rockwell Automation", short:"<b class='red'>Rockwell Automation</b> Chennai ke liye <b>Trainee</b> role par freshers hire kar raha hai.", dates:["Post date : 01 Dec 2026","Application : Online","Selection : Test + interview"], fee:["Application Fee : ₹0","Salary : Offer me confirm"], rows:[["Trainee","Chennai","Fresher","Engineering graduate"]], how:"1. Official page par posting kholein.<br/>2. Online apply karein.", official:"Rockwell Automation Careers — official page par apply karein"}),
-  pepsico: J({title:"PepsiCo Associate Analyst Recruitment 2026 — Hyderabad", date:"December 2026", company:"PepsiCo", short:"<b class='red'>PepsiCo</b> Hyderabad ke liye freshers ko <b>Associate Analyst</b> role par hire kar raha hai.", dates:["Application : Online","Selection : Assessment + interviews"], fee:["Application Fee : ₹0","Salary : Offer me confirm"], rows:[["Associate Analyst","Hyderabad","Fresher","Graduate — analytics / business background"]], how:"1. Official page par posting kholein.<br/>2. Online apply karein.", official:"PepsiCo Careers — official page par apply karein"}),
-  united: J({title:"United Airlines Associate Analyst Recruitment 2026 — Gurugram", date:"December 2026", company:"United Airlines", short:"<b class='red'>United Airlines</b> Gurugram office ke liye <b>Associate Analyst</b> hire kar raha hai.", dates:["Application : Online","Note : United ka careers portal 4–12 Dec 2026 tak maintenance me hai — job search / apply 13–15 Dec 2026 se dobara khulega","Selection : Assessment + interviews"], fee:["Application Fee : ₹0","Salary : Offer me confirm"], rows:[["Associate Analyst","Gurugram","Fresher","Graduate — analytical skills"]], how:"1. Official page par posting kholein.<br/>2. Online apply karein.", official:"United Airlines Careers — official page par apply karein"}),
-  qualys: J({title:"Qualys Software Engineer — Pune (0–4 Years)", date:"December 2026", company:"Qualys", short:"<b class='red'>Qualys</b> Pune ke liye <b>Software Engineer</b> (Req ID: R0004973) hire kar raha hai. Freshers aur interns bhi eligible hain.", dates:["Application : Online","Selection : Technical interviews"], fee:["Application Fee : ₹0","Salary : Offer me confirm"], rows:[["Software Engineer","Pune","0–4 Years","BE/BTech/ME/MTech/MCA — CS/Engineering"]], how:"1. Official page par requisition ID R0004973 se posting kholein.<br/>2. Online apply karein.", official:"Qualys Careers — official page par apply karein"}),
-  hpe: J({title:"HPE Sales Processing Analyst — Bengaluru (0–2 Years)", date:"December 2026", company:"Hewlett Packard Enterprise (HPE)", short:"<b class='red'>HPE</b> Bengaluru ke liye entry-level <b>Sales Processing Analyst</b> (Job ID: 1217728) hire kar raha hai.", dates:["Application : Online","Selection : Interviews"], fee:["Application Fee : ₹0","Salary : Offer me confirm"], rows:[["Sales Processing Analyst 1","Bengaluru","0–2 Years","Bachelor's — Business Management ya samkaksh"]], how:"1. HPE careers par Job ID 1217728 search karein.<br/>2. Online apply karein.", official:"HPE Careers — official page par apply karein"}),
-  meesho: J({title:"Meesho Assistant Manager – Finance (CA Fresher) — Bengaluru", date:"December 2026", company:"Meesho", short:"<b class='red'>Meesho</b> Bengaluru ke liye <b>Assistant Manager – Finance (Business Finance)</b> hire kar raha hai — 2025 / 2026 batch ke qualified CA freshers ke liye.", dates:["Application : Online","Selection : Interviews"], fee:["Application Fee : ₹0","Salary : Offer me confirm"], rows:[["Assistant Manager – Finance","Bengaluru","Fresher","Qualified CA — 2025 / 2026 batch, FP&A jaankari"]], how:"1. Meesho careers par role search karke apply karein.", official:"Meesho Careers — official page par apply karein"}),
-  canonical: J({title:"Canonical Graduate Software Engineer — Globally Remote", date:"December 2026", company:"Canonical", short:"<b class='red'>Canonical</b> (Ubuntu banane wali company) 2026 aur 2027 batch ke liye <b>Graduate Software Engineer</b> hire kar raha hai — 100% remote, poori duniya se apply kar sakte hain.", dates:["Application : Online","Selection : Written assessment + interviews"], fee:["Application Fee : ₹0","Perks : USD 2,000/year learning budget, 40 din annual leave (company ke anusaar)"], rows:[["Graduate Software Engineer","Remote (Global)","Fresher","2026 / 2027 batch graduates"]], how:"1. Canonical careers par Graduate Software Engineer role par apply karein.<br/>2. Written assessment aur interview process poora karein.", official:"Canonical Careers — official page par apply karein"}),
-  konovo: J({title:"Konovo Quality Assurance Intern — Bengaluru (Hybrid)", date:"December 2026", company:"Konovo", short:"<b class='red'>Konovo</b> Bengaluru (Whitefield, hybrid) ke liye <b>Quality Assurance Intern</b> hire kar raha hai.", dates:["Application : Online","Selection : Interviews"], fee:["Application Fee : ₹0","Stipend : Offer me confirm"], rows:[["Quality Assurance Intern","Bengaluru (Hybrid)","Fresher","Recent BE/BTech/MCA — CS/IT"]], how:"1. Konovo ke official Greenhouse board par QA Intern posting kholein aur apply karein.", official:"Konovo Careers — official page par apply karein"}),
-  vodafone: J({title:"Vodafone _VOIS Apprentice — Network Monitoring Engineer, Bengaluru", date:"December 2026", company:"Vodafone _VOIS", short:"<b class='red'>Vodafone _VOIS</b> Bengaluru ke liye <b>Apprentice – Network Monitoring Engineer</b> (ID: 1444115533) hire kar raha hai. 24x7 rotational shifts rahenge.", dates:["Application : Online","Selection : Interviews"], fee:["Application Fee : ₹0","Stipend / Salary : Offer me confirm"], rows:[["Apprentice — Network Monitoring","Bengaluru","Fresher","Engineering degree / diploma + basic networking (OSI, TCP/IP)"]], how:"1. Vodafone careers par ID 1444115533 search karke apply karein.", official:"Vodafone Careers — official page par apply karein"}),
-  inspired: J({title:"Inspired Infotech Associate QA Automation Engineer — Hyderabad", date:"December 2026", company:"Inspired Infotech", short:"<b class='red'>Inspired Infotech</b> Hyderabad ke liye <b>Associate QA Automation Engineer</b> (ID: IIT-IN-109) hire kar raha hai — full-time permanent role.", dates:["Application : Email / portal — subject me Job ID IIT-IN-109 likhein","Selection : Interviews"], fee:["Application Fee : ₹0","Salary : Offer me confirm"], rows:[["Associate QA Automation Engineer","Hyderabad","0–1 Year","BE/BTech ya MCA — Playwright, Selenium, Postman, Java/Python/JS"]], how:"1. Résumé career@inspiredinfotech.com par bhejein — email ke subject me Job ID IIT-IN-109 zaroor likhein.", official:"Inspired Infotech — official job page par apply karein"}),
-  amazon: J({title:"Amazon Recruitment 2026 — Latest Openings (LinkedIn Top Recruiter)", date:"December 2026 — openings rolling basis par", company:"Amazon", short:"<b class='red'>Amazon</b> LinkedIn India ke top recruiters me se ek hai. Bengaluru, Hyderabad, Chennai aur Delhi NCR me <b>Software Development Engineer (SDE)</b>, operations, customer service aur program / product roles par lagatar hiring hoti hai. Current live openings LinkedIn aur Amazon Jobs portal par sabse sahi milti hain — neeche diye tareeke se check karein.", dates:["Application : Amazon Jobs / LinkedIn par rolling basis","Selection : Online assessment + interview loops (role ke hisaab se)","Note : Koi specific last date yahan nahi di gayi hai — portal par live opening hi valid hai"], fee:["Application Fee : ₹0 — Amazon kabhi fees nahi leta","Salary : Role aur level ke hisaab se — offer letter me confirm hota hai"], rows:[["Software Development Engineer","Bengaluru / Hyderabad","Fresher–Experienced","BE/BTech — DSA, system design (level ke hisaab se)"],["Operations / Area Manager Roles","Pan India","Fresher–Experienced","Graduate — operations background"],["Customer Service Associate","Pan India / Virtual","Fresher","12th / Graduate — communication skills"]], how:"1. LinkedIn par 'Amazon' company page kholein aur Jobs tab dekhein.<br/>2. Ya Amazon Jobs portal par role search karke apply karein.<br/>3. Online assessment aur interview rounds clear karein.<br/>4. Dhyaan dein — sirf official portal se apply karein, kisi agent ko paise na dein.", official:"Amazon Jobs (amazon.jobs) aur LinkedIn — Amazon company page ke Jobs tab par live openings dekhein"}),
-  hdfc: J({title:"HDFC Bank Recruitment 2026 — Latest Openings (LinkedIn Top Recruiter)", date:"December 2026 — openings rolling basis par", company:"HDFC Bank", short:"<b class='red'>HDFC Bank</b> India ke sabse bade private banks me se hai aur LinkedIn ke top recruiters me shamil hai. Branch banking, relationship management, operations aur sales roles par poore India me hiring hoti hai. Freshers ke liye bank ke structured programs (jaise Future Bankers type programs) samay-samay par aate hain — live status official careers page par check karein.", dates:["Application : HDFC Bank Careers / LinkedIn par rolling basis","Selection : Online assessment + interview","Note : Program ki dates batch ke hisaab se badalti hain — careers page hi final source hai"], fee:["Application Fee : ₹0 — bank kabhi job ke badle fees nahi leta","Salary : Role ke hisaab se — offer letter me confirm"], rows:[["Relationship / Branch Banking Roles","Pan India","Fresher–Experienced","Graduate — banking / sales me ruchi"],["Operations Roles","Pan India","Fresher–Experienced","Graduate"],["Sales / Business Development","Pan India","Fresher–Experienced","Graduate — field sales ke liye taiyaar"]], how:"1. HDFC Bank Careers page ya LinkedIn par 'HDFC Bank' search karein.<br/>2. Apne city / role ke hisaab se opening chunein aur online apply karein.<br/>3. Assessment aur interview clear karein.<br/>4. Saavdhaan — bank ki naukri ke naam par fees maangne wale fraud hote hain.", official:"HDFC Bank Careers (hdfcbank.com/careers) aur LinkedIn company page par live openings dekhein"}),
-  flipkart: J({title:"Flipkart Recruitment 2026 — Latest Openings (LinkedIn Top Recruiter)", date:"December 2026 — openings rolling basis par", company:"Flipkart", short:"<b class='red'>Flipkart</b> LinkedIn India ke top recruiters me se ek hai. Bengaluru HQ ke tech / product / business roles ke alawa poore India me supply chain aur warehouse operations par badi hiring hoti hai. Live openings LinkedIn aur Flipkart careers page par milti hain.", dates:["Application : Flipkart Careers / LinkedIn par rolling basis","Selection : Assessment + interviews (role ke hisaab se)"], fee:["Application Fee : ₹0","Salary : Role ke hisaab se — offer me confirm"], rows:[["Tech / Product Roles (SDE, Analyst)","Bengaluru","Fresher–Experienced","BE/BTech / MBA — role ke hisaab se"],["Supply Chain / Warehouse Operations","Pan India","Fresher–Experienced","Graduate / diploma"],["Business / Category Roles","Bengaluru","Fresher–Experienced","Graduate / MBA"]], how:"1. LinkedIn par 'Flipkart' company page ke Jobs tab me openings dekhein.<br/>2. Ya Flipkart careers page par apply karein.<br/>3. Assessment aur interviews clear karein.", official:"Flipkart Careers aur LinkedIn company page par live openings dekhein"}),
-  techmahindra: J({title:"Tech Mahindra Recruitment 2026 — Latest Openings (LinkedIn Top Recruiter)", date:"December 2026 — openings rolling basis par", company:"Tech Mahindra", short:"<b class='red'>Tech Mahindra</b> LinkedIn ke top recruiters me se hai — IT services ke saath-saath customer support / BPO roles par Hyderabad, Pune, Noida aur Bengaluru me lagatar hiring hoti hai. Isi page ke Walk-in section me Tech Mahindra ke Hyderabad GIS/Mapping walk-in ki jaankari bhi di gayi hai.", dates:["Application : Tech Mahindra Careers / LinkedIn par rolling basis","Selection : Assessment + interviews (role ke hisaab se)"], fee:["Application Fee : ₹0","Salary : Role ke hisaab se — offer me confirm"], rows:[["Customer Support / BPO Roles","Hyderabad / Noida","Fresher–Experienced","Graduate — communication skills"],["IT / Software Roles","Pune / Bengaluru","Fresher–Experienced","BE/BTech — role ke hisaab se"]], how:"1. LinkedIn par 'Tech Mahindra' company page ke Jobs tab me openings dekhein.<br/>2. Careers page par apply karein.<br/>3. Assessment aur interviews clear karein.", official:"Tech Mahindra Careers aur LinkedIn company page par live openings dekhein"}),
-  icici: J({title:"ICICI Bank Recruitment 2026 — Latest Openings (LinkedIn Top Recruiter)", date:"December 2026 — openings rolling basis par", company:"ICICI Bank", short:"<b class='red'>ICICI Bank</b> India ke bade private banks me se hai aur LinkedIn ke top recruiters me shamil hai. Relationship management, branch banking aur operations roles par poore India me hiring hoti hai — live openings official careers page par milti hain.", dates:["Application : ICICI Bank Careers / LinkedIn par rolling basis","Selection : Online assessment + interview"], fee:["Application Fee : ₹0 — bank job ke badle fees nahi leta","Salary : Role ke hisaab se — offer me confirm"], rows:[["Relationship / Branch Roles","Pan India","Fresher–Experienced","Graduate"],["Operations Roles","Pan India","Fresher–Experienced","Graduate"]], how:"1. ICICI Bank Careers ya LinkedIn par openings dekhein.<br/>2. Online apply karein.<br/>3. Assessment aur interview clear karein.<br/>4. Fees maangne walo se saavdhaan — ye fraud hota hai.", official:"ICICI Bank Careers (icicibank.com/careers) aur LinkedIn company page par live openings dekhein"}),
-  /* ===== Walk-ins ===== */
-  hclwalkin: J({title:"HCLTech Walk-in Interview — Accounts Payable, Noida (8 Dec 2026)", date:"Walk-in : 08 December 2026", company:"HCLTech", short:"<b class='red'>HCLTech</b> Noida me <b>Accounts Payable</b> role ke liye freshers ka walk-in interview rakh raha hai. Bina pehle apply kiye seedha venue par interview de sakte hain.", dates:["Walk-in date : 08 December 2026","Reporting : Subah samay par venue pahunchein — HR se timing confirm karein","Documents : Resume, photos, marksheets, Aadhaar/PAN (original + copy)"], fee:["Application Fee : ₹0 — walk-in bilkul free hai","Salary : ₹2.5–3 LPA"], rows:[["Accounts Payable","Noida","Fresher","Commerce / finance background freshers"]], how:"1. Saare documents lekar 8 Dec ko venue pahunchein.<br/>2. Registration ke baad interview rounds honge.<br/>3. Jaane se pehle company ke official page par venue aur timing dobara confirm karein.", official:"Venue ki pushti HCLTech ke official page / HR se karein"}),
-  uniqlo: J({title:"UNIQLO Walk-in Interview — Retail Associate, Mumbai (11 Dec 2026)", date:"Walk-in : 11 December 2026", company:"UNIQLO", short:"<b class='red'>UNIQLO</b> Mumbai me <b>Retail Associate</b> ke liye walk-in kar raha hai — 0–4 saal experience wale candidates ja sakte hain.", dates:["Walk-in date : 11 December 2026","Documents : Resume, photos, ID proof, certificates"], fee:["Application Fee : ₹0","Salary : ₹4.25–4.75 LPA"], rows:[["Retail Associate","Mumbai","0–4 Years","Retail / customer-facing role me ruchi"]], how:"1. Documents ke saath venue pahunchein.<br/>2. Venue aur timing company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  medcode: J({title:"Medcode Walk-in Interview — Medical Coder, Coimbatore (4–12 Dec 2026)", date:"Walk-in : 04–12 December 2026", company:"Medcode", short:"<b class='red'>Medcode</b> Coimbatore me <b>Medical Coder</b> ke liye walk-in chala raha hai — life-science background walo ke liye accha mauka.", dates:["Walk-in : 04–12 December 2026","Documents : Resume, certificates, ID proof"], fee:["Application Fee : ₹0","Salary : ₹2–5 LPA"], rows:[["Medical Coder","Coimbatore","0–2 Years","Life science / pharma background"]], how:"1. Walk-in window me venue pahunchein.<br/>2. Details company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  agshealth: J({title:"AGS Health Walk-in — Trainee Process Associate (AR Caller), Chennai", date:"Walk-in : 03–11 December 2026", company:"AGS Health", short:"<b class='red'>AGS Health</b> Chennai me fresh graduates ke liye <b>Trainee Process Associate – AR Caller</b> ki mega walk-in drive chala raha hai.", dates:["Walk-in : 03–11 December 2026 (alag-alag batches)","Documents : Resume, ID proof, certificates"], fee:["Application Fee : ₹0","Salary : Not disclosed — interview me confirm karein"], rows:[["Trainee Process Associate — AR Caller","Chennai","0–2 Years","Fresh graduates, achhi English communication"]], how:"1. Documents lekar venue pahunchein.<br/>2. Date aur venue company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  statsperform: J({title:"Stats Perform Walk-in — Data Collection Analyst, Chennai (4–11 Dec)", date:"Walk-in : 04–11 December 2026", company:"Stats Systems India / Stats Perform", short:"<b class='red'>Stats Perform</b> Chennai me <b>Data Collection Analyst</b> ke liye walk-in kar raha hai — sports data operations role hai.", dates:["Walk-in : 04–11 December 2026","Documents : Resume, ID proof"], fee:["Application Fee : ₹0","Salary : Not disclosed"], rows:[["Data Collection Analyst","Chennai","0–1 Year","Freshers eligible"]], how:"1. Venue par documents ke saath pahunchein.<br/>2. Details company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  nlb: J({title:"NLB Services Walk-in — US Banking Operations, Noida (7 Dec 2026)", date:"Walk-in : 07 December 2026", company:"NLB Services", short:"<b class='red'>NLB Services</b> Noida me <b>US Banking Operations</b> role ke liye walk-in rakh raha hai.", dates:["Walk-in : 07 December 2026","Documents : Resume, ID proof, certificates"], fee:["Application Fee : ₹0","Salary : ₹1.75–3 LPA"], rows:[["US Banking Operations","Noida","0–1 Year","Graduates"]], how:"1. 7 Dec ko venue pahunchein.<br/>2. Venue company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  tp: J({title:"TP Walk-in — Customer Support Executive, Bengaluru (4–7 Dec 2026)", date:"Walk-in : 04–07 December 2026", company:"TP (Teleperformance)", short:"<b class='red'>TP</b> Bengaluru me <b>Customer Support Executive</b> ke liye walk-in kar raha hai. Note: listing me qualification ko lekar do alag jaankari hain — jaane se pehle HR se confirm karein.", dates:["Walk-in : 04–07 December 2026","Documents : Resume, ID proof"], fee:["Application Fee : ₹0","Salary : ₹2–2.5 LPA"], rows:[["Customer Support Executive","Bengaluru","Fresher","Graduation — HR se confirm karein"]], how:"1. Documents ke saath venue pahunchein.<br/>2. Qualification requirement pehle HR se confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  firstsource: J({title:"Firstsource Walk-in — International Voice Support, Bengaluru", date:"Walk-in : 04–05 December 2026", company:"Firstsource", short:"<b class='red'>Firstsource</b> Bengaluru (Whitefield) me <b>International Voice Support</b> ke liye walk-in kar raha hai. Note: is listing ke anusaar BE/B.Tech/B.Sc aur PG freshers eligible nahi hain — details pehle padhein.", dates:["Walk-in : 04–05 December 2026","Venue : Brigade Tech Gardens, Whitefield, Bengaluru"], fee:["Application Fee : ₹0","Salary : ₹3.75–6 LPA (ek aur listing me ₹1–4.25 LPA)"], rows:[["International Voice Support","Bengaluru","Fresher","Eligibility listing me saaf padhein — kuch degrees excluded hain"]], how:"1. Eligibility dhyaan se padhkar hi jaayein.<br/>2. Venue : Brigade Tech Gardens, Whitefield — jaane se pehle company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  taaltech: J({title:"Taal Tech Walk-in — PGET Aerospace Stress, Bengaluru (4–11 Dec)", date:"Walk-in : 04–11 December 2026 (Mon–Fri)", company:"Taal Tech India", short:"<b class='red'>Taal Tech</b> Bengaluru me <b>Post Graduate Engineer Trainee (PGET) – Stress Analysis</b> ke liye walk-in kar raha hai — aerospace domain ka core role.", dates:["Walk-in : 04–11 December 2026, Monday–Friday","Documents : Resume, PG certificates"], fee:["Application Fee : ₹0","Salary : ₹4 LPA"], rows:[["PGET — Stress Analysis Engineer","Bengaluru","Fresher","PG engineering — aerospace / mechanical stress"]], how:"1. Working days me venue pahunchein.<br/>2. Details company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  omega: J({title:"Omega Healthcare Walk-in — Process Executive, Hyderabad (3–11 Dec)", date:"Walk-in : 03–11 December 2026", company:"Omega Healthcare", short:"<b class='red'>Omega Healthcare</b> Hyderabad me <b>Process Executive</b> ke liye walk-in chala raha hai — US healthcare process.", dates:["Walk-in : 03–11 December 2026","Documents : Resume, ID proof"], fee:["Application Fee : ₹0","Salary : ₹1.5–2.75 LPA"], rows:[["Process Executive","Hyderabad","Fresher","Graduates"]], how:"1. Documents ke saath venue pahunchein.<br/>2. Date pehle company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  msn: J({title:"MSN Group Walk-in — Production OSD, Kothur (9 Dec 2026)", date:"Walk-in : 09 December 2026", company:"MSN Group", short:"<b class='red'>MSN Group</b> Kothur me <b>Production OSD</b> (pharma) role ke liye walk-in rakh raha hai.", dates:["Walk-in : 09 December 2026","Documents : Resume, certificates, ID proof"], fee:["Application Fee : ₹0","Salary : Not disclosed"], rows:[["Production OSD","Kothur","Fresher","Pharma production background"]], how:"1. 9 Dec ko venue pahunchein.<br/>2. Details company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  igt: J({title:"IGT Solutions Walk-in — Customer Service Executive (Banking), Gurugram", date:"Walk-in : 01–05 December 2026", company:"IGT Solutions", short:"<b class='red'>IGT Solutions</b> Gurugram me domestic banking <b>Customer Service Executive</b> ke liye mega walk-in drive chala raha hai.", dates:["Walk-in : 01–05 December 2026","Documents : Resume, ID proof"], fee:["Application Fee : ₹0","Salary : ₹1.75–2.5 LPA"], rows:[["Customer Service Executive — Banking","Gurugram","0–4 Years","Freshers bhi eligible"]], how:"1. Documents ke saath venue pahunchein.<br/>2. Details company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  delhivery: J({title:"Delhivery Walk-in — Warehouse Executive, Bhiwandi (2–5 Dec)", date:"Walk-in : 02–05 December 2026", company:"Delhivery", short:"<b class='red'>Delhivery</b> Bhiwandi me <b>Warehouse Executive</b> hire kar raha hai — warehouse operations aur shipment processing ka kaam rahega.", dates:["Walk-in : 02–05 December 2026","Documents : Resume, ID proof"], fee:["Application Fee : ₹0","Salary : Interview me confirm"], rows:[["Warehouse Executive","Bhiwandi","0–2 Years","Warehouse operations"]], how:"1. Venue par documents ke saath pahunchein.<br/>2. Details company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  enoah: J({title:"eNoah iSolution Walk-in — Medical Underwriter, Coimbatore (5 Dec)", date:"Walk-in : 05 December 2026", company:"eNoah iSolution India Pvt. Ltd.", short:"<b class='red'>eNoah iSolution</b> Coimbatore me <b>Medical Underwriter / Process Associate</b> ke liye walk-in rakh raha hai.", dates:["Walk-in : 05 December 2026","Documents : Resume, certificates"], fee:["Application Fee : ₹0","Salary : ₹2.25–3 LPA"], rows:[["Medical Underwriter / Process Associate","Coimbatore","0–1 Year","Freshers eligible"]], how:"1. 5 Dec ko venue pahunchein.<br/>2. Details company ke official page par confirm karein.", official:"Venue ki pushti company ke official page par karein"}),
-  /* ===== Results ===== */
-  tcsresult: J({title:"TCS NQT 2026 — Interview Shortlist / Result Status Kaise Check Karein", date:"Status : Company portal / email par", company:"TCS", short:"Private companies me result gazette me nahi aata. <b class='red'>TCS NQT</b> ka score aur shortlist status aapko <b>TCS NextStep portal</b> par login karke aur registered email par milta hai. Score ke hisaab se Ninja / Digital / Prime interview call aata hai.", dates:["NQT test ke baad scorecard email / portal par aata hai","Shortlist hone par interview schedule email par milta hai","Offer letter bhi email + portal par hi aata hai"], fee:["Status check : Bilkul free","Koi bhi genuine company result / job ke badle paise nahi maangti — fees maange to fraud samjhein"], rows:[["Ninja Shortlist","Pan India","—","NQT qualifying score"],["Digital / Prime Interview Call","Pan India","—","Advanced section me high score"]], how:"1. TCS NextStep portal par login karein.<br/>2. 'Track Application' / email inbox (spam folder bhi) check karein.<br/>3. Shortlist mail aane par diye gaye samay par interview dein.", official:"TCS NextStep Portal — wahi se status check karein"}),
-  infosysresult: J({title:"Infosys — InfyTQ / Systems Engineer Shortlist Status", date:"Status : Portal / email par", company:"Infosys", short:"<b class='red'>Infosys</b> ki shortlist <b>InfyTQ</b> aur registered email par aati hai. Specialist Programmer ke liye HackWithInfy ka result alag se announce hota hai.", dates:["Test ke baad shortlist mail aata hai","Interview schedule email par milta hai"], fee:["Status check : Free","Fees maange jaane par turant report karein — ye fraud hai"], rows:[["Systems Engineer Shortlist","Pan India","—","InfyTQ / hiring test score"],["Specialist Programmer Result","Pan India","—","HackWithInfy performance"]], how:"1. InfyTQ par login karke status dekhein.<br/>2. Email (spam sahit) check karein.", official:"InfyTQ / Infosys Careers — wahi se status check karein"}),
-  wiproresult: J({title:"Wipro Elite NLTH — Assessment Result / Shortlist Status", date:"Status : Portal / email par", company:"Wipro", short:"<b class='red'>Wipro</b> NLTH ka result aur Turbo shortlist registered email aur Wipro careers portal par milta hai.", dates:["Assessment ke baad shortlist mail","Interview schedule email par"], fee:["Status check : Free"], rows:[["Elite Shortlist","Pan India","—","Online test score"],["Turbo Selection","Pan India","—","High performers"]], how:"1. Wipro Careers par login karein.<br/>2. Email check karein.", official:"Wipro Careers — wahi se status check karein"}),
-  cognizantresult: J({title:"Cognizant GenC — Interview Result / Selection Status", date:"Status : Portal / email par", company:"Cognizant", short:"<b class='red'>Cognizant</b> GenC aur Analyst Trainee ka selection status registered email aur careers portal par milta hai.", dates:["Assessment ke baad interview shortlist mail","Final selection mail offer ke roop me aata hai"], fee:["Status check : Free"], rows:[["GenC Interview Shortlist","Pan India","—","Assessment score"],["Analyst Trainee Selection","Pan India","—","Interview performance"]], how:"1. Cognizant Careers par application status dekhein.<br/>2. Email check karein.", official:"Cognizant Careers India — wahi se status check karein"}),
-  hclresult: J({title:"HCLTech GET — Online Test Shortlist Status", date:"Status : Portal / email par", company:"HCLTech", short:"<b class='red'>HCLTech</b> GET aur TechBee ki shortlist email aur careers portal par aati hai.", dates:["Test ke baad shortlist mail","Interview schedule email par"], fee:["Status check : Free"], rows:[["GET Shortlist","Pan India","—","Online test score"],["TechBee Shortlist","Pan India","—","12th ke baad program test"]], how:"1. HCLTech Careers par status dekhein.<br/>2. Email check karein.", official:"HCLTech Careers — wahi se status check karein"}),
-  accentureresult: J({title:"Accenture — Interview Result / Selection Status", date:"Status : Portal / email par", company:"Accenture", short:"<b class='red'>Accenture</b> ke interview results candidate portal aur registered email par bheje jaate hain.", dates:["Har round ke baad status update email par","Offer letter portal par upload hota hai"], fee:["Status check : Free"], rows:[["ASE / Developer Selection","Pan India","—","Assessment + interview"]], how:"1. Accenture candidate portal par login karein.<br/>2. Email check karein.", official:"Accenture Careers — wahi se status check karein"}),
-  /* ===== Syllabus ===== */
-  tcssyllabus: J({title:"TCS NQT Syllabus & Test Pattern 2026", date:"Pattern : Online Test", company:"TCS NQT", short:"<b class='red'>TCS NQT</b> me Verbal Ability, Reasoning, Quantitative Aptitude aur Coding sections hote hain. Digital / Prime ke liye <b>Advanced section</b> (advanced coding) alag se hota hai — package ka farak isi score se padta hai.", dates:["Foundation section : Sabhi candidates ke liye","Advanced section : Digital / Prime ke liye"], fee:["Taiyaari : Aptitude + ek programming language (Java / Python / C) par pakad banayein"], rows:[["Verbal / Reasoning / Quant","Online","—","Foundation section"],["Coding (Foundation + Advanced)","Online","—","Advanced score = Digital / Prime"]], how:"1. Aptitude ki roz practice karein.<br/>2. Ek language me coding (arrays, strings, logic) taiyaar karein.<br/>3. Mock test dekar time management seekhein.", official:"TCS NextStep — test se pehle wahan ki instructions padhein"}),
-  infosyssyllabus: J({title:"Infosys InfyTQ Syllabus & Pattern 2026", date:"Pattern : Online Test", company:"Infosys InfyTQ", short:"<b class='red'>InfyTQ</b> me programming, DBMS aur problem solving par focus hota hai. Specialist Programmer ke liye HackWithInfy me tough coding problems aate hain.", dates:["InfyTQ certification : Saal bhar available","HackWithInfy : Coding competition format"], fee:["Taiyaari : DSA + DBMS + ek language"], rows:[["Programming / Problem Solving","Online","—","InfyTQ modules"],["Advanced Coding","Online","—","Specialist Programmer track"]], how:"1. InfyTQ learning modules poore karein.<br/>2. DSA ki practice karein.", official:"InfyTQ platform — wahan syllabus modules dekhein"}),
-  wiprosyllabus: J({title:"Wipro NLTH Test Pattern 2026", date:"Pattern : Online Test", company:"Wipro", short:"<b class='red'>Wipro NLTH</b> me aptitude, written English (essay) aur coding sections hote hain, phir technical aur HR interview.", dates:["Online test : Aptitude + English + Coding","Interviews : Technical + HR"], fee:["Taiyaari : Aptitude + essay writing + basic coding"], rows:[["Aptitude / English / Coding","Online","—","NLTH test"]], how:"1. Aptitude aur essay ki practice karein.<br/>2. Basic coding taiyaar rakhein.", official:"Wipro Careers — drive notice me pattern dekhein"}),
-  cognizantsyllabus: J({title:"Cognizant GenC Test Pattern 2026", date:"Pattern : Online Test", company:"Cognizant", short:"<b class='red'>Cognizant GenC</b> selection me aptitude test, technical assessment aur HR round hota hai. BPO roles me communication round sabse mahatvapurna hota hai.", dates:["Assessment : Aptitude + technical","Rounds : Technical + HR / communication"], fee:["Taiyaari : Aptitude + communication skills"], rows:[["Aptitude + Technical Assessment","Online","—","GenC"],["Communication Round","Voice process","—","BPO roles"]], how:"1. Aptitude practice karein.<br/>2. Communication round ke liye English speaking ki taiyaari karein.", official:"Cognizant Careers — drive notice dekhein"})
+  tcs: J({title:"TCS NQT Recruitment 2026 — Ninja / Digital / Prime", date:"December 2026 (NQT runs 2–3 times a year)", company:"Tata Consultancy Services (TCS)", short:"<b class='red'>Tata Consultancy Services</b> is India's largest private employer and hires the most freshers through TCS NQT (National Qualifier Test). Based on your NQT score, you are placed in one of three tracks — <b>Ninja, Digital or Prime</b>. BE / B.Tech / MCA / MSc candidates from the 2025 and 2026 batches can apply.", dates:["Applications open: NQT registration on the TCS NextStep portal","Test: TCS NQT (online) — Verbal, Reasoning, Quantitative, Coding","Interview: Technical + Managerial + HR rounds","Joining: Batch-wise onboarding after the offer"], fee:["Application Fee: ₹0 — TCS never charges a fee","Ninja: approx. ₹3.36 LPA","Digital: approx. ₹7 LPA","Prime: approx. ₹9–11 LPA (top scorers)"], rows:[["System Engineer — Ninja","Pan India","Fresher","BE/BTech/MCA/MSc, 60% throughout, no active backlogs"],["IT Analyst — Digital","Pan India","Fresher","High NQT score + strong coding"],["IT Analyst — Prime","Pan India","Fresher","Top NQT score + AI/ML / advanced skills"]], how:"1. Register on the TCS NextStep portal.<br/>2. Fill the NQT form and take the test.<br/>3. Based on your score, you will receive a Ninja / Digital / Prime interview call.<br/>4. Clear all rounds and your offer letter will arrive by email.", official:"TCS NextStep Portal (nextstep.tcs.com) — apply on the official careers page"}),
+  infosys: J({title:"Infosys System Engineer Recruitment 2027 — Pan India", date:"December 2026", company:"Infosys", short:"<b class='red'>Infosys</b> is onboarding 20,000+ freshers through the InfyTQ platform and campus / off-campus drives. The standard role is <b>Systems Engineer</b>; strong coders get the <b>Digital Specialist Engineer</b> and <b>Specialist Programmer</b> tracks. Training takes place at Mysuru, one of the world's largest corporate training campuses.", dates:["Applications: Infosys Careers / InfyTQ, on a rolling basis","Assessment: InfyTQ certification + hiring test","Interview: Technical + HR","Training: Mysuru campus, batch-wise"], fee:["Application Fee: ₹0","Systems Engineer: approx. ₹3.6 LPA","Digital Specialist Engineer: approx. ₹6.25–9.5 LPA","Specialist Programmer: higher, for top coders"], rows:[["Systems Engineer","Pan India","Fresher","BE/BTech/MCA, 65% or 6.5 CGPA"],["Digital Specialist Engineer","Pan India","Fresher","Clear the higher-difficulty assessment"],["Specialist Programmer","Pan India","Fresher","HackWithInfy / exceptional coding"]], how:"1. Create an account on InfyTQ and complete the certification.<br/>2. Apply for the Systems Engineer role on Infosys Careers.<br/>3. Clear the online test and interview.<br/>4. After the offer, your Mysuru training batch is allotted.", official:"Infosys Careers (infosys.com/careers) — apply on the official page"}),
+  wipro: J({title:"Wipro Project Engineer Recruitment 2026 — Elite NTH / WILP", date:"December 2026", company:"Wipro", short:"<b class='red'>Wipro</b> hires freshers through the <b>Elite National Talent Hunt (NTH)</b> and <b>WILP</b> programs. High performers move to the <b>Turbo</b> track with a higher package. Under WILP, you complete a degree while you work.", dates:["Applications: Drive-wise, on Wipro Careers","Test: Online aptitude (AMCAT pattern) + coding","Interview: Technical + HR","Joining: Batch-wise"], fee:["Application Fee: ₹0","Project Engineer (Elite): approx. ₹3.5 LPA","Turbo: up to approx. ₹6.5 LPA","WILP: stipend + sponsored degree"], rows:[["Project Engineer — Elite","Pan India","Fresher","BE/BTech/MBA, 60% throughout"],["Project Engineer — Turbo","Pan India","Fresher","High test score"],["WILP Scholar Trainee","Pan India","Fresher","BCA / B.Sc candidates"]], how:"1. Register for the Elite NTH / WILP drive on Wipro Careers.<br/>2. Take the online test.<br/>3. Clear the technical and HR interviews.", official:"Wipro Careers (careers.wipro.com) — apply on the official page"}),
+  hcltech: J({title:"HCLTech Graduate Engineer Trainee Recruitment 2026", date:"December 2026", company:"HCLTech", short:"<b class='red'>HCLTech</b> hires <b>Graduate Engineer Trainees (GET)</b> through campus and off-campus drives for software, infrastructure and testing roles. The <b>TechBee</b> program is also available for candidates who have completed Class 12.", dates:["Applications: Rolling, on HCLTech Careers","Test: Online aptitude + coding","Interview: Technical + HR","Joining: Batch-wise"], fee:["Application Fee: ₹0","GET: approx. ₹3.5–4.5 LPA","TechBee: training stipend + job-assurance program"], rows:[["Graduate Engineer Trainee","Pan India","Fresher","BE/BTech, 60% throughout"],["TechBee Scholar","Pan India","Fresher","Class 12 pass (recent batches)"],["Software Engineer Trainee","Pan India","Fresher","Coding test + interview"]], how:"1. Apply for the GET drive on HCLTech Careers.<br/>2. Clear the online test and interviews.<br/>3. Offer and joining formalities arrive by email.", official:"HCLTech Careers (hcltech.com/careers) — apply on the official page"}),
+  cognizant: J({title:"Cognizant GenC Recruitment 2027 — Freshers", date:"1 December 2026", company:"Cognizant", short:"<b class='red'>Cognizant</b> has opened <b>GenC</b> and <b>Analyst Trainee</b> recruitment for 2026–27 freshers. Selection includes an aptitude test, a technical assessment and an interview.", dates:["Post date: 1 Dec 2026","Applications: Online, on Cognizant Careers India","Assessment: Aptitude + technical test","Interview: After shortlisting"], fee:["Application Fee: ₹0","GenC / Analyst Trainee: package is confirmed in the offer letter — check the careers page"], rows:[["Analyst Trainee","Pan India","Fresher","Any graduate — as per the drive notice"],["GenC (GenC Elevate)","Pan India","Fresher","Engineering / science graduates"]], how:"1. Create a profile on Cognizant Careers India.<br/>2. Apply to the GenC / Analyst Trainee posting.<br/>3. Clear the assessment and interview rounds.", official:"Cognizant Careers India — apply on the official page"}),
+  deloitte: J({title:"Deloitte Analyst Recruitment 2026 — Bengaluru", date:"4 December 2026", company:"Deloitte", short:"<b class='red'>Deloitte</b> is hiring freshers for the <b>Analyst</b> role in Bengaluru — a strong opportunity to start a consulting / analyst career at a Big Four firm.", dates:["Post date: 4 Dec 2026","Applications: Online — see the official page for details","Selection: Assessment + interviews"], fee:["Application Fee: ₹0","Salary: Depends on the role — confirmed in the offer letter"], rows:[["Analyst","Bengaluru","Fresher","Graduate — strong academics + communication"]], how:"1. Open the posting on the official page using the Apply Online button above.<br/>2. Check eligibility and apply online.<br/>3. Wait for the assessment / interview email.", official:"Deloitte Careers — apply on the official page"}),
+  accenture: J({title:"Accenture Web Developer Recruitment 2026 — Mumbai", date:"3 December 2026", company:"Accenture", short:"<b class='red'>Accenture</b> is hiring freshers for the <b>Web Developer</b> role in Mumbai. Suitable for candidates with a basic understanding of HTML, CSS and JavaScript.", dates:["Post date: 3 Dec 2026","Applications: Online — see the official page for details","Selection: Assessment + interview"], fee:["Application Fee: ₹0","Salary: Confirmed in the offer letter"], rows:[["Web Developer","Mumbai","Fresher","Graduate + knowledge of web technologies"]], how:"1. Open the posting on the official page.<br/>2. Apply online.<br/>3. Wait for the assessment / interview call.", official:"Accenture Careers — apply on the official page"}),
+  cisco: J({title:"Cisco Software Engineer Recruitment 2026 — Bangalore & Hyderabad", date:"1 December 2026", company:"Cisco", short:"<b class='red'>Cisco</b> is hiring freshers for the <b>Software Engineer</b> role in Bangalore and Hyderabad.", dates:["Post date: 1 Dec 2026","Applications: Online — see the official page for details","Selection: Online test + technical interviews"], fee:["Application Fee: ₹0","Salary: Product-company band — confirmed in the offer"], rows:[["Software Engineer","Bangalore / Hyderabad","Fresher","BE/BTech — CS/IT, strong DSA + programming"]], how:"1. Open the posting on the official page.<br/>2. Apply on Cisco Careers.<br/>3. Clear the online test and interviews.", official:"Cisco Careers — apply on the official page"}),
+  zebra: J({title:"Zebra Technologies Software Engineering Intern 2027 — Bengaluru", date:"5 December 2026", company:"Zebra Technologies", short:"<b class='red'>Zebra Technologies</b> is hiring a <b>Software Engineering Intern</b> (2027 batch) in Bengaluru. The internship may lead to a PPO.", dates:["Post date: 5 Dec 2026","Note: The application window for this internship closed on 5 Dec 2026","Applications: Online — see the official page for details","Selection: Test + interviews"], fee:["Application Fee: ₹0","Stipend: As per company policy"], rows:[["Software Engineering Intern","Bengaluru","Student / Fresher","B.Tech CS/IT — 2027 batch"]], how:"1. Open the posting on the official page.<br/>2. Apply online.<br/>3. Clear the test and interview rounds.", official:"Zebra Technologies Careers — apply on the official page"}),
+  akamai: J({title:"Akamai Software Engineer Recruitment 2026 — India (Remote)", date:"2 December 2026", company:"Akamai", short:"<b class='red'>Akamai</b> is hiring freshers for the <b>Software Engineer</b> role in India — this role is also available remotely.", dates:["Post date: 2 Dec 2026","Applications: Online","Selection: Test + interviews"], fee:["Application Fee: ₹0","Salary: Confirmed in the offer letter"], rows:[["Software Engineer","India (Remote)","Fresher","BE/BTech — CS, programming skills"]], how:"1. Open the posting on the official page.<br/>2. Apply online.", official:"Akamai Careers — apply on the official page"}),
+  kone: J({title:"KONE Graduate Engineer Trainee (GET) 2026 — Chennai", date:"2 December 2026", company:"KONE", short:"<b class='red'>KONE</b> is hiring a <b>Graduate Engineer Trainee</b> in Chennai — a good option for core engineering freshers.", dates:["Post date: 2 Dec 2026","Applications: Online","Selection: Test + interview"], fee:["Application Fee: ₹0","Salary: Confirmed in the offer"], rows:[["Graduate Engineer Trainee","Chennai","Fresher","BE/BTech — Mechanical / Electrical / related"]], how:"1. Open the posting on the official page.<br/>2. Apply online.", official:"KONE Careers — apply on the official page"}),
+  rockwell: J({title:"Rockwell Automation Trainee Recruitment 2026 — Chennai", date:"1 December 2026", company:"Rockwell Automation", short:"<b class='red'>Rockwell Automation</b> is hiring freshers for the <b>Trainee</b> role in Chennai.", dates:["Post date: 1 Dec 2026","Applications: Online","Selection: Test + interview"], fee:["Application Fee: ₹0","Salary: Confirmed in the offer"], rows:[["Trainee","Chennai","Fresher","Engineering graduate"]], how:"1. Open the posting on the official page.<br/>2. Apply online.", official:"Rockwell Automation Careers — apply on the official page"}),
+  pepsico: J({title:"PepsiCo Associate Analyst Recruitment 2026 — Hyderabad", date:"December 2026", company:"PepsiCo", short:"<b class='red'>PepsiCo</b> is hiring freshers for the <b>Associate Analyst</b> role in Hyderabad.", dates:["Applications: Online","Selection: Assessment + interviews"], fee:["Application Fee: ₹0","Salary: Confirmed in the offer"], rows:[["Associate Analyst","Hyderabad","Fresher","Graduate — analytics / business background"]], how:"1. Open the posting on the official page.<br/>2. Apply online.", official:"PepsiCo Careers — apply on the official page"}),
+  united: J({title:"United Airlines Associate Analyst Recruitment 2026 — Gurugram", date:"December 2026", company:"United Airlines", short:"<b class='red'>United Airlines</b> is hiring an <b>Associate Analyst</b> for its Gurugram office.", dates:["Applications: Online","Note: United's careers portal is under maintenance from 4–12 Dec 2026 — job search / apply reopens around 13–15 Dec 2026","Selection: Assessment + interviews"], fee:["Application Fee: ₹0","Salary: Confirmed in the offer"], rows:[["Associate Analyst","Gurugram","Fresher","Graduate — analytical skills"]], how:"1. Open the posting on the official page.<br/>2. Apply online.", official:"United Airlines Careers — apply on the official page"}),
+  qualys: J({title:"Qualys Software Engineer — Pune (0–4 Years)", date:"December 2026", company:"Qualys", short:"<b class='red'>Qualys</b> is hiring a <b>Software Engineer</b> (Req ID: R0004973) in Pune. Freshers and interns are also eligible.", dates:["Applications: Online","Selection: Technical interviews"], fee:["Application Fee: ₹0","Salary: Confirmed in the offer"], rows:[["Software Engineer","Pune","0–4 Years","BE/BTech/ME/MTech/MCA — CS/Engineering"]], how:"1. Open the posting on the official page using requisition ID R0004973.<br/>2. Apply online.", official:"Qualys Careers — apply on the official page"}),
+  hpe: J({title:"HPE Sales Processing Analyst — Bengaluru (0–2 Years)", date:"December 2026", company:"Hewlett Packard Enterprise (HPE)", short:"<b class='red'>HPE</b> is hiring an entry-level <b>Sales Processing Analyst</b> (Job ID: 1217728) in Bengaluru.", dates:["Applications: Online","Selection: Interviews"], fee:["Application Fee: ₹0","Salary: Confirmed in the offer"], rows:[["Sales Processing Analyst 1","Bengaluru","0–2 Years","Bachelor's degree — Business Management or equivalent"]], how:"1. Search Job ID 1217728 on HPE Careers.<br/>2. Apply online.", official:"HPE Careers — apply on the official page"}),
+  meesho: J({title:"Meesho Assistant Manager – Finance (CA Fresher) — Bengaluru", date:"December 2026", company:"Meesho", short:"<b class='red'>Meesho</b> is hiring an <b>Assistant Manager – Finance (Business Finance)</b> in Bengaluru — for qualified CA freshers from the 2025 / 2026 batches.", dates:["Applications: Online","Selection: Interviews"], fee:["Application Fee: ₹0","Salary: Confirmed in the offer"], rows:[["Assistant Manager – Finance","Bengaluru","Fresher","Qualified CA — 2025 / 2026 batch, FP&A knowledge"]], how:"1. Search for the role on Meesho Careers and apply.", official:"Meesho Careers — apply on the official page"}),
+  canonical: J({title:"Canonical Graduate Software Engineer — Globally Remote", date:"December 2026", company:"Canonical", short:"<b class='red'>Canonical</b> (the company behind Ubuntu) is hiring <b>Graduate Software Engineers</b> from the 2026 and 2027 batches — 100% remote, open to applicants worldwide.", dates:["Applications: Online","Selection: Written assessment + interviews"], fee:["Application Fee: ₹0","Perks: USD 2,000/year learning budget, 40 days annual leave (as stated by the company)"], rows:[["Graduate Software Engineer","Remote (Global)","Fresher","2026 / 2027 batch graduates"]], how:"1. Apply for the Graduate Software Engineer role on Canonical Careers.<br/>2. Complete the written assessment and interview process.", official:"Canonical Careers — apply on the official page"}),
+  konovo: J({title:"Konovo Quality Assurance Intern — Bengaluru (Hybrid)", date:"December 2026", company:"Konovo", short:"<b class='red'>Konovo</b> is hiring a <b>Quality Assurance Intern</b> in Bengaluru (Whitefield, hybrid).", dates:["Applications: Online","Selection: Interviews"], fee:["Application Fee: ₹0","Stipend: Confirmed in the offer"], rows:[["Quality Assurance Intern","Bengaluru (Hybrid)","Fresher","Recent BE/BTech/MCA — CS/IT"]], how:"1. Open the QA Intern posting on Konovo's official Greenhouse board and apply.", official:"Konovo Careers — apply on the official page"}),
+  vodafone: J({title:"Vodafone _VOIS Apprentice — Network Monitoring Engineer, Bengaluru", date:"December 2026", company:"Vodafone _VOIS", short:"<b class='red'>Vodafone _VOIS</b> is hiring an <b>Apprentice – Network Monitoring Engineer</b> (ID: 1444115533) in Bengaluru. This role involves 24x7 rotational shifts.", dates:["Applications: Online","Selection: Interviews"], fee:["Application Fee: ₹0","Stipend / Salary: Confirmed in the offer"], rows:[["Apprentice — Network Monitoring","Bengaluru","Fresher","Engineering degree / diploma + basic networking (OSI, TCP/IP)"]], how:"1. Search ID 1444115533 on Vodafone Careers and apply.", official:"Vodafone Careers — apply on the official page"}),
+  inspired: J({title:"Inspired Infotech Associate QA Automation Engineer — Hyderabad", date:"December 2026", company:"Inspired Infotech", short:"<b class='red'>Inspired Infotech</b> is hiring an <b>Associate QA Automation Engineer</b> (ID: IIT-IN-109) in Hyderabad — a full-time, permanent role.", dates:["Applications: By email / portal — mention Job ID IIT-IN-109 in the subject","Selection: Interviews"], fee:["Application Fee: ₹0","Salary: Confirmed in the offer"], rows:[["Associate QA Automation Engineer","Hyderabad","0–1 Year","BE/BTech or MCA — Playwright, Selenium, Postman, Java/Python/JS"]], how:"1. Email your resume to career@inspiredinfotech.com — make sure Job ID IIT-IN-109 is in the subject line.", official:"Inspired Infotech — apply on the official job page"}),
+  amazon: J({title:"Amazon Recruitment 2026 — Latest Openings (LinkedIn Top Recruiter)", date:"December 2026 — openings on a rolling basis", company:"Amazon", short:"<b class='red'>Amazon</b> is one of LinkedIn India's top recruiters, hiring continuously for <b>Software Development Engineer (SDE)</b>, operations, customer service and program / product roles in Bengaluru, Hyderabad, Chennai and Delhi NCR. The most accurate list of live openings is on LinkedIn and the Amazon Jobs portal — check using the steps below.", dates:["Applications: Amazon Jobs / LinkedIn, on a rolling basis","Selection: Online assessment + interview loops (depending on the role)","Note: No specific last date is given here — only live openings on the portal are valid"], fee:["Application Fee: ₹0 — Amazon never charges a fee","Salary: Depends on the role and level — confirmed in the offer letter"], rows:[["Software Development Engineer","Bengaluru / Hyderabad","Fresher–Experienced","BE/BTech — DSA, system design (depending on level)"],["Operations / Area Manager Roles","Pan India","Fresher–Experienced","Graduate — operations background"],["Customer Service Associate","Pan India / Virtual","Fresher","Class 12 / Graduate — communication skills"]], how:"1. Open the Amazon company page on LinkedIn and check the Jobs tab.<br/>2. Or search for a role on the Amazon Jobs portal and apply.<br/>3. Clear the online assessment and interview rounds.<br/>4. Apply only through the official portal — never pay any agent.", official:"Amazon Jobs (amazon.jobs) and LinkedIn — see live openings on the Amazon company page Jobs tab"}),
+  hdfc: J({title:"HDFC Bank Recruitment 2026 — Latest Openings (LinkedIn Top Recruiter)", date:"December 2026 — openings on a rolling basis", company:"HDFC Bank", short:"<b class='red'>HDFC Bank</b> is one of India's largest private banks and a top recruiter on LinkedIn. Hiring takes place across India for branch banking, relationship management, operations and sales roles. Structured programs for freshers run from time to time — check the live status on the official careers page.", dates:["Applications: HDFC Bank Careers / LinkedIn, on a rolling basis","Selection: Online assessment + interview","Note: Program dates change by batch — the careers page is the final source"], fee:["Application Fee: ₹0 — the bank never charges a fee for a job","Salary: Depends on the role — confirmed in the offer letter"], rows:[["Relationship / Branch Banking Roles","Pan India","Fresher–Experienced","Graduate — interest in banking / sales"],["Operations Roles","Pan India","Fresher–Experienced","Graduate"],["Sales / Business Development","Pan India","Fresher–Experienced","Graduate — ready for field sales"]], how:"1. Search 'HDFC Bank' on the HDFC Bank Careers page or LinkedIn.<br/>2. Choose an opening for your city / role and apply online.<br/>3. Clear the assessment and interview.<br/>4. Beware: anyone asking for a fee in the name of a bank job is committing fraud.", official:"HDFC Bank Careers (hdfcbank.com/careers) and LinkedIn — see live openings on the company page"}),
+  flipkart: J({title:"Flipkart Recruitment 2026 — Latest Openings (LinkedIn Top Recruiter)", date:"December 2026 — openings on a rolling basis", company:"Flipkart", short:"<b class='red'>Flipkart</b> is one of LinkedIn India's top recruiters. Along with tech / product / business roles at its Bengaluru HQ, there is large-scale hiring in supply chain and warehouse operations across India. Live openings are available on LinkedIn and the Flipkart careers page.", dates:["Applications: Flipkart Careers / LinkedIn, on a rolling basis","Selection: Assessment + interviews (depending on the role)"], fee:["Application Fee: ₹0","Salary: Depends on the role — confirmed in the offer"], rows:[["Tech / Product Roles (SDE, Analyst)","Bengaluru","Fresher–Experienced","BE/BTech / MBA — depending on the role"],["Supply Chain / Warehouse Operations","Pan India","Fresher–Experienced","Graduate / diploma"],["Business / Category Roles","Bengaluru","Fresher–Experienced","Graduate / MBA"]], how:"1. Check openings in the Jobs tab of the Flipkart company page on LinkedIn.<br/>2. Or apply on the Flipkart careers page.<br/>3. Clear the assessment and interviews.", official:"Flipkart Careers and LinkedIn — see live openings on the company page"}),
+  techmahindra: J({title:"Tech Mahindra Recruitment 2026 — Latest Openings (LinkedIn Top Recruiter)", date:"December 2026 — openings on a rolling basis", company:"Tech Mahindra", short:"<b class='red'>Tech Mahindra</b> is a top recruiter on LinkedIn, hiring continuously for IT services as well as customer support / BPO roles in Hyderabad, Pune, Noida and Bengaluru. Details of Tech Mahindra's Hyderabad GIS/Mapping walk-in are also given in the Walk-in section of this page.", dates:["Applications: Tech Mahindra Careers / LinkedIn, on a rolling basis","Selection: Assessment + interviews (depending on the role)"], fee:["Application Fee: ₹0","Salary: Depends on the role — confirmed in the offer"], rows:[["Customer Support / BPO Roles","Hyderabad / Noida","Fresher–Experienced","Graduate — communication skills"],["IT / Software Roles","Pune / Bengaluru","Fresher–Experienced","BE/BTech — depending on the role"]], how:"1. Check openings in the Jobs tab of the Tech Mahindra company page on LinkedIn.<br/>2. Apply on the careers page.<br/>3. Clear the assessment and interviews.", official:"Tech Mahindra Careers and LinkedIn — see live openings on the company page"}),
+  icici: J({title:"ICICI Bank Recruitment 2026 — Latest Openings (LinkedIn Top Recruiter)", date:"December 2026 — openings on a rolling basis", company:"ICICI Bank", short:"<b class='red'>ICICI Bank</b> is one of India's major private banks and a top recruiter on LinkedIn. Hiring takes place across India for relationship management, branch banking and operations roles — live openings are on the official careers page.", dates:["Applications: ICICI Bank Careers / LinkedIn, on a rolling basis","Selection: Online assessment + interview"], fee:["Application Fee: ₹0 — the bank never charges a fee for a job","Salary: Depends on the role — confirmed in the offer"], rows:[["Relationship / Branch Roles","Pan India","Fresher–Experienced","Graduate"],["Operations Roles","Pan India","Fresher–Experienced","Graduate"]], how:"1. Check openings on ICICI Bank Careers or LinkedIn.<br/>2. Apply online.<br/>3. Clear the assessment and interview.<br/>4. Beware of anyone asking for a fee — that is fraud.", official:"ICICI Bank Careers (icicibank.com/careers) and LinkedIn — see live openings on the company page"}),
+  hclwalkin: J({title:"HCLTech Walk-in Interview — Accounts Payable, Noida (8 Dec 2026)", date:"Walk-in: 8 December 2026", company:"HCLTech", short:"<b class='red'>HCLTech</b> is holding a walk-in interview in Noida for freshers for the <b>Accounts Payable</b> role. You can attend the interview directly at the venue without applying first.", dates:["Walk-in date: 8 December 2026","Reporting: Reach the venue on time — confirm the timing with HR","Documents: Resume, photographs, marksheets, Aadhaar/PAN (originals + copies)"], fee:["Application Fee: ₹0 — walk-ins are completely free","Salary: ₹2.5–3 LPA"], rows:[["Accounts Payable","Noida","Fresher","Commerce / finance background freshers"]], how:"1. Reach the venue on 8 Dec with all documents.<br/>2. Interview rounds follow registration.<br/>3. Reconfirm the venue and timing on the company's official page before you go.", official:"Confirm the venue on HCLTech's official page / with HR"}),
+  uniqlo: J({title:"UNIQLO Walk-in Interview — Retail Associate, Mumbai (11 Dec 2026)", date:"Walk-in: 11 December 2026", company:"UNIQLO", short:"<b class='red'>UNIQLO</b> is holding a walk-in in Mumbai for the <b>Retail Associate</b> role — candidates with 0–4 years of experience can attend.", dates:["Walk-in date: 11 December 2026","Documents: Resume, photographs, ID proof, certificates"], fee:["Application Fee: ₹0","Salary: ₹4.25–4.75 LPA"], rows:[["Retail Associate","Mumbai","0–4 Years","Interest in a retail / customer-facing role"]], how:"1. Reach the venue with your documents.<br/>2. Confirm the venue and timing on the company's official page.", official:"Confirm the venue on the company's official page"}),
+  medcode: J({title:"Medcode Walk-in Interview — Medical Coder, Coimbatore (4–12 Dec 2026)", date:"Walk-in: 4–12 December 2026", company:"Medcode", short:"<b class='red'>Medcode</b> is running a walk-in in Coimbatore for the <b>Medical Coder</b> role — a good opportunity for candidates with a life-science background.", dates:["Walk-in: 4–12 December 2026","Documents: Resume, certificates, ID proof"], fee:["Application Fee: ₹0","Salary: ₹2–5 LPA"], rows:[["Medical Coder","Coimbatore","0–2 Years","Life science / pharma background"]], how:"1. Visit the venue during the walk-in window.<br/>2. Confirm details on the company's official page.", official:"Confirm the venue on the company's official page"}),
+  agshealth: J({title:"AGS Health Walk-in — Trainee Process Associate (AR Caller), Chennai", date:"Walk-in: 3–11 December 2026", company:"AGS Health", short:"<b class='red'>AGS Health</b> is running a mega walk-in drive in Chennai for fresh graduates for the <b>Trainee Process Associate – AR Caller</b> role.", dates:["Walk-in: 3–11 December 2026 (in batches)","Documents: Resume, ID proof, certificates"], fee:["Application Fee: ₹0","Salary: Not disclosed — confirm at the interview"], rows:[["Trainee Process Associate — AR Caller","Chennai","0–2 Years","Fresh graduates with good English communication"]], how:"1. Reach the venue with your documents.<br/>2. Confirm the date and venue on the company's official page.", official:"Confirm the venue on the company's official page"}),
+  statsperform: J({title:"Stats Perform Walk-in — Data Collection Analyst, Chennai (4–11 Dec)", date:"Walk-in: 4–11 December 2026", company:"Stats Systems India / Stats Perform", short:"<b class='red'>Stats Perform</b> is holding a walk-in in Chennai for the <b>Data Collection Analyst</b> role — a sports data operations role.", dates:["Walk-in: 4–11 December 2026","Documents: Resume, ID proof"], fee:["Application Fee: ₹0","Salary: Not disclosed"], rows:[["Data Collection Analyst","Chennai","0–1 Year","Freshers eligible"]], how:"1. Reach the venue with your documents.<br/>2. Confirm details on the company's official page.", official:"Confirm the venue on the company's official page"}),
+  nlb: J({title:"NLB Services Walk-in — US Banking Operations, Noida (7 Dec 2026)", date:"Walk-in: 7 December 2026", company:"NLB Services", short:"<b class='red'>NLB Services</b> is holding a walk-in in Noida for the <b>US Banking Operations</b> role.", dates:["Walk-in: 7 December 2026","Documents: Resume, ID proof, certificates"], fee:["Application Fee: ₹0","Salary: ₹1.75–3 LPA"], rows:[["US Banking Operations","Noida","0–1 Year","Graduates"]], how:"1. Reach the venue on 7 Dec.<br/>2. Confirm the venue on the company's official page.", official:"Confirm the venue on the company's official page"}),
+  tp: J({title:"TP Walk-in — Customer Support Executive, Bengaluru (4–7 Dec 2026)", date:"Walk-in: 4–7 December 2026", company:"TP (Teleperformance)", short:"<b class='red'>TP</b> is holding a walk-in in Bengaluru for the <b>Customer Support Executive</b> role. Note: the listing contains two different statements about the required qualification — confirm with HR before you go.", dates:["Walk-in: 4–7 December 2026","Documents: Resume, ID proof"], fee:["Application Fee: ₹0","Salary: ₹2–2.5 LPA"], rows:[["Customer Support Executive","Bengaluru","Fresher","Graduation — confirm with HR"]], how:"1. Reach the venue with your documents.<br/>2. Confirm the qualification requirement with HR first.", official:"Confirm the venue on the company's official page"}),
+  firstsource: J({title:"Firstsource Walk-in — International Voice Support, Bengaluru", date:"Walk-in: 4–5 December 2026", company:"Firstsource", short:"<b class='red'>Firstsource</b> is holding a walk-in in Bengaluru (Whitefield) for <b>International Voice Support</b>. Note: according to this listing, BE/B.Tech/B.Sc and PG freshers are not eligible — read the details first.", dates:["Walk-in: 4–5 December 2026","Venue: Brigade Tech Gardens, Whitefield, Bengaluru"], fee:["Application Fee: ₹0","Salary: ₹3.75–6 LPA (another listing states ₹1–4.25 LPA)"], rows:[["International Voice Support","Bengaluru","Fresher","Read the eligibility carefully in the listing — some degrees are excluded"]], how:"1. Go only after reading the eligibility carefully.<br/>2. Venue: Brigade Tech Gardens, Whitefield — confirm on the company's official page before you go.", official:"Confirm the venue on the company's official page"}),
+  taaltech: J({title:"Taal Tech Walk-in — PGET Aerospace Stress, Bengaluru (4–11 Dec)", date:"Walk-in: 4–11 December 2026 (Mon–Fri)", company:"Taal Tech India", short:"<b class='red'>Taal Tech</b> is holding a walk-in in Bengaluru for <b>Post Graduate Engineer Trainee (PGET) – Stress Analysis</b> — a core role in the aerospace domain.", dates:["Walk-in: 4–11 December 2026, Monday–Friday","Documents: Resume, PG certificates"], fee:["Application Fee: ₹0","Salary: ₹4 LPA"], rows:[["PGET — Stress Analysis Engineer","Bengaluru","Fresher","PG engineering — aerospace / mechanical stress"]], how:"1. Visit the venue on a working day.<br/>2. Confirm details on the company's official page.", official:"Confirm the venue on the company's official page"}),
+  omega: J({title:"Omega Healthcare Walk-in — Process Executive, Hyderabad (3–11 Dec)", date:"Walk-in: 3–11 December 2026", company:"Omega Healthcare", short:"<b class='red'>Omega Healthcare</b> is running a walk-in in Hyderabad for the <b>Process Executive</b> role — a US healthcare process.", dates:["Walk-in: 3–11 December 2026","Documents: Resume, ID proof"], fee:["Application Fee: ₹0","Salary: ₹1.5–2.75 LPA"], rows:[["Process Executive","Hyderabad","Fresher","Graduates"]], how:"1. Reach the venue with your documents.<br/>2. Confirm the date on the company's official page first.", official:"Confirm the venue on the company's official page"}),
+  msn: J({title:"MSN Group Walk-in — Production OSD, Kothur (9 Dec 2026)", date:"Walk-in: 9 December 2026", company:"MSN Group", short:"<b class='red'>MSN Group</b> is holding a walk-in in Kothur for the <b>Production OSD</b> (pharma) role.", dates:["Walk-in: 9 December 2026","Documents: Resume, certificates, ID proof"], fee:["Application Fee: ₹0","Salary: Not disclosed"], rows:[["Production OSD","Kothur","Fresher","Pharma production background"]], how:"1. Reach the venue on 9 Dec.<br/>2. Confirm details on the company's official page.", official:"Confirm the venue on the company's official page"}),
+  igt: J({title:"IGT Solutions Walk-in — Customer Service Executive (Banking), Gurugram", date:"Walk-in: 1–5 December 2026", company:"IGT Solutions", short:"<b class='red'>IGT Solutions</b> is running a mega walk-in drive in Gurugram for domestic banking <b>Customer Service Executive</b> roles.", dates:["Walk-in: 1–5 December 2026","Documents: Resume, ID proof"], fee:["Application Fee: ₹0","Salary: ₹1.75–2.5 LPA"], rows:[["Customer Service Executive — Banking","Gurugram","0–4 Years","Freshers also eligible"]], how:"1. Reach the venue with your documents.<br/>2. Confirm details on the company's official page.", official:"Confirm the venue on the company's official page"}),
+  delhivery: J({title:"Delhivery Walk-in — Warehouse Executive, Bhiwandi (2–5 Dec)", date:"Walk-in: 2–5 December 2026", company:"Delhivery", short:"<b class='red'>Delhivery</b> is hiring a <b>Warehouse Executive</b> in Bhiwandi — the work covers warehouse operations and shipment processing.", dates:["Walk-in: 2–5 December 2026","Documents: Resume, ID proof"], fee:["Application Fee: ₹0","Salary: Confirm at the interview"], rows:[["Warehouse Executive","Bhiwandi","0–2 Years","Warehouse operations"]], how:"1. Reach the venue with your documents.<br/>2. Confirm details on the company's official page.", official:"Confirm the venue on the company's official page"}),
+  enoah: J({title:"eNoah iSolution Walk-in — Medical Underwriter, Coimbatore (5 Dec)", date:"Walk-in: 5 December 2026", company:"eNoah iSolution India Pvt. Ltd.", short:"<b class='red'>eNoah iSolution</b> is holding a walk-in in Coimbatore for the <b>Medical Underwriter / Process Associate</b> role.", dates:["Walk-in: 5 December 2026","Documents: Resume, certificates"], fee:["Application Fee: ₹0","Salary: ₹2.25–3 LPA"], rows:[["Medical Underwriter / Process Associate","Coimbatore","0–1 Year","Freshers eligible"]], how:"1. Reach the venue on 5 Dec.<br/>2. Confirm details on the company's official page.", official:"Confirm the venue on the company's official page"}),
+  tcsresult: J({title:"TCS NQT 2026 — How to Check Your Interview Shortlist / Result Status", date:"Status: On the company portal / by email", company:"TCS", short:"Private companies do not publish results in a gazette. Your <b class='red'>TCS NQT</b> score and shortlist status are available on the <b>TCS NextStep portal</b> and at your registered email address. Based on your score, you receive a Ninja / Digital / Prime interview call.", dates:["After the NQT test, the scorecard arrives by email / on the portal","If shortlisted, the interview schedule arrives by email","The offer letter also arrives by email + on the portal"], fee:["Status check: Completely free","No genuine company charges money for a result / job — if a fee is demanded, treat it as fraud"], rows:[["Ninja Shortlist","Pan India","—","NQT qualifying score"],["Digital / Prime Interview Call","Pan India","—","High score in the advanced section"]], how:"1. Sign in to the TCS NextStep portal.<br/>2. Check 'Track Application' and your email inbox (including spam).<br/>3. If you receive a shortlist email, attend the interview at the given time.", official:"TCS NextStep Portal — check your status there"}),
+  infosysresult: J({title:"Infosys — InfyTQ / Systems Engineer Shortlist Status", date:"Status: On the portal / by email", company:"Infosys", short:"<b class='red'>Infosys</b> shortlists are announced on <b>InfyTQ</b> and at your registered email address. The HackWithInfy result for Specialist Programmer is announced separately.", dates:["The shortlist email arrives after the test","The interview schedule arrives by email"], fee:["Status check: Free","If a fee is demanded, report it immediately — it is fraud"], rows:[["Systems Engineer Shortlist","Pan India","—","InfyTQ / hiring test score"],["Specialist Programmer Result","Pan India","—","HackWithInfy performance"]], how:"1. Sign in to InfyTQ and check your status.<br/>2. Check your email, including spam.", official:"InfyTQ / Infosys Careers — check your status there"}),
+  wiproresult: J({title:"Wipro Elite NLTH — Assessment Result / Shortlist Status", date:"Status: On the portal / by email", company:"Wipro", short:"<b class='red'>Wipro</b> NLTH results and Turbo shortlists are available at your registered email address and on the Wipro careers portal.", dates:["Shortlist email after the assessment","Interview schedule by email"], fee:["Status check: Free"], rows:[["Elite Shortlist","Pan India","—","Online test score"],["Turbo Selection","Pan India","—","High performers"]], how:"1. Sign in to Wipro Careers.<br/>2. Check your email.", official:"Wipro Careers — check your status there"}),
+  cognizantresult: J({title:"Cognizant GenC — Interview Result / Selection Status", date:"Status: On the portal / by email", company:"Cognizant", short:"<b class='red'>Cognizant</b> GenC and Analyst Trainee selection status is available at your registered email address and on the careers portal.", dates:["Interview shortlist email after the assessment","Final selection arrives as an offer email"], fee:["Status check: Free"], rows:[["GenC Interview Shortlist","Pan India","—","Assessment score"],["Analyst Trainee Selection","Pan India","—","Interview performance"]], how:"1. Check your application status on Cognizant Careers.<br/>2. Check your email.", official:"Cognizant Careers India — check your status there"}),
+  hclresult: J({title:"HCLTech GET — Online Test Shortlist Status", date:"Status: On the portal / by email", company:"HCLTech", short:"<b class='red'>HCLTech</b> GET and TechBee shortlists are announced by email and on the careers portal.", dates:["Shortlist email after the test","Interview schedule by email"], fee:["Status check: Free"], rows:[["GET Shortlist","Pan India","—","Online test score"],["TechBee Shortlist","Pan India","—","Program test after Class 12"]], how:"1. Check your status on HCLTech Careers.<br/>2. Check your email.", official:"HCLTech Careers — check your status there"}),
+  accentureresult: J({title:"Accenture — Interview Result / Selection Status", date:"Status: On the portal / by email", company:"Accenture", short:"<b class='red'>Accenture</b> interview results are sent to the candidate portal and your registered email address.", dates:["Status update by email after every round","The offer letter is uploaded to the portal"], fee:["Status check: Free"], rows:[["ASE / Developer Selection","Pan India","—","Assessment + interview"]], how:"1. Sign in to the Accenture candidate portal.<br/>2. Check your email.", official:"Accenture Careers — check your status there"}),
+  tcssyllabus: J({title:"TCS NQT Syllabus & Test Pattern 2026", date:"Pattern: Online Test", company:"TCS NQT", short:"<b class='red'>TCS NQT</b> covers Verbal Ability, Reasoning, Quantitative Aptitude and Coding. For Digital / Prime, there is a separate <b>Advanced section</b> (advanced coding) — the difference in package comes from this score.", dates:["Foundation section: For all candidates","Advanced section: For Digital / Prime"], fee:["Preparation: Build a strong grip on aptitude + one programming language (Java / Python / C)"], rows:[["Verbal / Reasoning / Quant","Online","—","Foundation section"],["Coding (Foundation + Advanced)","Online","—","Advanced score = Digital / Prime"]], how:"1. Practise aptitude daily.<br/>2. Prepare coding in one language (arrays, strings, logic).<br/>3. Take mock tests to learn time management.", official:"TCS NextStep — read the instructions there before the test"}),
+  infosyssyllabus: J({title:"Infosys InfyTQ Syllabus & Pattern 2026", date:"Pattern: Online Test", company:"Infosys InfyTQ", short:"<b class='red'>InfyTQ</b> focuses on programming, DBMS and problem solving. For Specialist Programmer, HackWithInfy features tough coding problems.", dates:["InfyTQ certification: Available throughout the year","HackWithInfy: Coding competition format"], fee:["Preparation: DSA + DBMS + one language"], rows:[["Programming / Problem Solving","Online","—","InfyTQ modules"],["Advanced Coding","Online","—","Specialist Programmer track"]], how:"1. Complete the InfyTQ learning modules.<br/>2. Practise DSA.", official:"InfyTQ platform — see the syllabus modules there"}),
+  wiprosyllabus: J({title:"Wipro NLTH Test Pattern 2026", date:"Pattern: Online Test", company:"Wipro", short:"<b class='red'>Wipro NLTH</b> covers aptitude, written English (essay) and coding, followed by technical and HR interviews.", dates:["Online test: Aptitude + English + Coding","Interviews: Technical + HR"], fee:["Preparation: Aptitude + essay writing + basic coding"], rows:[["Aptitude / English / Coding","Online","—","NLTH test"]], how:"1. Practise aptitude and essay writing.<br/>2. Keep basic coding ready.", official:"Wipro Careers — see the pattern in the drive notice"}),
+  cognizantsyllabus: J({title:"Cognizant GenC Test Pattern 2026", date:"Pattern: Online Test", company:"Cognizant", short:"<b class='red'>Cognizant GenC</b> selection includes an aptitude test, a technical assessment and an HR round. For BPO roles, the communication round is the most important.", dates:["Assessment: Aptitude + technical","Rounds: Technical + HR / communication"], fee:["Preparation: Aptitude + communication skills"], rows:[["Aptitude + Technical Assessment","Online","—","GenC"],["Communication Round","Voice process","—","BPO roles"]], how:"1. Practise aptitude.<br/>2. Prepare English speaking for the communication round.", official:"Cognizant Careers — see the drive notice"})
 };
 
-/* ===== Official careers pages — Apply click seedha company ki official website par ===== */
 var OFFICIAL = {
   tcs: "https://www.tcs.com/careers",
   infosys: "https://surveys.infosysapps.com/r/a/SEcampusregistration2027batch",
@@ -629,7 +617,6 @@ var OFFICIAL = {
   cognizantsyllabus: "https://careers.cognizant.com/"
 };
 
-/* ===== Multi-page routing (har category aur har job ka apna page) ===== */
 var detail = document.getElementById('detail');
 var homeView = document.getElementById('homeView');
 var pageView = document.getElementById('pageView');
@@ -651,9 +638,8 @@ function renderJob(key){
   document.getElementById('dRows').innerHTML = d.rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('');
   document.getElementById('dHow').innerHTML = d.how;
   var off = OFFICIAL[key] || '';
-  var applyUrl = off;
-  document.getElementById('dApply').href = applyUrl;
-  document.getElementById('dApplyBig').href = applyUrl;
+  document.getElementById('dApply').href = off;
+  document.getElementById('dApplyBig').href = off;
   var of = document.getElementById('dOfficial');
   of.textContent = d.official;
   of.href = off;
@@ -664,16 +650,16 @@ function renderJob(key){
 }
 
 var CATMETA = {
-  'linkedin': {title:'LinkedIn Top Recruiters — Latest Jobs', desc:'LinkedIn India par sabse zyada hire karne wali top companies ki latest openings. Kisi bhi job par click karein — poori jaankari khulegi, aur Apply dabane par aap seedha company ki official careers website par jayenge.'},
-  'latest-jobs': {title:'Latest Private Jobs 2026', desc:'India ki top private companies ki sabse nayi bhartiyan. Kisi bhi job par click karke dates, salary aur eligibility dekhein — Apply seedha company ki official website par hoga.'},
-  'results': {title:'Private Job Result / Shortlist Status', desc:'Private companies ka result official portal aur registered email par aata hai. Apni company par click karke status check karne ka sahi tareeka dekhein.'},
-  'walkin': {title:'Walk-in Interview / Interview Call', desc:'Bina pehle apply kiye seedha interview — date, city aur salary ke saath saare walk-in. Jaane se pehle venue company ke official page par confirm karein.'},
-  'shortlist': {title:'Shortlist Updates', desc:'Badi drives ki shortlist jaankari — status official portal aur registered email par milta hai.'},
-  'syllabus': {title:'Syllabus / Test Pattern 2026', desc:'Har badi company ke online test ka pattern aur taiyaari ka sahi tareeka.'},
-  'internship': {title:'Internship 2026', desc:'Students aur freshers ke liye internships aur apprentice programs.'},
-  'wfh': {title:'Work From Home Jobs', desc:'Ghar baithe kaam — remote aur hybrid private jobs.'},
-  'bycity': {title:'Private Jobs by City', desc:'Apne sheher ki private jobs — Bengaluru, Hyderabad, Noida / Delhi NCR, Mumbai, Chennai, Pune, Gurugram.'},
-  'companies': {title:'Top Companies Hiring 2026', desc:'India ki sabse badi private companies aur unki current hiring — kisi company par click karke uski jobs dekhein.'}
+  'linkedin': {title:'LinkedIn Top Recruiters — Latest Jobs', desc:'Latest openings from the top companies hiring most actively on LinkedIn India. Click any job to see full details — clicking Apply takes you directly to the company\u2019s official careers website.'},
+  'latest-jobs': {title:'Latest Private Jobs 2026', desc:'The newest openings from India\u2019s top private companies. Click any job to see dates, salary and eligibility — applications are submitted on the company\u2019s official website.'},
+  'results': {title:'Private Job Results / Shortlist Status', desc:'Private company results are announced on the official portal and by registered email. Click your company to see the correct way to check your status.'},
+  'walkin': {title:'Walk-in Interviews / Interview Calls', desc:'Walk in for an interview directly, without applying first — all walk-ins with date, city and salary. Confirm the venue on the company\u2019s official page before you go.'},
+  'shortlist': {title:'Shortlist Updates', desc:'Shortlist information for major drives — status is available on the official portal and by registered email.'},
+  'syllabus': {title:'Syllabus / Test Pattern 2026', desc:'The online test pattern for every major company, and the right way to prepare.'},
+  'internship': {title:'Internships 2026', desc:'Internships and apprentice programs for students and freshers.'},
+  'wfh': {title:'Work From Home Jobs', desc:'Work from home — remote and hybrid private jobs.'},
+  'bycity': {title:'Private Jobs by City', desc:'Private jobs in your city — Bengaluru, Hyderabad, Noida / Delhi NCR, Mumbai, Chennai, Pune and Gurugram.'},
+  'companies': {title:'Top Companies Hiring in 2026', desc:'India\u2019s largest private companies and their current hiring — click a company to see its jobs.'}
 };
 function renderCategory(id){
   var meta = CATMETA[id];
@@ -687,7 +673,7 @@ function renderCategory(id){
   catPage.innerHTML = '<h2 class="pagetitle">' + meta.title + '</h2>' +
     '<p class="catintro">' + meta.desc + '</p>' +
     '<section class="box"><h3>' + meta.title + '</h3><ul class="joblist">' + lis + '</ul></section>' +
-    '<p class="backrow"><a href="#/">&larr; Home par wapas — saare sections dekhein</a></p>';
+    '<p class="backrow"><a href="#/">&larr; Back to Home — View All Sections</a></p>';
   detail.classList.remove('open');
   catPage.style.display = '';
   crumbs.innerHTML = '<a href="#/">Home</a> &raquo; ' + meta.title;
@@ -718,7 +704,6 @@ document.getElementById('closeDetail').addEventListener('click', function(){
   location.hash = '#/';
 });
 
-/* Search filter */
 var sBtn = document.getElementById('searchBtn'), sBar = document.getElementById('searchbar'), sIn = document.getElementById('searchInput');
 sBtn.addEventListener('click', function(){
   var open = sBar.classList.toggle('open');
@@ -740,12 +725,11 @@ function filterLists(){
     var nm = box.querySelector('.no-match');
     if(nm) nm.style.display = (q && visible === 0) ? 'block' : 'none';
   });
-  document.getElementById('searchNote').textContent = q ? ('"'+sIn.value+'" ke liye kul '+total+' listings mili. Kisi bhi job par click karke poori jaankari dekhein.') : 'Type karte hi neeche ki saari lists filter ho jayengi.';
+  document.getElementById('searchNote').textContent = q ? (total + ' listings found for \u201C' + sIn.value + '\u201D. Click any job to see full details.') : 'Start typing and all lists below will filter instantly.';
 }
 sIn.addEventListener('input', filterLists);
 document.getElementById('clearSearch').addEventListener('click', function(){ sIn.value=''; filterLists(); sIn.focus(); });
 
-/* Home par har box me pehle 8 listings; View More us category ke apne page par le jaata hai */
 document.querySelectorAll('.box').forEach(function(box){
   var items = box.querySelectorAll('.joblist li');
   var vm = box.querySelector('[data-viewmore]');
