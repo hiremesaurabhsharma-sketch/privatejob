@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=1180" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>PrivateJob : Private Jobs 2026, Latest Private Company Vacancy, Walk-in Interview, Fresher Jobs</title>
@@ -134,18 +134,9 @@
   footer a:hover { color: #fff; }
   .copy { text-align: center; border-top: 1px solid #333; padding: 12px; font-size: 13px; color: #999; }
 
-  @media (max-width: 860px) {
-    .boxrow { grid-template-columns: 1fr; }
-    .tiles { grid-template-columns: 1fr 1fr; }
-    .tables { grid-template-columns: 1fr; }
-    .tcell:first-child { border-right: 0; }
-    .foot-in { grid-template-columns: 1fr 1fr; }
-    .top-actions { display: none; }
-    .seal { width: 76px; height: 76px; }
-    .seal b { font-size: 14px; }
-    .seal span { font-size: 6.5px; }
-    .brand { text-align: left; }
-  }
+  /* Desktop layout har screen par — phone par bhi wahi 3-column web view.
+     Viewport 1180px fixed hai, isliye page phone par desktop ki tarah
+     scale hokar dikhta hai; koi stacking / mobile layout nahi hai. */
 </style>
 </head>
 <body>
@@ -224,7 +215,7 @@
     <p class="no-match">Is section me kuch nahi mila.</p>
     <div class="viewmore"><a href="#linkedin" data-viewmore>View More</a></div>
   </section>
-  <style>@media (max-width:860px){ .recruit-grid{ grid-template-columns:1fr !important; } }</style>
+
 
 
   <!-- Trending links -->
