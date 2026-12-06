@@ -159,7 +159,86 @@
   footer a{color:#b9bec7;cursor:pointer}
   footer a:hover{color:#fff}
   .copy{text-align:center;border-top:1px solid #2c2f36;padding:14px 16px;font-size:13px;color:#9aa0ab;max-width:1240px;margin:0 auto}
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.tile{transition:none}}
+
+  /* Landing page */
+  .hero{background:linear-gradient(135deg,#8f1538 0%,var(--maroon) 55%,var(--maroon-dark) 100%);color:#fff;border-radius:18px;padding:46px 44px 40px;margin:20px 0 26px;box-shadow:var(--shadow)}
+  @media(max-width:640px){.hero{padding:32px 22px 28px}}
+  .hero h2{margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(29px,4.4vw,46px);line-height:1.16;font-weight:700;letter-spacing:-.3px;max-width:820px}
+  .hero p{margin:0 0 24px;font-size:clamp(15.5px,2vw,18px);line-height:1.65;color:#ffe3ec;max-width:760px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+  .btn-browse{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--maroon);font-weight:800;font-size:16.5px;padding:14px 28px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.28);min-height:52px}
+  .btn-browse:hover{text-decoration:none;background:#ffeef3}
+  .btn-ghost{display:inline-flex;align-items:center;background:transparent;color:#fff;font-weight:700;font-size:15.5px;padding:14px 24px;border-radius:10px;border:2px solid rgba(255,255,255,.65);min-height:52px}
+  .btn-ghost:hover{text-decoration:none;background:rgba(255,255,255,.12)}
+  .hero-stats{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.28);padding-top:22px}
+  .hstat{padding:0 34px 6px 0;margin-right:34px;border-right:1px solid rgba(255,255,255,.28)}
+  .hstat:last-child{border-right:0;margin-right:0;padding-right:0}
+  @media(max-width:640px){.hstat{padding-right:20px;margin-right:20px}}
+  .hstat b{display:block;font-size:30px;line-height:1.1;font-family:Georgia,serif}
+  .hstat span{font-size:13.5px;color:#ffd9e4}
+
+  .land-sec{margin:34px 0 0}
+  .land-sec>h2{font-size:clamp(22px,3vw,29px);margin:0 0 6px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+  .land-sec>.lead{color:var(--muted);font-size:16px;margin:0 0 20px;max-width:820px;line-height:1.6}
+
+  .logo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+  @media(max-width:1020px){.logo-grid{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:640px){.logo-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:420px){.logo-grid{grid-template-columns:repeat(2,1fr)}}
+  .logo-cell{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:14px 10px;text-align:center;box-shadow:var(--shadow)}
+  .logo-cell:hover{text-decoration:none;border-color:#d8a7b8;transform:translateY(-2px)}
+  .logo-cell .wm{font-size:19px;line-height:1.15;white-space:nowrap}
+  .logo-cell .jobs{font-size:12px;color:var(--blue);font-weight:600}
+  .wm-tcs{color:#00539f;font-weight:800;letter-spacing:.5px}
+  .wm-infosys{color:#007cc3;font-weight:700;font-style:italic}
+  .wm-wipro{color:#1a1a2e;font-weight:800}
+  .wm-wipro i{color:#f26522;font-style:normal}
+  .wm-amazon{color:#131921;font-weight:800}
+  .wm-amazon i{color:#ff9900;font-style:normal}
+  .wm-hdfc{color:#004c8f;font-weight:800}
+  .wm-hdfc i{color:#ed232a;font-style:normal}
+  .wm-accenture{color:#a100ff;font-weight:700}
+  .wm-flipkart{color:#2874f0;font-weight:800;font-style:italic}
+  .wm-flipkart i{color:#f8e71c;font-style:normal;text-shadow:0 0 2px #c9a400}
+  .wm-cognizant{color:#0033a0;font-weight:700}
+  .wm-hcl{color:#1a1a1a;font-weight:800}
+  .wm-hcl i{color:#e2231a;font-style:normal}
+  .wm-deloitte{color:#111;font-weight:800}
+  .wm-deloitte i{color:#86bc25;font-style:normal}
+  .wm-techm{color:#e31837;font-weight:800}
+  .wm-icici{color:#b02a30;font-weight:800}
+  .wm-icici i{color:#f5821f;font-style:normal}
+
+  .what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:900px){.what-grid{grid-template-columns:1fr}}
+  .what-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 24px 18px}
+  .what-card .ic{width:46px;height:46px;border-radius:10px;background:var(--maroon-light);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .what-card .ic svg{width:24px;height:24px;stroke:var(--maroon);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .what-card h3{margin:0 0 8px;font-size:18.5px;color:var(--ink)}
+  .what-card p{margin:0;color:#3c4450;line-height:1.65;font-size:15px}
+
+  .free-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+  @media(max-width:900px){.free-wrap{grid-template-columns:1fr}}
+  .free-text{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px 14px;line-height:1.7;font-size:15.5px}
+  .free-text p{margin:0 0 12px}
+  .free-text b{color:var(--maroon)}
+  .free-card{background:#10281a;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 24px 16px;color:#e7f2ea}
+  .free-card h3{margin:0 0 14px;color:#fff;font-size:18.5px}
+  .free-card ul{list-style:none;margin:0;padding:0}
+  .free-card li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px;line-height:1.5}
+  .free-card li:last-child{border-bottom:0}
+  .free-card li::before{content:"\2713";flex:0 0 auto;color:#5fd68a;font-weight:900}
+
+  .cat-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .cat-chips a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:700;font-size:14.5px;color:var(--maroon);box-shadow:var(--shadow)}
+  .cat-chips a:hover{text-decoration:none;background:var(--maroon-light)}
+
+  .cta-band{background:#14161a;color:#fff;border-radius:18px;padding:38px 40px;margin:38px 0 4px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;box-shadow:var(--shadow)}
+  @media(max-width:640px){.cta-band{padding:28px 22px}}
+  .cta-band .cta-txt{flex:1;min-width:240px}
+  .cta-band h2{margin:0 0 6px;font-size:clamp(21px,3vw,27px);font-family:Georgia,serif}
+  .cta-band p{margin:0;color:#b9bec7;font-size:15px;line-height:1.6}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.tile{transition:none}.logo-cell{transform:none}}
 </style>
 </head>
 <body>
@@ -173,7 +252,7 @@
       <div class="tag">Latest Private Jobs &bull; Walk-in Interviews &bull; Fresher Hiring &bull; Results</div>
     </div>
     <div class="top-actions">
-      <a href="#/latest-jobs">Latest Jobs</a>
+      <a href="#/latest-jobs">Browse Jobs</a>
       <a href="#/walkin">Walk-in Interviews</a>
     </div>
   </div>
@@ -183,7 +262,7 @@
   <div class="nav-in">
     <div class="nav-links">
     <a href="#/">Home</a>
-    <a href="#/latest-jobs">Latest Jobs</a>
+    <a href="#/latest-jobs">Browse Jobs</a>
     <a href="#/walkin">Interview Calls</a>
     <a href="#/results">Results</a>
     <a href="#/internship">Internships</a>
@@ -198,16 +277,112 @@
       <input type="search" id="searchInput" placeholder="Search by company, job title or city — e.g. TCS, Bengaluru, Walk-in" aria-label="Search jobs" />
       <button id="clearSearch">Clear</button>
     </div>
-    <div class="search-note" id="searchNote">Start typing and all lists below will filter instantly.</div>
+    <div class="search-note" id="searchNote">Type a company, job title or city — results open on their own page.</div>
   </div>
 </nav>
 
 <div class="wrap" id="homeView">
 
-  <h2 class="pagetitle">Private Jobs 2026 — Latest Private Company Vacancies</h2>
-  <p class="welcome">Welcome to PrivateJob — your private job portal for 2026: latest private jobs, walk-in interviews and fresher hiring updates.</p>
-  <p class="dateline">Last Updated: Sunday, 6 December 2026 &nbsp;|&nbsp; New walk-ins and off-campus drives are listed below.</p>
+  <section class="hero">
+    <h2>India's biggest companies are hiring. Apply on their official websites — free.</h2>
+    <p>PrivateJob collects private-sector openings from India's top companies in one place. Every listing carries the job description from the company's own official posting, and the Apply button takes you straight to that company's official careers page — no middlemen, no third-party registration, no fees.</p>
+    <div class="hero-cta">
+      <a class="btn-browse" href="#/latest-jobs">Browse All Jobs <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn-ghost" href="#/walkin">Walk-in Interviews</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>50</b><span>Jobs listed right now</span></div>
+      <div class="hstat"><b>12</b><span>Top companies featured below</span></div>
+      <div class="hstat"><b>&#8377;0</b><span>Fees, registration or charges</span></div>
+    </div>
+  </section>
 
+  <section class="land-sec" aria-label="Top companies hiring">
+    <h2>Jobs from India's biggest companies</h2>
+    <p class="lead">Tap any company to see its opening. Every Apply button on this site opens that company's own official careers page.</p>
+    <div class="logo-grid">
+      <a class="logo-cell" href="#/job/tcs" data-job="tcs"><span class="wm wm-tcs">TCS</span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/infosys" data-job="infosys"><span class="wm wm-infosys">Infosys</span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/wipro" data-job="wipro"><span class="wm wm-wipro">wipro<i>.</i></span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/amazon" data-job="amazon"><span class="wm wm-amazon">amazon<i>.</i></span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/hdfc" data-job="hdfc"><span class="wm wm-hdfc"><i>&#9632;</i> HDFC Bank</span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/accenture" data-job="accenture"><span class="wm wm-accenture">&gt;accenture</span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/flipkart" data-job="flipkart"><span class="wm wm-flipkart">Flipkart<i>*</i></span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/cognizant" data-job="cognizant"><span class="wm wm-cognizant">Cognizant</span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/hcltech" data-job="hcltech"><span class="wm wm-hcl">HCL<i>Tech</i></span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/deloitte" data-job="deloitte"><span class="wm wm-deloitte">Deloitte<i>.</i></span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/techmahindra" data-job="techmahindra"><span class="wm wm-techm">Tech Mahindra</span><span class="jobs">View jobs</span></a>
+      <a class="logo-cell" href="#/job/icici" data-job="icici"><span class="wm wm-icici"><i>i</i> ICICI Bank</span><span class="jobs">View jobs</span></a>
+    </div>
+  </section>
+
+  <section class="land-sec" aria-label="What we do">
+    <h2>What we do</h2>
+    <p class="lead">One place for private jobs — organised, verified against the official posting, and linked straight to the source.</p>
+    <div class="what-grid">
+      <div class="what-card">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h3>Big-company jobs, in one place</h3>
+        <p>Openings from India's largest private employers — TCS, Infosys, Wipro, Amazon, HDFC Bank and many more — collected in one place and organised into Latest Jobs, Walk-in Interviews, Results, Internships and Work From Home, so you don't have to hunt across dozens of careers sites.</p>
+      </div>
+      <div class="what-card">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <h3>Real official apply links</h3>
+        <p>We never host an application form and never ask you to register here. Every job's Apply button opens the company's official careers page or the exact official job posting — you apply directly to the company, exactly as if you had found the posting yourself.</p>
+      </div>
+      <div class="what-card">
+        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Descriptions from the official posting</h3>
+        <p>The role summary, responsibilities, eligibility and skills on every job page are taken from the company's own published job posting — so what you read here is what the company itself says about the role, before you apply.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="land-sec" aria-label="How PrivateJob is free">
+    <h2>How is all of this 100% free?</h2>
+    <p class="lead">No registration. No fees. No charges — at any step, for any job. Here is how that works.</p>
+    <div class="free-wrap">
+      <div class="free-text">
+        <p><b>This website is a simple static page.</b> There is no server, no database and no paid staff processing applications — so there is almost nothing to pay for. We only organise jobs that companies have already published on their own websites, and link you to them.</p>
+        <p><b>Your application goes directly from you to the company.</b> PrivateJob never touches your application, your documents or your money — so nobody in between can charge you anything. The company's own application process is free too: no genuine company charges a fee to apply for a job or to issue an offer letter.</p>
+        <p><b>Stay safe:</b> if anyone asks you for money in the name of any company listed here — for a "registration fee", "security deposit" or "offer letter charge" — it is fraud. Close the conversation and apply only through the official page linked from the job.</p>
+      </div>
+      <div class="free-card">
+        <h3>Always free, for every job seeker</h3>
+        <ul>
+          <li>No registration or sign-up on PrivateJob</li>
+          <li>No application fee on any listing</li>
+          <li>No charges before or after selection</li>
+          <li>Your application goes only to the company</li>
+          <li>Every link opens the company's official page</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="land-sec" aria-label="Browse by category">
+    <h2>Browse by category</h2>
+    <div class="cat-chips">
+      <a href="#/latest-jobs">All Jobs</a>
+      <a href="#/walkin">Walk-in Interviews</a>
+      <a href="#/results">Results / Shortlist</a>
+      <a href="#/internship">Internships</a>
+      <a href="#/wfh">Work From Home</a>
+      <a href="#/syllabus">Syllabus / Test Pattern</a>
+      <a href="#/companies">Top Companies</a>
+      <a href="#/bycity">Jobs by City</a>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="cta-txt">
+      <h2>50 private jobs are listed right now</h2>
+      <p>Latest jobs, walk-ins, internships and results — every one with its official apply link.</p>
+    </div>
+    <a class="btn-browse" href="#/latest-jobs">Browse All Jobs <span aria-hidden="true">&rarr;</span></a>
+  </div>
+
+  <div id="jobStore" style="display:none" aria-hidden="true">
   <section class="box" id="linkedin" style="margin-bottom:18px;">
     <h3>LinkedIn Top Recruiters — Latest Jobs</h3>
     <p class="section-intro">Latest openings from the top companies and recruiters hiring most actively on LinkedIn India. Check these first — click any company to see full details.</p>
@@ -234,29 +409,6 @@
     <p class="no-match">Nothing found in this section.</p>
     <div class="viewmore"><a href="#linkedin" data-viewmore>View More</a></div>
   </section>
-
-  <div class="trend">
-    <a href="#/job/tcs" data-job="tcs">TCS NQT 2026 — Apply Online</a><span class="sep">||</span>
-    <a href="#/job/infosys" data-job="infosys">Infosys System Engineer Hiring</a><span class="sep">||</span>
-    <a href="#/job/hclwalkin" data-job="hclwalkin">HCLTech Walk-in, Noida — 8 Dec</a><br/>
-    <a href="#/job/cognizant" data-job="cognizant">Cognizant GenC Recruitment 2027</a><span class="sep">||</span>
-    <a href="#/job/uniqlo" data-job="uniqlo">UNIQLO Walk-in, Mumbai — 11 Dec</a><span class="sep">||</span>
-    <a href="#/job/tcsresult" data-job="tcsresult">TCS NQT Shortlist — Check Status</a><br/>
-    <a href="#/job/deloitte" data-job="deloitte">Deloitte Analyst, Bengaluru</a><span class="sep">||</span>
-    <a href="#/job/accenture" data-job="accenture">Accenture Web Developer, Mumbai</a><span class="sep">||</span>
-    <a href="#/job/zebra" data-job="zebra">Zebra Intern, Bengaluru</a>
-  </div>
-
-  <div class="tiles" role="group" aria-label="Top hiring drives">
-    <a class="tile t1" href="#/job/tcs" data-job="tcs">TCS NQT 2026 — Apply Online</a>
-    <a class="tile t2" href="#/job/infosys" data-job="infosys">Infosys System Engineer — Apply Online</a>
-    <a class="tile t3" href="#/job/wipro" data-job="wipro">Wipro Elite NTH — Apply Online</a>
-    <a class="tile t4" href="#/job/hcltech" data-job="hcltech">HCLTech GET — Apply Online</a>
-    <a class="tile t5" href="#/job/cognizant" data-job="cognizant">Cognizant GenC 2027 — Apply Online</a>
-    <a class="tile t6" href="#/job/accenture" data-job="accenture">Accenture Hiring — Apply Online</a>
-    <a class="tile t7" href="#/job/deloitte" data-job="deloitte">Deloitte Analyst — Apply Online</a>
-    <a class="tile t8" href="#/job/cisco" data-job="cisco">Cisco Software Engineer — Apply Online</a>
-  </div>
 
   <div class="boxrow">
     <section class="box" id="results">
@@ -421,6 +573,8 @@
     </section>
   </div>
 
+  </div><!-- /jobStore -->
+
   <article id="detail" aria-live="polite">
     <div class="d-head">
       <h2 id="dTitle"></h2>
@@ -484,7 +638,7 @@
     <div>
       <h4>Quick Links</h4>
       <ul>
-        <li><a href="#/latest-jobs">Latest Jobs</a></li>
+        <li><a href="#/latest-jobs">Browse Jobs</a></li>
         <li><a href="#/walkin">Walk-in Interviews</a></li>
         <li><a href="#/results">Results / Shortlist</a></li>
         <li><a href="#/internship">Internships</a></li>
@@ -701,13 +855,13 @@ function renderJob(key){
   of.href = off;
   catPage.style.display = 'none';
   detail.classList.add('open');
-  crumbs.innerHTML = '<a href="#/">Home</a> &raquo; <a href="#/latest-jobs">Latest Jobs</a> &raquo; ' + esc(d.company);
+  crumbs.innerHTML = '<a href="#/">Home</a> &raquo; <a href="#/latest-jobs">Browse Jobs</a> &raquo; ' + esc(d.company);
   showPage();
 }
 
 var CATMETA = {
   'linkedin': {title:'LinkedIn Top Recruiters — Latest Jobs', desc:'Latest openings from the top companies hiring most actively on LinkedIn India. Click any job to see full details — clicking Apply takes you directly to the company\u2019s official careers website.'},
-  'latest-jobs': {title:'Latest Private Jobs 2026', desc:'The newest openings from India\u2019s top private companies. Click any job to see dates, salary and eligibility — applications are submitted on the company\u2019s official website.'},
+  'latest-jobs': {title:'Browse Jobs — All Private Jobs 2026', desc:'All 50 private jobs currently listed on PrivateJob, in one place. Click any job to see dates, salary, eligibility and the full description — applications are submitted on the company\u2019s official website, always free.'},
   'results': {title:'Private Job Results / Shortlist Status', desc:'Private company results are announced on the official portal and by registered email. Click your company to see the correct way to check your status.'},
   'walkin': {title:'Walk-in Interviews / Interview Calls', desc:'Walk in for an interview directly, without applying first — all walk-ins with date, city and salary. Confirm the venue on the company\u2019s official page before you go.'},
   'shortlist': {title:'Shortlist Updates', desc:'Shortlist information for major drives — status is available on the official portal and by registered email.'},
@@ -722,10 +876,16 @@ function renderCategory(id){
   var box = document.getElementById(id);
   if(!meta || !box){ showHome(); return; }
   var lis = '';
-  box.querySelectorAll('.joblist li').forEach(function(li){
-    var a = li.querySelector('a[data-job]'); if(!a) return;
-    lis += '<li><a href="#/job/' + a.getAttribute('data-job') + '">' + esc(a.textContent.trim()) + '</a>' + (li.querySelector('.newtag') ? ' <span class="newtag">NEW</span>' : '') + (li.querySelector('.closedtag') ? ' <span class="closedtag">CLOSED</span>' : '') + '</li>';
-  });
+  if(id === 'latest-jobs'){
+    Object.keys(DATA).forEach(function(k){
+      lis += '<li><a href="#/job/' + k + '">' + esc(DATA[k].title) + '</a></li>';
+    });
+  } else {
+    box.querySelectorAll('.joblist li').forEach(function(li){
+      var a = li.querySelector('a[data-job]'); if(!a) return;
+      lis += '<li><a href="#/job/' + a.getAttribute('data-job') + '">' + esc(a.textContent.trim()) + '</a>' + (li.querySelector('.newtag') ? ' <span class="newtag">NEW</span>' : '') + (li.querySelector('.closedtag') ? ' <span class="closedtag">CLOSED</span>' : '') + '</li>';
+    });
+  }
   catPage.innerHTML = '<h2 class="pagetitle">' + meta.title + '</h2>' +
     '<p class="catintro">' + meta.desc + '</p>' +
     '<section class="box"><h3>' + meta.title + '</h3><ul class="joblist">' + lis + '</ul></section>' +
@@ -766,22 +926,29 @@ sBtn.addEventListener('click', function(){
   sBtn.setAttribute('aria-expanded', open);
   if(open) sIn.focus();
 });
-function filterLists(){
-  if(pageView.style.display !== 'none'){ showHome(); if(location.hash !== '#/'){ location.hash = '#/'; } }
-  var q = sIn.value.trim().toLowerCase();
-  var total = 0;
-  document.querySelectorAll('.box').forEach(function(box){
-    var visible = 0;
-    box.querySelectorAll('.joblist li').forEach(function(li){
-      var hit = !q || li.textContent.toLowerCase().indexOf(q) > -1;
-      li.classList.toggle('hidden-item', !hit);
-      if(hit) visible++;
-    });
-    total += visible;
-    var nm = box.querySelector('.no-match');
-    if(nm) nm.style.display = (q && visible === 0) ? 'block' : 'none';
+function renderSearch(q){
+  var ql = q.toLowerCase();
+  var lis = ''; var n = 0;
+  Object.keys(DATA).forEach(function(k){
+    var d = DATA[k];
+    if((d.title + ' ' + d.company).toLowerCase().indexOf(ql) > -1){
+      lis += '<li><a href="#/job/' + k + '">' + esc(d.title) + '</a></li>'; n++;
+    }
   });
-  document.getElementById('searchNote').textContent = q ? (total + ' listings found for \u201C' + sIn.value + '\u201D. Click any job to see full details.') : 'Start typing and all lists below will filter instantly.';
+  catPage.innerHTML = '<h2 class="pagetitle">Search Results</h2>' +
+    '<p class="catintro">' + n + ' job' + (n === 1 ? '' : 's') + ' matching \u201C' + esc(q) + '\u201D. Click any job to see full details and its official apply link.</p>' +
+    (n ? '<section class="box"><h3>Matching Jobs</h3><ul class="joblist">' + lis + '</ul></section>'
+       : '<section class="box"><h3>Matching Jobs</h3><p class="section-intro">No job matches your search. Try a company name, job title or city — e.g. TCS, Bengaluru, Walk-in.</p></section>') +
+    '<p class="backrow"><a href="#/">&larr; Back to Home</a></p>';
+  detail.classList.remove('open');
+  catPage.style.display = '';
+  crumbs.innerHTML = '<a href="#/">Home</a> &raquo; Search Results';
+  showPage();
+}
+function filterLists(){
+  var q = sIn.value.trim();
+  document.getElementById('searchNote').textContent = q ? ('Showing results for \u201C' + sIn.value + '\u201D on this page.') : 'Type a company, job title or city — results open on their own page.';
+  if(q){ renderSearch(q); } else { route(); }
 }
 sIn.addEventListener('input', filterLists);
 document.getElementById('clearSearch').addEventListener('click', function(){ sIn.value=''; filterLists(); sIn.focus(); });
