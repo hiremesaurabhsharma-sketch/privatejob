@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <title>PrivateJob — Private Jobs 2026, Latest Private Company Vacancies, Walk-in Interviews, Fresher Jobs</title>
 <style>
   :root{
@@ -161,6 +164,91 @@
   .copy{text-align:center;border-top:1px solid #2c2f36;padding:14px 16px;font-size:13px;color:#9aa0ab;max-width:1240px;margin:0 auto}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.tile{transition:none}}
 </style>
+<style>
+  /* ===== Premium polish + Browse Jobs (filters, sort, cards) ===== */
+  :root{
+    --gold:#bd9033; --amber-bg:#fff8e6; --amber-line:#dfa41e; --amber-ink:#6d4c00;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+    --sans:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px rgba(16,24,40,.07);
+    --shadow-lg:0 2px 4px rgba(16,24,40,.06),0 16px 40px rgba(16,24,40,.10);
+  }
+  body{font-family:var(--sans);letter-spacing:-.01em}
+  .topbar{border-bottom:3px solid var(--gold)}
+  .topbar-in{padding-top:26px;padding-bottom:26px}
+  .seal{box-shadow:0 0 0 3px rgba(255,255,255,.28),0 6px 16px rgba(0,0,0,.28)}
+  .seal b{font-family:var(--serif)}
+  .brand h1{font-family:var(--serif);font-weight:600}
+  .brand .tag{color:#f3cdd9}
+  .top-actions a{transition:background .15s ease,transform .15s ease}
+  .top-actions a:hover{transform:translateY(-1px)}
+  nav.mainnav{box-shadow:0 4px 14px rgba(0,0,0,.22)}
+  h2.pagetitle{font-family:var(--serif);font-weight:600;letter-spacing:-.2px}
+  .welcome{font-family:var(--serif);font-size:clamp(16px,2.2vw,19px);font-weight:500;color:#8f1538}
+  .trend{border-radius:16px}
+  .tile{border-radius:14px;box-shadow:0 3px 10px rgba(16,24,40,.16)}
+  .box{border-radius:16px}
+  .box h3{font-family:var(--serif);font-weight:600;font-size:19px;padding:14px 10px}
+  .box li{padding:9px 4px;border-radius:6px}
+  .box li a{font-weight:500}
+  #detail{border-radius:16px}
+  #detail h2{font-family:var(--serif);font-weight:600}
+  .apply-big{border-radius:12px;box-shadow:0 6px 16px rgba(11,110,11,.25)}
+  .content-sec{border-radius:16px}
+  .content-sec h2,.content-sec h3{font-family:var(--serif);font-weight:600}
+  footer h4{font-family:var(--serif);font-weight:600}
+  select{font-family:inherit}
+
+  /* Browse all jobs */
+  .browse{margin:28px 0 26px}
+  .browse-head{text-align:center;margin:0 auto 16px;max-width:760px}
+  .browse-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.4vw,32px);margin:0 0 6px;letter-spacing:-.2px;color:var(--ink)}
+  .browse-head p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+  .filterbar{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end}
+  @media(max-width:1020px){.filterbar{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.filterbar{grid-template-columns:1fr}}
+  .ffield label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+  .ffield select{width:100%;padding:10px 12px;font-size:14.5px;border:1.5px solid #ccd1d9;border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+  .ffield select:focus{border-color:var(--maroon);outline:none;box-shadow:0 0 0 3px #f6d7e0}
+  .fclear{background:#14161a;color:#fff;border:0;font-weight:700;font-size:14px;padding:11px 18px;border-radius:10px;cursor:pointer;font-family:inherit;min-height:44px;white-space:nowrap}
+  .fclear:hover{background:var(--maroon)}
+  .fcount{margin:14px 4px 12px;font-size:14px;color:var(--muted);font-weight:600}
+  .jobgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:1020px){.jobgrid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.jobgrid{grid-template-columns:1fr}}
+  .jcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .18s ease,transform .18s ease,border-color .18s ease}
+  .jcard:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+  .jcard.soon{border-color:var(--amber-line);background:linear-gradient(180deg,#fffdf4,#fff 55%);box-shadow:0 1px 2px rgba(160,110,0,.08),0 12px 30px rgba(160,110,0,.12)}
+  .jc-top{display:flex;align-items:center;gap:10px}
+  .jc-ava{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--maroon-light);color:var(--maroon);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:19px;border:1px solid #f0d3dd}
+  .jc-co{flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:3px 9px;border-radius:999px;line-height:1.5;white-space:nowrap}
+  .badge.newb{background:var(--red);color:#fff}
+  .badge.closed{background:#4b5563;color:#fff}
+  .badge.soonb{background:#f6b81e;color:#3d2c00}
+  .badge.passed{background:#eceff3;color:#5b6472;border:1px solid var(--line)}
+  .jc-title{margin:0;font-size:17px;line-height:1.4;font-weight:700}
+  .jc-title a{color:var(--ink)}
+  .jc-title a:hover{color:var(--maroon);text-decoration:none}
+  .jc-meta{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:#f1f3f6;border:1px solid var(--line);color:#3c434e;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;line-height:1.5}
+  .chip.type{background:var(--maroon-light);border-color:#f0d3dd;color:var(--maroon)}
+  .jc-dates{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+  .jc-dates b{color:var(--ink)}
+  .jc-dates .dl-soon{color:var(--amber-ink);font-weight:700}
+  .jc-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+  .btn-view{background:var(--maroon);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;display:inline-flex;align-items:center;min-height:42px}
+  .btn-view:hover{background:var(--maroon-dark);text-decoration:none;color:#fff}
+  .btn-copy{background:#fff;color:var(--ink);border:1.5px solid #ccd1d9;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;cursor:pointer;font-family:inherit;min-height:42px;display:inline-flex;align-items:center;gap:7px}
+  .btn-copy:hover{border-color:var(--maroon);color:var(--maroon)}
+  .btn-copy.copied{border-color:var(--green);color:var(--green)}
+  .soontag{flex:0 0 auto;background:#f6b81e;color:#3d2c00;font-weight:800;font-size:10px;letter-spacing:.6px;line-height:1.4;padding:2px 7px;border-radius:999px;margin-top:3px;white-space:nowrap}
+  .dbadges{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .dbadges:empty{display:none}
+  .dbadges .badge{font-size:11.5px;padding:4px 11px}
+  .copyrow{text-align:center;margin-top:12px}
+  @media (prefers-reduced-motion: reduce){.jcard,.top-actions a{transition:none}.jcard:hover{transform:none}}
+</style>
 </head>
 <body>
 
@@ -183,6 +271,7 @@
   <div class="nav-in">
     <div class="nav-links">
     <a href="#/">Home</a>
+    <a href="#browse" id="browseLink">Browse Jobs</a>
     <a href="#/latest-jobs">Latest Jobs</a>
     <a href="#/walkin">Interview Calls</a>
     <a href="#/results">Results</a>
@@ -257,6 +346,46 @@
     <a class="tile t7" href="#/job/deloitte" data-job="deloitte">Deloitte Analyst — Apply Online</a>
     <a class="tile t8" href="#/job/cisco" data-job="cisco">Cisco Software Engineer — Apply Online</a>
   </div>
+
+  <section class="browse" id="browse" aria-label="Browse all jobs">
+    <div class="browse-head">
+      <h2>Browse All Jobs</h2>
+      <p>All 50 listings in one place — filter by company, location and job type, or sort by newest and last date. Jobs whose last date is near are highlighted.</p>
+    </div>
+    <div class="filterbar">
+      <div class="ffield">
+        <label for="fCompany">Company</label>
+        <select id="fCompany"><option value="">All companies</option></select>
+      </div>
+      <div class="ffield">
+        <label for="fLoc">Location</label>
+        <select id="fLoc"><option value="">All locations</option></select>
+      </div>
+      <div class="ffield">
+        <label for="fType">Job type</label>
+        <select id="fType">
+          <option value="">All types</option>
+          <option value="fresher">Fresher</option>
+          <option value="experienced">Experienced</option>
+          <option value="walkin">Walk-in</option>
+          <option value="wfh">Work From Home</option>
+          <option value="internship">Internship</option>
+        </select>
+      </div>
+      <div class="ffield">
+        <label for="fSort">Sort by</label>
+        <select id="fSort">
+          <option value="featured">Featured</option>
+          <option value="newest">Newest first</option>
+          <option value="deadline">Last date — soonest first</option>
+        </select>
+      </div>
+      <button class="fclear" id="fClear" type="button">Clear filters</button>
+    </div>
+    <p class="fcount" id="fCount"></p>
+    <div class="jobgrid" id="jobGrid"></div>
+    <p class="no-match" id="gridEmpty">No jobs match these filters. Try clearing a filter.</p>
+  </section>
 
   <div class="boxrow">
     <section class="box" id="results">
@@ -425,11 +554,13 @@
     <div class="d-head">
       <h2 id="dTitle"></h2>
       <div class="postdate">Post Date / Walk-in Date: <span id="dDate"></span> &nbsp;|&nbsp; Company: <span id="dCompany"></span></div>
+      <div class="dbadges" id="dBadges"></div>
     </div>
     <div class="shortinfo" id="dShort"></div>
     <div class="applyrow">
       <a class="apply-big" id="dApplyBig" href="#" target="_blank" rel="noopener">Apply Online — Go to the Company's Official Website</a>
       <div class="apply-note">Clicking Apply takes you directly to the company's official careers page, where you can submit the real application form.</div>
+      <div class="copyrow"><button type="button" class="btn-copy" id="dCopy">Copy Apply Link</button></div>
     </div>
     <div class="tables">
       <div class="tcell"><h4>Important Dates</h4><ul id="dDates"></ul></div>
@@ -724,7 +855,7 @@ function renderCategory(id){
   var lis = '';
   box.querySelectorAll('.joblist li').forEach(function(li){
     var a = li.querySelector('a[data-job]'); if(!a) return;
-    lis += '<li><a href="#/job/' + a.getAttribute('data-job') + '">' + esc(a.textContent.trim()) + '</a>' + (li.querySelector('.newtag') ? ' <span class="newtag">NEW</span>' : '') + (li.querySelector('.closedtag') ? ' <span class="closedtag">CLOSED</span>' : '') + '</li>';
+    lis += '<li><a href="#/job/' + a.getAttribute('data-job') + '">' + esc(a.textContent.trim()) + '</a>' + (li.querySelector('.newtag') ? ' <span class="newtag">NEW</span>' : '') + (li.querySelector('.closedtag') ? ' <span class="closedtag">CLOSED</span>' : '') + (li.querySelector('.soontag') ? ' <span class="soontag">CLOSING SOON</span>' : '') + '</li>';
   });
   catPage.innerHTML = '<h2 class="pagetitle">' + meta.title + '</h2>' +
     '<p class="catintro">' + meta.desc + '</p>' +
@@ -782,6 +913,7 @@ function filterLists(){
     if(nm) nm.style.display = (q && visible === 0) ? 'block' : 'none';
   });
   document.getElementById('searchNote').textContent = q ? (total + ' listings found for \u201C' + sIn.value + '\u201D. Click any job to see full details.') : 'Start typing and all lists below will filter instantly.';
+  if(typeof renderGrid === 'function') renderGrid();
 }
 sIn.addEventListener('input', filterLists);
 document.getElementById('clearSearch').addEventListener('click', function(){ sIn.value=''; filterLists(); sIn.focus(); });
@@ -793,6 +925,219 @@ document.querySelectorAll('.box').forEach(function(box){
   if(box.id === 'linkedin') return;
   if(items.length > 8){ for(var i=8;i<items.length;i++) items[i].classList.add('hidden-item'); }
 });
+
+/* ===== Browse All Jobs: filters, sort, closing-soon, copy link ===== */
+var MONTHS = {january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11,jan:0,feb:1,mar:2,apr:3,jun:5,jul:6,aug:7,sept:8,oct:9,nov:10,dec:11};
+var MON3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtD(dt){ return dt ? (dt.getDate() + ' ' + MON3[dt.getMonth()] + ' ' + dt.getFullYear()) : ''; }
+function parseDates(text){
+  var out = []; if(!text) return out;
+  var t = String(text).replace(/(\d{1,2})\s*(?:–|-|to)\s*(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/g, function(_, a, b, mon, y){
+    var mo = MONTHS[mon.toLowerCase()]; if(mo !== undefined) out.push(new Date(+y, mo, +b)); return ' ';
+  });
+  var re = /(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/g, m;
+  while((m = re.exec(t))){ var mo2 = MONTHS[m[2].toLowerCase()]; if(mo2 !== undefined) out.push(new Date(+m[3], mo2, +m[1])); }
+  return out;
+}
+function monthYear(text){
+  var m = /([A-Za-z]+)\s+(\d{4})/.exec(text || '');
+  if(m && MONTHS[m[1].toLowerCase()] !== undefined) return new Date(+m[2], MONTHS[m[1].toLowerCase()], 1);
+  return null;
+}
+function setFromBox(id){
+  var s = {}, box = document.getElementById(id);
+  if(box) box.querySelectorAll('a[data-job]').forEach(function(a){ s[a.getAttribute('data-job')] = 1; });
+  return s;
+}
+var WALKINSET = setFromBox('walkin'), WFHSET = setFromBox('wfh'), INTERNSET = setFromBox('internship');
+var NEWSET = {}, CLOSEDSET = {};
+document.querySelectorAll('.joblist li').forEach(function(li){
+  var a = li.querySelector('a[data-job]'); if(!a) return;
+  var k = a.getAttribute('data-job');
+  if(li.querySelector('.newtag')) NEWSET[k] = 1;
+  if(li.querySelector('.closedtag')) CLOSEDSET[k] = 1;
+});
+function normLoc(l){
+  l = (l || '').split('/')[0].trim();
+  if(/remote/i.test(l)) return 'Remote';
+  l = l.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  return l || '—';
+}
+var TODAY = new Date(); TODAY.setHours(0,0,0,0);
+var JOBMETA = {};
+Object.keys(DATA).forEach(function(k){
+  var d = DATA[k];
+  var expText = d.rows.map(function(r){ return r[2]; }).join(' | ');
+  var types = {};
+  if(/fresher|student|early career/i.test(expText) || /(^|\|\s*)0/.test(expText)) types.fresher = 1;
+  if(/[1-9]\d*\s*\+?\s*years?/i.test(expText) || /[1-9]\s*[–-]\s*\d+\s*years?/i.test(expText) || /experience required|experienced/i.test(expText)) types.experienced = 1;
+  if(WALKINSET[k]) types.walkin = 1;
+  if(WFHSET[k] || d.rows.some(function(r){ return /remote/i.test(r[1]); })) types.wfh = 1;
+  if(INTERNSET[k]) types.internship = 1;
+  var post = parseDates(d.date)[0] || monthYear(d.date);
+  var dlSrc = [];
+  if(/^Walk-in/i.test(d.date)) dlSrc.push(d.date);
+  d.dates.forEach(function(x){ if(/walk-in|last date|registration|closed/i.test(x)) dlSrc.push(x); });
+  var dls = parseDates(dlSrc.join(' '));
+  var dl = dls.length ? new Date(Math.max.apply(null, dls)) : null;
+  var closed = !!CLOSEDSET[k] || /closed/i.test(d.date);
+  var soon = false, passed = false;
+  if(dl && !closed){
+    var diff = Math.round((dl - TODAY) / 86400000);
+    if(diff < 0) passed = true; else if(diff <= 7) soon = true;
+  }
+  JOBMETA[k] = {
+    company: d.company,
+    loc: normLoc(d.rows[0] ? d.rows[0][1] : ''),
+    locFull: d.rows[0] ? d.rows[0][1] : '',
+    exp: d.rows[0] ? d.rows[0][2] : '',
+    types: types, post: post, deadline: dl,
+    closed: closed, soon: soon, passed: passed, isNew: !!NEWSET[k]
+  };
+});
+
+/* Closing-soon tags inside the home lists */
+document.querySelectorAll('.joblist li').forEach(function(li){
+  var a = li.querySelector('a[data-job]'); if(!a) return;
+  var m = JOBMETA[a.getAttribute('data-job')];
+  if(m && m.soon){
+    var s = document.createElement('span');
+    s.className = 'soontag'; s.textContent = 'CLOSING SOON';
+    li.appendChild(document.createTextNode(' '));
+    li.appendChild(s);
+  }
+});
+
+/* Copy-to-clipboard with fallback + feedback */
+function copyText(txt, btn){
+  function done(){
+    if(!btn || btn.getAttribute('data-done')) return;
+    btn.setAttribute('data-done', '1');
+    var old = btn.innerHTML;
+    btn.innerHTML = 'Copied &#10003;';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.innerHTML = old; btn.classList.remove('copied'); btn.removeAttribute('data-done'); }, 1600);
+  }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, fallback); }
+  else { fallback(); }
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-copy]') : null;
+  if(!b) return;
+  var u = OFFICIAL[b.getAttribute('data-copy')];
+  if(u) copyText(u, b);
+});
+var dCopyBtn = document.getElementById('dCopy');
+if(dCopyBtn) dCopyBtn.addEventListener('click', function(){
+  var h = location.hash || '';
+  var k = h.indexOf('#/job/') === 0 ? h.slice(6) : '';
+  if(OFFICIAL[k]) copyText(OFFICIAL[k], dCopyBtn);
+});
+
+/* Detail-page status badges */
+function syncDetailExtras(){
+  var h = location.hash || '';
+  if(h.indexOf('#/job/') !== 0) return;
+  var m = JOBMETA[h.slice(6)], box = document.getElementById('dBadges');
+  if(!m || !box) return;
+  var html = '';
+  if(m.closed) html = '<span class="badge closed">CLOSED</span>';
+  else if(m.soon) html = '<span class="badge soonb">CLOSING SOON — LAST DATE ' + fmtD(m.deadline).toUpperCase() + '</span>';
+  else if(m.passed && m.deadline) html = '<span class="badge passed">LAST DATE PASSED — ' + fmtD(m.deadline).toUpperCase() + '</span>';
+  else if(m.isNew) html = '<span class="badge newb">NEW</span>';
+  box.innerHTML = html;
+}
+window.addEventListener('hashchange', syncDetailExtras);
+
+/* Filter bar + job card grid */
+var fCompany = document.getElementById('fCompany'), fLoc = document.getElementById('fLoc'),
+    fType = document.getElementById('fType'), fSort = document.getElementById('fSort'),
+    gridEl = document.getElementById('jobGrid'), fCount = document.getElementById('fCount'),
+    gridEmpty = document.getElementById('gridEmpty');
+var compSet = {}, locSet = {};
+Object.keys(JOBMETA).forEach(function(k){ compSet[JOBMETA[k].company] = 1; locSet[JOBMETA[k].loc] = 1; });
+Object.keys(compSet).sort().forEach(function(c){ var o = document.createElement('option'); o.value = c; o.textContent = c; fCompany.appendChild(o); });
+Object.keys(locSet).sort().forEach(function(c){ var o = document.createElement('option'); o.value = c; o.textContent = c; fLoc.appendChild(o); });
+function dgroup(m){ if(!m.deadline) return 1; return m.deadline < TODAY ? 2 : 0; }
+function renderGrid(){
+  var q = sIn.value.trim().toLowerCase();
+  var fc = fCompany.value, fl = fLoc.value, ft = fType.value, fs = fSort.value;
+  var keys = Object.keys(DATA).filter(function(k){
+    var m = JOBMETA[k], d = DATA[k];
+    if(fc && m.company !== fc) return false;
+    if(fl && m.loc !== fl) return false;
+    if(ft && !m.types[ft]) return false;
+    if(q){
+      var hay = (d.title + ' ' + d.company + ' ' + d.rows.map(function(r){ return r.join(' '); }).join(' ')).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  if(fs === 'newest'){
+    keys.sort(function(a, b){ var pa = JOBMETA[a].post, pb = JOBMETA[b].post; return (pb ? pb.getTime() : 0) - (pa ? pa.getTime() : 0); });
+  } else if(fs === 'deadline'){
+    keys.sort(function(a, b){
+      var ma = JOBMETA[a], mb = JOBMETA[b], ga = dgroup(ma), gb = dgroup(mb);
+      if(ga !== gb) return ga - gb;
+      if(!ma.deadline || !mb.deadline) return 0;
+      return ga === 2 ? (mb.deadline - ma.deadline) : (ma.deadline - mb.deadline);
+    });
+  }
+  var soonCount = 0, html = '';
+  keys.forEach(function(k){
+    var d = DATA[k], m = JOBMETA[k];
+    if(m.soon) soonCount++;
+    var badge = '';
+    if(m.closed) badge = '<span class="badge closed">CLOSED</span>';
+    else if(m.soon) badge = '<span class="badge soonb">CLOSING SOON</span>';
+    else if(m.passed) badge = '<span class="badge passed">DATE PASSED</span>';
+    else if(m.isNew) badge = '<span class="badge newb">NEW</span>';
+    var chips = '';
+    if(m.locFull) chips += '<span class="chip">' + esc(m.locFull) + '</span>';
+    if(m.exp && m.exp !== '—') chips += '<span class="chip">' + esc(m.exp) + '</span>';
+    if(m.types.walkin) chips += '<span class="chip type">Walk-in</span>';
+    if(m.types.wfh) chips += '<span class="chip type">Work From Home</span>';
+    if(m.types.internship) chips += '<span class="chip type">Internship</span>';
+    if(m.types.fresher && !m.types.walkin) chips += '<span class="chip type">Fresher</span>';
+    var dates = '';
+    if(m.post) dates += 'Posted: <b>' + fmtD(m.post) + '</b>';
+    if(m.deadline && !m.closed){
+      dates += (dates ? ' &nbsp;·&nbsp; ' : '') + 'Last date: <b' + (m.soon ? ' class="dl-soon"' : '') + '>' + fmtD(m.deadline) + '</b>';
+      if(m.soon) dates += ' <span class="dl-soon">(closing soon)</span>';
+    }
+    html += '<article class="jcard' + (m.soon ? ' soon' : '') + '">'
+      + '<div class="jc-top"><span class="jc-ava" aria-hidden="true">' + esc(d.company.charAt(0)) + '</span><span class="jc-co">' + esc(d.company) + '</span>' + badge + '</div>'
+      + '<h3 class="jc-title"><a href="#/job/' + k + '" data-job="' + k + '">' + esc(d.title) + '</a></h3>'
+      + '<div class="jc-meta">' + chips + '</div>'
+      + (dates ? '<p class="jc-dates">' + dates + '</p>' : '')
+      + '<div class="jc-actions"><a class="btn-view" href="#/job/' + k + '" data-job="' + k + '">View Details</a>'
+      + '<button type="button" class="btn-copy" data-copy="' + k + '">Copy Apply Link</button></div>'
+      + '</article>';
+  });
+  gridEl.innerHTML = html;
+  gridEmpty.style.display = keys.length ? 'none' : 'block';
+  fCount.textContent = 'Showing ' + keys.length + ' of ' + Object.keys(DATA).length + ' jobs' + (soonCount ? ' · ' + soonCount + ' closing soon' : '');
+}
+[fCompany, fLoc, fType, fSort].forEach(function(el){ el.addEventListener('change', renderGrid); });
+document.getElementById('fClear').addEventListener('click', function(){
+  fCompany.value = ''; fLoc.value = ''; fType.value = ''; fSort.value = 'featured'; renderGrid();
+});
+var browseLink = document.getElementById('browseLink');
+if(browseLink) browseLink.addEventListener('click', function(e){
+  e.preventDefault();
+  showHome();
+  if(location.hash !== '#/'){ try { history.pushState(null, '', '#/'); } catch(err){} }
+  document.getElementById('browse').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+renderGrid();
+syncDetailExtras();
 route();
 </script>
 </body>
