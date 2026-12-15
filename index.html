@@ -18,6 +18,7 @@
 <!-- Google Search Console verification: paste the meta tag Google gives you here, replacing this comment.
      Example: <meta name="google-site-verification" content="YOUR_CODE_HERE" /> -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"PrivateJob","url":"https://privatejob.live/"},{"@type":"Organization","name":"PrivateJob","url":"https://privatejob.live/","logo":"https://privatejob.live/logo.svg"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there any fee to apply for a job through PrivateJob?", "acceptedAnswer": {"@type": "Answer", "text": "No. All information here is free, and the actual application on the company's official careers website is always free."}}, {"@type": "Question", "name": "What is the difference between a walk-in interview and an off-campus drive?", "acceptedAnswer": {"@type": "Answer", "text": "In a walk-in, you go directly to the venue for an interview without applying first. In an off-campus drive, you apply and take a test online first, and you receive an interview call only if you are shortlisted."}}, {"@type": "Question", "name": "Are there private jobs for Class 12 pass candidates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — BPO / customer support, retail, warehouse roles and programs such as HCLTech TechBee are open to Class 12 pass and diploma candidates. Eligibility is clearly stated in every listing."}}, {"@type": "Question", "name": "When was this information updated?", "acceptedAnswer": {"@type": "Answer", "text": "Listings on PrivateJob are refreshed regularly from companies' official postings. Walk-in dates can change, so always reconfirm on the company's official page before you go."}}]}</script>
 <style>
   :root{
     --maroon:#7a0f2c; --maroon-dark:#5c0a20; --maroon-light:#fdf3f6;
@@ -277,7 +278,7 @@
   .company-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   @media(max-width:1020px){.company-grid{grid-template-columns:repeat(3,1fr)}}
   @media(max-width:680px){.company-grid{grid-template-columns:repeat(2,1fr)}}
-  .company-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);cursor:pointer;text-align:left;font-family:inherit;width:100%}
+  .company-card{display:flex;text-decoration:none;box-sizing:border-box;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);cursor:pointer;text-align:left;font-family:inherit;width:100%}
   .company-card:hover{border-color:#d8a7b8;background:var(--maroon-light)}
   .company-card .avatar{position:relative;overflow:hidden;flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--maroon);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
   .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;box-sizing:border-box}
@@ -817,7 +818,7 @@
       <p><b>Q. Is there any fee to apply for a job through PrivateJob?</b><br/>No. All information here is free, and the actual application on the company's official careers website is always free.</p>
       <p><b>Q. What is the difference between a walk-in interview and an off-campus drive?</b><br/>In a walk-in, you go directly to the venue for an interview without applying first. In an off-campus drive, you apply and take a test online first, and you receive an interview call only if you are shortlisted.</p>
       <p><b>Q. Are there private jobs for Class 12 pass candidates?</b><br/>Yes — BPO / customer support, retail, warehouse roles and programs such as HCLTech TechBee are open to Class 12 pass and diploma candidates. Eligibility is clearly stated in every listing.</p>
-      <p><b>Q. When was this information updated?</b><br/>The listings on this page were taken from fresh sources on 7 December 2026. Walk-in dates can change, so always reconfirm on the company's official page before you go.</p>
+      <p><b>Q. When was this information updated?</b><br/>Listings on PrivateJob are refreshed regularly from companies' official postings. Walk-in dates can change, so always reconfirm on the company's official page before you go.</p>
     </div>
   </section>
 </div>
@@ -846,10 +847,10 @@
     <div>
       <h4>Top Companies</h4>
       <ul>
-        <li><a href="/jobs/infosys.html" data-job="infosys">Infosys Jobs</a></li>
-        <li><a href="/jobs/wipro.html" data-job="wipro">Wipro Jobs</a></li>
-        <li><a href="/jobs/hcltech.html" data-job="hcltech">HCLTech Jobs</a></li>
-        <li><a href="/jobs/cognizant.html" data-job="cognizant">Cognizant Jobs</a></li>
+        <li><a href="/companies/infosys.html">Infosys Jobs</a></li>
+        <li><a href="/companies/wipro.html">Wipro Jobs</a></li>
+        <li><a href="/companies/hcltech.html">HCLTech Jobs</a></li>
+        <li><a href="/companies/cognizant.html">Cognizant Jobs</a></li>
       </ul>
     </div>
     <div>
@@ -1432,10 +1433,11 @@ document.querySelectorAll('.box').forEach(function(box){
     var list = expanded ? companies : companies.slice(0, SHOW);
     grid.innerHTML = list.map(function(c){
       var logo = COMPANY_LOGOS[c] ? '<img src="' + COMPANY_LOGOS[c] + '" alt="" loading="lazy" onerror="this.remove()" />' : '';
-      return '<button type="button" class="company-card" data-company="' + esc(c) + '">' +
+      var slug = c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+      return '<a class="company-card" href="/companies/' + slug + '.html" data-company="' + esc(c) + '">' +
         '<span class="avatar" aria-hidden="true">' + esc(initials(c)) + logo + '</span>' +
         '<span><span class="cname">' + esc(c) + '</span>' +
-        '<span class="ccount">' + counts[c] + (counts[c] === 1 ? ' job' : ' jobs') + ' listed</span></span></button>';
+        '<span class="ccount">' + counts[c] + (counts[c] === 1 ? ' job' : ' jobs') + ' listed</span></span></a>';
     }).join('');
     if(toggle){
       toggle.textContent = expanded ? 'Show fewer companies' : 'View all ' + companies.length + ' companies';
@@ -1447,6 +1449,7 @@ document.querySelectorAll('.box').forEach(function(box){
     grid.addEventListener('click', function(e){
       var card = e.target.closest('[data-company]');
       if(!card) return;
+      e.preventDefault();
       var q = card.getAttribute('data-company');
       sIn.value = q;
       renderSearch(q);

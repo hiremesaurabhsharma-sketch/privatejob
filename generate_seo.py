@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Generate per-job static SEO pages, sitemap.xml and robots.txt for PrivateJob.
+"""Generate per-job, per-company and per-category static SEO pages,
+sitemap.xml and robots.txt for PrivateJob.
 
 Run after ANY edit to index.html (e.g. daily jobs cron adds jobs):
     python3 generate_seo.py
 Reads DATA/DESCS/OFFICIAL from index.html in this folder and writes:
-    jobs/<key>.html  (one crawlable page per job)
+    jobs/<key>.html        (one crawlable page per job)
+    companies/<slug>.html  (one page per company, real jobs + logo)
+    categories/<slug>.html (one page per homepage category box)
     sitemap.xml, robots.txt
 Only facts present in the data are used; unknown fields are omitted.
 """
@@ -47,6 +50,71 @@ def strip_tags(s):
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
+ALIAS = {"Tata Consultancy Services (TCS)": "TCS", "TCS NQT": "TCS",
+         "Infosys InfyTQ": "Infosys", "Wipro NLTH": "Wipro",
+         "Cognizant GenC": "Cognizant"}
+
+
+def norm_company(name):
+    return ALIAS.get(name or "", name or "")
+
+
+def slugify(name):
+    slug = re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")
+    return slug or "company"
+
+
+def load_logos():
+    """Real company logos (data URIs) already embedded in index.html."""
+    text = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
+    m = re.search(r"var COMPANY_LOGOS = (\{.*?\});\n", text, re.S)
+    if not m:
+        return {}
+    try:
+        return json.loads(m.group(1))
+    except Exception:
+        return {}
+
+
+CATEGORIES = [
+    ("latest-jobs", "Latest Private Jobs 2026",
+     "All private jobs currently listed on PrivateJob. Apply directly on "
+     "the company's official website — no registration, no fees."),
+    ("walkin", "Walk-in Interviews 2026",
+     "Walk-in interviews and interview calls listed on PrivateJob. "
+     "Confirm the venue on the company's official page before you go."),
+    ("internship", "Internships 2026",
+     "Internships and apprentice programs for students and freshers, "
+     "with apply links to the company's official page."),
+    ("results", "Private Job Results / Shortlist Status",
+     "How to check private company results and shortlist status on the "
+     "official portal."),
+    ("wfh", "Work From Home Jobs",
+     "Work from home — remote and hybrid private jobs listed on PrivateJob."),
+    ("syllabus", "Syllabus / Test Pattern 2026",
+     "Online test pattern and syllabus pages for major private companies."),
+    ("shortlist", "Shortlist Updates",
+     "Shortlist updates for major private job drives."),
+]
+
+
+def category_job_keys():
+    """Job keys per homepage category box, read from index.html joblists."""
+    text = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
+    out = {}
+    for slug, _title, _desc in CATEGORIES:
+        if slug == "latest-jobs":
+            continue  # filled with all jobs in main()
+        m = re.search(r'<section class="box" id="%s">(.*?)</section>' % slug,
+                      text, re.S)
+        keys = []
+        if m:
+            for k in re.findall(r'data-job="([^"]+)"', m.group(1)):
+                if k not in keys:
+                    keys.append(k)
+        out[slug] = keys
+    return out
+
 
 PAGE = """<!doctype html>
 <html lang="en">
@@ -84,9 +152,9 @@ PAGE = """<!doctype html>
 <body>
 <header><img src="/logo.svg" alt="PrivateJob logo" /><a href="/">PrivateJob</a></header>
 <main>
-<p><a href="/">&larr; All jobs</a></p>
+<p><a href="/">Home</a> &raquo; <a href="{company_url}">{company} jobs</a></p>
 <h1>{title}</h1>
-<p class="company">{company}</p>
+<p class="company"><a href="{company_url}">{company}</a></p>
 <p>{date_line}</p>
 <div class="card">{short}</div>
 {rows_html}
@@ -94,6 +162,7 @@ PAGE = """<!doctype html>
 {fee_html}
 {how_html}
 <p><a class="apply" href="{apply_url}" rel="nofollow noopener" target="_blank">Apply on the official website</a></p>
+<p><a href="{company_url}">More {company} jobs on PrivateJob</a> &middot; <a href="/">All private jobs</a></p>
 <p class="note">Applications are submitted on the company's official website. PrivateJob never charges any fee.</p>
 </main>
 </body>
@@ -103,7 +172,15 @@ PAGE = """<!doctype html>
 
 def job_page(key, job, desc, apply_url):
     title = job.get("title", key)
-    company = job.get("company", "")
+    company = norm_company(job.get("company", ""))
+    company_url = "/companies/%s.html" % slugify(company)
+    _rows0 = job.get("rows") or []
+    _loc = str(_rows0[0][1]) if _rows0 and len(_rows0[0]) > 1 else ""
+    seo_title = title
+    if company and company.lower() not in title.lower():
+        seo_title = "%s — %s" % (company, title)
+    if _loc and _loc.lower() not in seo_title.lower():
+        seo_title = "%s — %s" % (seo_title, _loc)
     short_html = job.get("short", "")
     meta_desc = strip_tags(short_html)[:300] or (
         f"{title} at {company}. Apply on the company's official website, free.")
@@ -172,11 +249,83 @@ def job_page(key, job, desc, apply_url):
             "@type": "Country", "name": "India"}
 
     return PAGE.format(
-        title=esc(title), meta_desc=esc(meta_desc), canonical=canonical,
+        title=esc(seo_title), meta_desc=esc(meta_desc), company_url=company_url, canonical=canonical,
         site=SITE, jsonld=json.dumps(jsonld, ensure_ascii=False),
         company=esc(company), date_line=esc(job.get("date", "")),
         short=short_html, rows_html=rows_html, desc_html=desc_html,
         fee_html=fee_html, how_html=how_html, apply_url=esc(apply_url))
+
+
+LISTING_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title} | PrivateJob</title>
+<meta name="description" content="{meta_desc}" />
+<link rel="canonical" href="{canonical}" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{title}" />
+<meta property="og:description" content="{meta_desc}" />
+<meta property="og:url" content="{canonical}" />
+<meta property="og:image" content="{site}/logo.svg" />
+<link rel="icon" type="image/png" href="/logo.svg" />
+<script type="application/ld+json">{jsonld}</script>
+<style>
+  body{{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#222;background:#fdf7f9}}
+  header{{background:#7a0f2c;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}}
+  header img{{width:44px;height:44px;border-radius:50%}}
+  header a{{color:#fff;text-decoration:none;font-weight:700;font-size:20px}}
+  main{{max-width:820px;margin:0 auto;padding:24px 18px 48px}}
+  h1{{font-size:26px;line-height:1.3;margin:8px 0}}
+  .logo{{max-height:64px;max-width:220px;background:#fff;border:1px solid #eedde3;border-radius:12px;padding:8px}}
+  .card{{background:#fff;border:1px solid #eedde3;border-radius:14px;padding:20px;margin:18px 0}}
+  .card ul{{list-style:none;padding:0;margin:0}}
+  .card li{{padding:10px 0;border-bottom:1px solid #f6e6ec}}
+  .card li:last-child{{border-bottom:0}}
+  .card a{{color:#1a56db;text-decoration:none;font-weight:600}}
+  .meta{{color:#555;font-size:14px}}
+  .note{{color:#555;font-size:14px}}
+</style>
+</head>
+<body>
+<header><img src="/logo.svg" alt="PrivateJob logo" /><a href="/">PrivateJob</a></header>
+<main>
+<p><a href="/">Home</a> &raquo; {crumb}</p>
+{logo_html}
+<h1>{title}</h1>
+<p>{intro}</p>
+<div class="card"><ul>{items}</ul></div>
+<p><a href="/">All private jobs on PrivateJob</a></p>
+<p class="note">Applications are submitted on the company's official website. PrivateJob never charges any fee.</p>
+</main>
+</body>
+</html>
+"""
+
+
+def listing_page(title, meta_desc, canonical, crumb, intro, job_items,
+                 logo_html=""):
+    items = "".join(
+        '<li><a href="/jobs/%s.html">%s</a><div class="meta">%s</div></li>'
+        % (k, esc(t), esc(m)) for k, t, m in job_items)
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home",
+             "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": crumb,
+             "item": canonical}]},
+        {"@type": "ItemList", "name": title,
+         "numberOfItems": len(job_items),
+         "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "name": t,
+              "url": "%s/jobs/%s.html" % (SITE, k)}
+             for i, (k, t, _m) in enumerate(job_items)]}]}
+    return LISTING_PAGE.format(
+        title=esc(title), meta_desc=esc(meta_desc), canonical=canonical,
+        site=SITE, jsonld=json.dumps(jsonld, ensure_ascii=False),
+        crumb=esc(crumb), intro=esc(intro), items=items,
+        logo_html=logo_html)
 
 
 def main():
@@ -193,7 +342,68 @@ def main():
         with open(os.path.join(jobs_dir, key + ".html"), "w",
                   encoding="utf-8") as f:
             f.write(page)
-    urls = [SITE + "/"] + [f"{SITE}/jobs/{k}.html" for k in jobs]
+    # per-company pages
+    logos = load_logos()
+    by_company = {}
+    for key, job in jobs.items():
+        by_company.setdefault(norm_company(job.get("company", "")), []).append(key)
+    comp_dir = os.path.join(HERE, "companies")
+    os.makedirs(comp_dir, exist_ok=True)
+    comp_slugs = {slugify(c) for c in by_company if c}
+    for fn in os.listdir(comp_dir):
+        if fn.endswith(".html") and fn[:-5] not in comp_slugs:
+            os.unlink(os.path.join(comp_dir, fn))
+    for company, keys in sorted(by_company.items()):
+        if not company:
+            continue
+        slug = slugify(company)
+        items = [(k, jobs[k].get("title", k),
+                  " · ".join(x for x in [jobs[k].get("date", "")] if x))
+                 for k in keys]
+        logo_html = ""
+        if logos.get(company):
+            logo_html = ('<p><img class="logo" src="%s" alt="%s logo" /></p>'
+                         % (logos[company], esc(company)))
+        title = "%s Jobs 2026 — %d Opening%s" % (
+            company, len(keys), "s" if len(keys) != 1 else "")
+        meta = ("%s jobs listed on PrivateJob: %d opening%s. Apply directly "
+                "on the company's official website — no registration, "
+                "no fees." % (company, len(keys),
+                              "s" if len(keys) != 1 else ""))
+        intro = ("%d %s job%s currently listed on PrivateJob. Click a job "
+                 "for details; applying happens on the company's official "
+                 "website, free." % (len(keys), company,
+                                     "s" if len(keys) != 1 else ""))
+        page = listing_page(title, meta, "%s/companies/%s.html" % (SITE, slug),
+                            company + " jobs", intro, items, logo_html)
+        with open(os.path.join(comp_dir, slug + ".html"), "w",
+                  encoding="utf-8") as f:
+            f.write(page)
+    # per-category pages
+    cat_keys = category_job_keys()
+    cat_keys["latest-jobs"] = list(jobs.keys())
+    cat_dir = os.path.join(HERE, "categories")
+    os.makedirs(cat_dir, exist_ok=True)
+    cat_slugs = {slug for slug, _t, _d in CATEGORIES if cat_keys.get(slug)}
+    for fn in os.listdir(cat_dir):
+        if fn.endswith(".html") and fn[:-5] not in cat_slugs:
+            os.unlink(os.path.join(cat_dir, fn))
+    for slug, title, desc in CATEGORIES:
+        keys = [k for k in cat_keys.get(slug, []) if k in jobs]
+        if not keys:
+            continue
+        items = [(k, jobs[k].get("title", k),
+                  norm_company(jobs[k].get("company", ""))) for k in keys]
+        page = listing_page(title, desc, "%s/categories/%s.html" % (SITE, slug),
+                            title, desc, items)
+        with open(os.path.join(cat_dir, slug + ".html"), "w",
+                  encoding="utf-8") as f:
+            f.write(page)
+    urls = ([SITE + "/"] + [f"{SITE}/jobs/{k}.html" for k in jobs]
+            + [f"{SITE}/companies/{slugify(c)}.html"
+               for c in sorted(by_company) if c]
+            + [f"{SITE}/categories/{slug}.html"
+               for slug, _t, _d in CATEGORIES if cat_keys.get(slug)])
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls)
@@ -202,7 +412,8 @@ def main():
         f.write(sitemap)
     with open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    print(f"generated {len(jobs)} job pages + sitemap.xml + robots.txt")
+    print(f"generated {len(jobs)} job pages, {len(comp_slugs)} company pages, "
+          f"{len(cat_slugs)} category pages, {len(urls)} sitemap URLs")
 
 
 if __name__ == "__main__":
