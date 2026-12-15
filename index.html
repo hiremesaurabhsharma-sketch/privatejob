@@ -325,6 +325,46 @@
   #detail .jobdesc>div{max-width:920px}
   #detail .close-detail{background:var(--maroon);border-radius:999px;padding:12px 26px;margin:4px 26px 26px}
   #detail .close-detail:hover{background:var(--maroon-dark)}
+
+  /* Homepage polish (15 Dec 2026) */
+  .hero-simple{background:linear-gradient(180deg,#fff 0%,#fff7f9 100%);border-color:#f0d7df;border-radius:22px;padding:48px 44px 36px;box-shadow:0 2px 6px rgba(122,15,44,.05),0 18px 44px rgba(122,15,44,.09)}
+  .hero-badge{display:inline-block;background:var(--maroon-light);color:var(--maroon);font-weight:800;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;padding:7px 16px;border-radius:999px;border:1px solid #f0c9d6;margin-bottom:18px}
+  .hero-search{box-shadow:0 6px 22px rgba(16,24,40,.10);border-radius:999px;background:#fff}
+  .hero-search input{border-color:transparent}
+  .hero-search input:focus{border-color:var(--maroon)}
+  .hero-search button{transition:background .15s,transform .15s}
+  .hero-search button:hover{transform:translateY(-1px)}
+  .pop-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:16px;font-size:13.5px;color:var(--muted)}
+  .pop-row button{background:#fff;border:1px solid var(--line);color:var(--maroon);font-weight:700;font-size:13.5px;padding:7px 15px;border-radius:999px;cursor:pointer;font-family:inherit;min-height:34px;transition:border-color .15s,background .15s}
+  .pop-row button:hover{border-color:#d8a7b8;background:var(--maroon-light)}
+  .trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 4px}
+  @media(max-width:760px){.trust-strip{grid-template-columns:1fr}}
+  .trust-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .trust-item .tick{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#e7f6ec;color:#0b6e0b;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .trust-item b{display:block;font-size:15px;line-height:1.35}
+  .trust-item span{font-size:13.5px;color:var(--muted);line-height:1.5}
+  .kicker{color:var(--maroon);font-weight:800;font-size:12.5px;letter-spacing:.8px;text-transform:uppercase;margin:0 0 4px}
+  .land-sec{margin-top:42px}
+  .latest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:1020px){.latest-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.latest-grid{grid-template-columns:1fr}}
+  .latest-card{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+  .latest-card:hover{text-decoration:none;transform:translateY(-2px);border-color:#d8a7b8;box-shadow:0 4px 10px rgba(16,24,40,.07),0 16px 34px rgba(122,15,44,.10)}
+  .latest-card .avatar{position:relative;overflow:hidden;flex:0 0 auto;width:52px;height:52px;border-radius:13px;background:var(--maroon);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .latest-card .lt{font-weight:750;font-size:15.5px;line-height:1.4;display:block}
+  .latest-card .lm{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.45}
+  .latest-card .lnew{display:inline-block;background:#c8102e;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.5px;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:6px}
+  .latest-more{margin-top:18px;text-align:center}
+  .latest-more a{display:inline-block;background:var(--maroon);color:#fff;font-weight:800;font-size:15px;padding:13px 30px;border-radius:999px;box-shadow:0 6px 18px rgba(122,15,44,.28)}
+  .latest-more a:hover{background:var(--maroon-dark);text-decoration:none}
+  .company-card{transition:transform .15s,border-color .15s,box-shadow .15s}
+  .company-card:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(16,24,40,.07),0 14px 30px rgba(122,15,44,.10)}
+  .cat-chips a{transition:transform .15s,background .15s,border-color .15s}
+  .cat-chips a:hover{transform:translateY(-1px);border-color:#d8a7b8}
+  .point{transition:transform .15s,box-shadow .15s}
+  .point:hover{transform:translateY(-2px)}
+  .stat b{letter-spacing:-.5px}
+  @media(prefers-reduced-motion:reduce){.latest-card,.company-card,.cat-chips a,.point,.hero-search button{transition:none}.latest-card:hover,.company-card:hover,.cat-chips a:hover,.point:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -370,13 +410,14 @@
 <div class="wrap" id="homeView">
 
   <section class="hero-simple">
+    <span class="hero-badge">Real jobs &middot; Official apply links &middot; &#8377;0 fees</span>
     <h2>Private jobs, <em>direct from the company.</em></h2>
     <p>Latest private-sector openings from India's top companies, in one place. Every Apply button takes you to the company's own official website — no registration, no fees, no middlemen.</p>
     <form class="hero-search" id="heroSearchForm" role="search">
       <input type="search" id="heroSearchInput" placeholder="Search company, job title or city — e.g. TCS, Bengaluru" aria-label="Search jobs" />
       <button type="submit">Search Jobs</button>
     </form>
-    <div class="hero-quick">Popular: <a href="#/latest-jobs">All Jobs</a> &middot; <a href="#/walkin">Walk-in Interviews</a> &middot; <a href="#/internship">Internships</a> &middot; <a href="#/wfh">Work From Home</a></div>
+    <div class="pop-row"><span>Popular searches:</span><button type="button" data-popsearch="TCS">TCS</button><button type="button" data-popsearch="Infosys">Infosys</button><button type="button" data-popsearch="Amazon">Amazon</button><button type="button" data-popsearch="Accenture">Accenture</button><button type="button" data-popsearch="Bengaluru">Bengaluru</button><button type="button" data-popsearch="Fresher">Fresher</button></div>
     <div class="stats-row">
       <div class="stat"><b id="statJobs">–</b><span>Jobs listed right now</span></div>
       <div class="stat"><b id="statCompanies">–</b><span>Companies hiring</span></div>
@@ -384,7 +425,23 @@
     </div>
   </section>
 
+
+  <div class="trust-strip" aria-label="Why PrivateJob is safe">
+    <div class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span><div><b>Apply direct on the company site</b><span>Every Apply button opens the exact job page on the company's own official careers website.</span></div></div>
+    <div class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span><div><b>No registration, no fees</b><span>We never ask you to sign up here, and never take your form, documents or money.</span></div></div>
+    <div class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span><div><b>Details from the official posting</b><span>Role, eligibility and dates are taken from the company's own job posting — nothing invented.</span></div></div>
+  </div>
+
+  <section class="land-sec" aria-label="Latest jobs">
+    <p class="kicker">Fresh openings</p>
+    <h2>Latest jobs</h2>
+    <p class="lead">The newest jobs added here. Tap any job to read the full details and apply on the company's official website.</p>
+    <div class="latest-grid" id="latestGrid"></div>
+    <div class="latest-more"><a href="#/latest-jobs">View all <span id="latestCount">–</span> jobs &rarr;</a></div>
+  </section>
+
   <section class="land-sec" aria-label="Top companies hiring">
+    <p class="kicker">Companies</p>
     <h2>Top companies hiring</h2>
     <p class="lead">Tap any company to see all its jobs listed here. Counts are taken from the live listings on this page.</p>
     <div class="company-grid" id="companyGrid"></div>
@@ -392,7 +449,9 @@
   </section>
 
   <section class="land-sec" aria-label="Browse by category">
+    <p class="kicker">Categories</p>
     <h2>Browse by category</h2>
+    <p class="lead">Latest jobs, walk-in interviews, results, internships and work from home — pick what you are looking for.</p>
     <div class="cat-chips">
       <a href="#/latest-jobs">All Jobs</a>
       <a href="#/walkin">Walk-in Interviews</a>
@@ -406,6 +465,7 @@
   </section>
 
   <section class="land-sec" aria-label="How PrivateJob works">
+    <p class="kicker">Simple and free</p>
     <h2>How it works</h2>
     <p class="lead">Simple, and free at every step.</p>
     <div class="points">
@@ -778,18 +838,20 @@
     <div>
       <h4>Jobs by City</h4>
       <ul>
-        <li><a href="/jobs/cisco.html" data-job="cisco">Bengaluru Jobs</a></li>
-        <li><a href="/jobs/pepsico.html" data-job="pepsico">Hyderabad Jobs</a></li>
-        <li><a href="/jobs/qualys.html" data-job="qualys">Pune Jobs</a></li>
+        <li><a href="#/" data-popsearch="Bengaluru">Bengaluru Jobs</a></li>
+        <li><a href="#/" data-popsearch="Hyderabad">Hyderabad Jobs</a></li>
+        <li><a href="#/" data-popsearch="Chennai">Chennai Jobs</a></li>
+        <li><a href="#/" data-popsearch="Pune">Pune Jobs</a></li>
+        <li><a href="#/bycity">All Cities</a></li>
       </ul>
     </div>
     <div>
       <h4>Help</h4>
       <ul>
         <li><a href="#/syllabus">Test Pattern / Syllabus</a></li>
-        <li><a href="#/">Interview Tips</a></li>
-        <li><a href="#/">How to Build a Resume</a></li>
-        <li><a href="#/">Avoid Job Fraud</a></li>
+        <li><a href="#/companies">Top Companies</a></li>
+        <li><a href="#/latest-jobs">Latest Jobs</a></li>
+        <li><a href="#/">Applying is always free — avoid job fraud</a></li>
       </ul>
     </div>
   </div>
@@ -1365,6 +1427,39 @@ document.querySelectorAll('.box').forEach(function(box){
       else { location.hash = '#/latest-jobs'; }
     });
   }
+
+  /* Latest jobs preview: newest first, order taken from the Latest Jobs list */
+  var latestGrid = document.getElementById('latestGrid');
+  if((el = document.getElementById('latestCount'))) el.textContent = totalJobs;
+  if(latestGrid){
+    var seen = {}, keys = [];
+    document.querySelectorAll('#latest-jobs .joblist a[data-job]').forEach(function(a){
+      var k = a.getAttribute('data-job');
+      if(DATA[k] && !seen[k]){ seen[k] = 1; keys.push(k); }
+    });
+    latestGrid.innerHTML = keys.slice(0, 6).map(function(k){
+      var d = DATA[k];
+      var c = ALIAS[d.company] || d.company || '';
+      var logo = COMPANY_LOGOS[c] ? '<img src="' + COMPANY_LOGOS[c] + '" alt="" loading="lazy" onerror="this.remove()" />' : '';
+      var loc = '';
+      var parts = String(d.title || '').split('—');
+      if(parts.length > 1) loc = parts[parts.length - 1].trim();
+      var meta = [c, loc, d.date].filter(function(x){ return x; }).join(' · ');
+      return '<a class="latest-card" href="/jobs/' + k + '.html" data-job="' + k + '">' +
+        '<span class="avatar" aria-hidden="true">' + esc(initials(c)) + logo + '</span>' +
+        '<span><span class="lt">' + esc(d.title) + '<span class="lnew">NEW</span></span>' +
+        '<span class="lm">' + esc(meta) + '</span></span></a>';
+    }).join('');
+  }
+  document.querySelectorAll('[data-popsearch]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      var q = b.getAttribute('data-popsearch');
+      sIn.value = q;
+      renderSearch(q);
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
 })();
 route();
 </script>
