@@ -459,12 +459,6 @@
     <div class="sr-boxes" id="srBoxes"></div>
   </section>
 
-  <section class="sr-cols" aria-label="Latest jobs, results and internships">
-    <div class="sr-col"><h2>Latest Jobs</h2><ul id="srLatest"></ul><a class="sr-more" href="#/latest-jobs">View More</a></div>
-    <div class="sr-col"><h2>Results</h2><ul id="srResults"></ul><a class="sr-more" href="#/results">View More</a></div>
-    <div class="sr-col"><h2>Internships</h2><ul id="srIntern"></ul><a class="sr-more" href="#/internship">View More</a></div>
-  </section>
-
   <section class="land-sec" aria-label="Top companies hiring">
     <p class="kicker">Companies</p>
     <h2>Top companies hiring</h2>
@@ -1297,6 +1291,25 @@ var CATMETA = {
   'bycity': {title:'Private Jobs by City', desc:'Private jobs in your city — Bengaluru, Hyderabad, Noida / Delhi NCR, Mumbai, Chennai, Pune and Gurugram.'},
   'companies': {title:'Top Companies Hiring in 2026', desc:'India\u2019s largest private companies and their current hiring — click a company to see its jobs.'}
 };
+/* Three-column section (Latest Jobs | Results | Internships) — shown at top of Browse Jobs view (15 Dec 2026) */
+function srColsHTML(){
+  function items(sel){
+    var seen = {}, out = '';
+    document.querySelectorAll(sel).forEach(function(a){
+      var k = a.getAttribute('data-job');
+      if(DATA[k] && !seen[k] && out.split('<li>').length <= 10){
+        seen[k] = 1;
+        out += '<li><a href="/jobs/' + k + '.html" data-job="' + k + '">' + esc(a.textContent.trim()) + '</a></li>';
+      }
+    });
+    return out;
+  }
+  return '<section class="sr-cols" aria-label="Latest jobs, results and internships">' +
+    '<div class="sr-col"><h2>Latest Jobs</h2><ul>' + items('#latest-jobs .joblist a[data-job]') + '</ul><a class="sr-more" href="#/latest-jobs">View More</a></div>' +
+    '<div class="sr-col"><h2>Results</h2><ul>' + items('#results .joblist a[data-job]') + '</ul><a class="sr-more" href="#/results">View More</a></div>' +
+    '<div class="sr-col"><h2>Internships</h2><ul>' + items('#internship .joblist a[data-job]') + '</ul><a class="sr-more" href="#/internship">View More</a></div>' +
+    '</section>';
+}
 function renderCategory(id){
   var meta = CATMETA[id];
   var box = document.getElementById(id);
@@ -1314,6 +1327,7 @@ function renderCategory(id){
   }
   catPage.innerHTML = '<h2 class="pagetitle">' + meta.title + '</h2>' +
     '<p class="catintro">' + meta.desc + '</p>' +
+    (id === 'latest-jobs' ? srColsHTML() : '') +
     '<section class="box"><h3>' + meta.title + '</h3><ul class="joblist">' + lis + '</ul></section>' +
     '<p class="backrow"><a href="#/">&larr; Back to Home — View All Sections</a></p>';
   detail.classList.remove('open');
@@ -1486,7 +1500,7 @@ document.querySelectorAll('.box').forEach(function(box){
     });
   });
 
-  /* Sarkari-style coloured boxes + 3 columns, from existing lists/DATA */
+  /* Sarkari-style coloured boxes on homepage; 3 columns live in Browse Jobs view (srColsHTML) */
   var SR_COLORS = ['#0b7a3e','#1a4fd6','#c2185b','#e65100','#6a1b9a','#00838f','#ad1457','#283593'];
   function srKeys(sel, n){
     var seen = {}, out = [];
@@ -1505,13 +1519,6 @@ document.querySelectorAll('.box').forEach(function(box){
         esc((ALIAS[d.company] || d.company) + ' ' + role) + '<small>Apply Online</small></span></a>';
     }).join('');
   }
-  [['srLatest','#latest-jobs .joblist a[data-job]'],['srResults','#results .joblist a[data-job]'],['srIntern','#internship .joblist a[data-job]']].forEach(function(pair){
-    var ul = document.getElementById(pair[0]);
-    if(!ul) return;
-    ul.innerHTML = srKeys(pair[1], 10).map(function(it){
-      return '<li><a href="/jobs/' + it.k + '.html" data-job="' + it.k + '">' + esc(it.text) + '</a></li>';
-    }).join('');
-  });
 })();
 route();
 </script>
