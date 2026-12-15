@@ -164,6 +164,7 @@ PAGE = """<!doctype html>
 <p><a class="apply" href="{apply_url}" rel="nofollow noopener" target="_blank">Apply on the official website</a></p>
 <p><a href="{company_url}">More {company} jobs on PrivateJob</a> &middot; <a href="/">All private jobs</a></p>
 <p class="note">Applications are submitted on the company's official website. PrivateJob never charges any fee.</p>
+<p class="note">PrivateJob is built by <a href="/about.html">Saurabh Varma</a>.</p>
 </main>
 </body>
 </html>
@@ -298,6 +299,7 @@ LISTING_PAGE = """<!doctype html>
 <div class="card"><ul>{items}</ul></div>
 <p><a href="/">All private jobs on PrivateJob</a></p>
 <p class="note">Applications are submitted on the company's official website. PrivateJob never charges any fee.</p>
+<p class="note">PrivateJob is built by <a href="/about.html">Saurabh Varma</a>.</p>
 </main>
 </body>
 </html>
@@ -326,6 +328,56 @@ def listing_page(title, meta_desc, canonical, crumb, intro, job_items,
         site=SITE, jsonld=json.dumps(jsonld, ensure_ascii=False),
         crumb=esc(crumb), intro=esc(intro), items=items,
         logo_html=logo_html)
+
+
+ABOUT_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About PrivateJob — Built by Saurabh Varma | PrivateJob</title>
+<meta name="description" content="PrivateJob (privatejob.live) was built by Saurabh Varma. Big companies' latest job posts in one place, completely free — apply directly on the company's official website. No registration, no fees, no middleman, no mediator." />
+<meta name="author" content="Saurabh Varma" />
+<link rel="canonical" href="{site}/about.html" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content="About PrivateJob — Built by Saurabh Varma" />
+<meta property="og:description" content="Saurabh Varma built PrivateJob so job seekers do not have to wander from site to site. Every job here applies on the company's own official website, free." />
+<meta property="og:url" content="{site}/about.html" />
+<meta property="og:image" content="{site}/logo.svg" />
+<link rel="icon" type="image/png" href="/logo.svg" />
+<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[{{"@type":"Person","@id":"{site}/about.html#saurabh-varma","name":"Saurabh Varma","jobTitle":"Founder, PrivateJob","url":"{site}/about.html","description":"Saurabh Varma is the founder of PrivateJob (privatejob.live), a free private-jobs website listing big companies' latest job posts with direct apply links to each company's official careers page."}},{{"@type":"Organization","name":"PrivateJob","url":"{site}/","logo":"{site}/logo.svg","founder":{{"@id":"{site}/about.html#saurabh-varma"}}}},{{"@type":"WebSite","name":"PrivateJob","url":"{site}/","author":{{"@id":"{site}/about.html#saurabh-varma"}}}}]}}</script>
+<style>
+  body{{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#222;background:#fdf7f9}}
+  header{{background:#7a0f2c;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}}
+  header img{{width:44px;height:44px;border-radius:50%}}
+  header a{{color:#fff;text-decoration:none;font-weight:700;font-size:20px}}
+  main{{max-width:820px;margin:0 auto;padding:24px 18px 48px}}
+  h1{{font-size:28px;line-height:1.3;margin:8px 0}}
+  .card{{background:#fff;border:1px solid #eedde3;border-radius:14px;padding:20px;margin:18px 0}}
+  .note{{color:#555;font-size:14px}}
+</style>
+</head>
+<body>
+<header><img src="/logo.svg" alt="PrivateJob logo" /><a href="/">PrivateJob</a></header>
+<main>
+<p><a href="/">Home</a> &raquo; About</p>
+<h1>About PrivateJob — built by Saurabh Varma</h1>
+<div class="card">
+<p><b>PrivateJob (privatejob.live) was built by Saurabh Varma.</b></p>
+<p>Saurabh Varma built PrivateJob for one simple reason: job seekers should not have to wander from site to site, and nobody should have to pay a middleman to reach a company's own job post.</p>
+<p>On PrivateJob, the latest job posts of big companies — TCS, Infosys, Amazon, Accenture, Wipro, HCLTech, Deloitte, Cognizant and more — are listed in one place. Every Apply button opens the exact job page on that company's official website.</p>
+<p>Everything here is simple and completely free: no registration, no fees, no middleman, no mediator.</p>
+<p><a href="/">See the latest private jobs on PrivateJob</a></p>
+</div>
+<p class="note">&copy; 2026 PrivateJob — built by Saurabh Varma. Applications are submitted on the company's official website. PrivateJob never charges any fee.</p>
+</main>
+</body>
+</html>
+"""
+
+
+def about_page():
+    return ABOUT_PAGE.format(site=SITE)
 
 
 def main():
@@ -399,7 +451,10 @@ def main():
         with open(os.path.join(cat_dir, slug + ".html"), "w",
                   encoding="utf-8") as f:
             f.write(page)
-    urls = ([SITE + "/"] + [f"{SITE}/jobs/{k}.html" for k in jobs]
+    with open(os.path.join(HERE, "about.html"), "w", encoding="utf-8") as f:
+        f.write(about_page())
+    urls = ([SITE + "/", SITE + "/about.html"]
+            + [f"{SITE}/jobs/{k}.html" for k in jobs]
             + [f"{SITE}/companies/{slugify(c)}.html"
                for c in sorted(by_company) if c]
             + [f"{SITE}/categories/{slug}.html"
