@@ -388,6 +388,12 @@
   .sr-col li a:hover{color:var(--maroon)}
   .sr-col .sr-more{display:block;text-align:right;font-weight:800;color:var(--maroon);padding:6px 18px 16px;font-size:15px}
   @media(prefers-reduced-motion:reduce){.sr-box{transition:none}.sr-box:hover{transform:none}}
+  .companies-first{margin-top:22px}
+  .slim-search{margin:30px 0 4px;text-align:center}
+  .slim-form{max-width:640px;margin:0 auto}
+  .stats-strip{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:16px;font-size:15px;color:var(--muted)}
+  .stats-strip b{color:var(--maroon);font-weight:800}
+  .stats-strip .dot{color:var(--line)}
 </style>
 </head>
 <body>
@@ -432,40 +438,32 @@
 
 <div class="wrap" id="homeView">
 
-  <section class="hero-simple">
-    <span class="hero-badge">Real jobs &middot; Official apply links &middot; &#8377;0 fees</span>
-    <h2>Private jobs, <em>direct from the company.</em></h2>
-    <p>Latest private-sector openings from India's top companies, in one place. Every Apply button takes you to the company's own official website — no registration, no fees, no middlemen.</p>
-    <form class="hero-search" id="heroSearchForm" role="search">
-      <input type="search" id="heroSearchInput" placeholder="Search company, job title or city — e.g. TCS, Bengaluru" aria-label="Search jobs" />
-      <button type="submit">Search Jobs</button>
-    </form>
-    <div class="pop-row"><span>Popular searches:</span><button type="button" data-popsearch="TCS">TCS</button><button type="button" data-popsearch="Infosys">Infosys</button><button type="button" data-popsearch="Amazon">Amazon</button><button type="button" data-popsearch="Accenture">Accenture</button><button type="button" data-popsearch="Bengaluru">Bengaluru</button><button type="button" data-popsearch="Fresher">Fresher</button></div>
-    <div class="stats-row">
-      <div class="stat"><b id="statJobs">–</b><span>Jobs listed right now</span></div>
-      <div class="stat"><b id="statCompanies">–</b><span>Companies hiring</span></div>
-      <div class="stat"><b>&#8377;0</b><span>Fees, always</span></div>
-    </div>
-  </section>
-
-
-  <div class="trust-strip" aria-label="Why PrivateJob is safe">
-    <div class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span><div><b>Apply direct on the company site</b><span>Every Apply button opens the exact job page on the company's own official careers website.</span></div></div>
-    <div class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span><div><b>No registration, no fees</b><span>We never ask you to sign up here, and never take your form, documents or money.</span></div></div>
-    <div class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span><div><b>Details from the official posting</b><span>Role, eligibility and dates are taken from the company's own job posting — nothing invented.</span></div></div>
-  </div>
-
-  <section aria-label="Apply online — latest jobs">
-    <div class="sr-boxes" id="srBoxes"></div>
-  </section>
-
-  <section class="land-sec" aria-label="Top companies hiring">
+  <section class="land-sec companies-first" aria-label="Top companies hiring">
     <p class="kicker">Companies</p>
     <h2>Top companies hiring</h2>
     <p class="lead">Tap any company to see all its jobs listed here. Counts are taken from the live listings on this page.</p>
     <div class="company-grid" id="companyGrid"></div>
     <div class="company-more"><button type="button" id="companyToggle">View all companies</button></div>
   </section>
+
+  <section class="slim-search" aria-label="Search jobs">
+    <form class="hero-search slim-form" id="heroSearchForm" role="search">
+      <input type="search" id="heroSearchInput" placeholder="Search company, job title or city — e.g. TCS, Bengaluru" aria-label="Search jobs" />
+      <button type="submit">Search Jobs</button>
+    </form>
+    <div class="pop-row"><span>Popular searches:</span><button type="button" data-popsearch="TCS">TCS</button><button type="button" data-popsearch="Infosys">Infosys</button><button type="button" data-popsearch="Amazon">Amazon</button><button type="button" data-popsearch="Accenture">Accenture</button><button type="button" data-popsearch="Bengaluru">Bengaluru</button><button type="button" data-popsearch="Fresher">Fresher</button></div>
+    <div class="stats-strip"><span><b id="statJobs">–</b> jobs listed right now</span><span class="dot" aria-hidden="true">&middot;</span><span><b id="statCompanies">–</b> companies hiring</span><span class="dot" aria-hidden="true">&middot;</span><span><b>&#8377;0</b> fees, always</span></div>
+  </section>
+
+  <section aria-label="Apply online — latest jobs">
+    <div class="sr-boxes" id="srBoxes"></div>
+  </section>
+
+  <div class="trust-strip" aria-label="Why PrivateJob is safe">
+    <div class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span><div><b>Apply direct on the company site</b><span>Every Apply button opens the exact job page on the company's own official careers website.</span></div></div>
+    <div class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span><div><b>No registration, no fees</b><span>We never ask you to sign up here, and never take your form, documents or money.</span></div></div>
+    <div class="trust-item"><span class="tick" aria-hidden="true">&#10003;</span><div><b>Details from the official posting</b><span>Role, eligibility and dates are taken from the company's own job posting — nothing invented.</span></div></div>
+  </div>
 
   <section class="land-sec" aria-label="Browse by category">
     <p class="kicker">Categories</p>
