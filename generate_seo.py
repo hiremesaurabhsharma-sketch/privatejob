@@ -226,11 +226,40 @@ def job_page(key, job, desc, apply_url):
     location = ""
     if rows and len(rows[0]) > 1:
         location = str(rows[0][1])
+    # Search Console (16 Dec 2026): JobPosting without datePosted is a
+    # critical issue. Parse the displayed date; month-only listings use
+    # the 1st of that month. Result/syllabus pages are not jobs, so they
+    # get WebPage schema instead of JobPosting.
+    import datetime as _dt
+    _raw_date = str(job.get("date", "")).strip()
+    _date_posted = None
+    for _fmt in ("%d %B %Y", "%B %Y"):
+        try:
+            _date_posted = _dt.datetime.strptime(
+                _raw_date.split(" — ")[0].strip(), _fmt).strftime("%Y-%m-%d")
+            break
+        except ValueError:
+            pass
+    if _date_posted is None:
+        jsonld = {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": title,
+            "description": meta_desc,
+            "url": canonical,
+        }
+        return PAGE.format(
+            title=esc(seo_title), meta_desc=esc(meta_desc), company_url=company_url, canonical=canonical,
+            site=SITE, jsonld=json.dumps(jsonld, ensure_ascii=False),
+            company=esc(company), date_line=esc(job.get("date", "")),
+            short=short_html, rows_html=rows_html, desc_html=desc_html,
+            fee_html=fee_html, how_html=how_html, apply_url=esc(apply_url))
     jsonld = {
         "@context": "https://schema.org",
         "@type": "JobPosting",
         "title": title,
         "description": meta_desc,
+        "datePosted": _date_posted,
         "hiringOrganization": {"@type": "Organization", "name": company},
         "url": canonical,
         "directApply": False,
